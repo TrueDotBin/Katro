@@ -30,6 +30,7 @@ namespace Katro.Interface.Management
 
             WallpaperManager.Load();
             FontManager.Load();
+            PaletteManager.Initialize();
 
             IsRunning = true;
         }
@@ -47,6 +48,7 @@ namespace Katro.Interface.Management
 
             WallpaperManager.Load();
             FontManager.Load();
+            PaletteManager.Initialize();
 
             IsRunning = true;
         }
