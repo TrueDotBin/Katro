@@ -8,7 +8,7 @@ using TrueDotBin.CosmosUtils;
 using Sys = Cosmos.Kernel.System;
 
 using Org.BouncyCastle.Crypto.Digests;
-using Katro.Interface;
+using Katro.Interface.Management;
 
 namespace Katro
 {

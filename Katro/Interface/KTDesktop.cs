@@ -1,5 +1,7 @@
 ﻿using Cosmos.Kernel.System.Graphics;
 using Cosmos.Kernel.System.Graphics.Fonts;
+using Katro.Interface.Fonts;
+using Katro.Interface.Management;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -23,6 +25,8 @@ namespace Katro.Interface
         public void Draw()
         {
             Display.DrawImage(WallpaperManager.Current, 0, 0, Display.Width, Display.Height);
+            FontManager.DrawString(Display, FontManager.Inter, $"Katro {Info.Version}", FontWeight.Regular, Color.White, 16, 5, 5);
+
             Display.Display();
         }
     }

@@ -2,7 +2,7 @@
 using Cosmos.Kernel.System.Graphics;
 using Katro.Constants.Shell;
 using Katro.Enums;
-using Katro.Interface;
+using Katro.Interface.Management;
 using Katro.Output;
 
 namespace Katro.Shell.Commands.Graphics

@@ -5,7 +5,7 @@ using System.Text;
 using TrueDotBin.CosmosUtils.Logging;
 using TrueDotBin.CosmosUtils.Resources;
 
-namespace Katro.Interface
+namespace Katro.Interface.Management
 {
     /// <summary>
     /// Manages Katro's available wallpapers.

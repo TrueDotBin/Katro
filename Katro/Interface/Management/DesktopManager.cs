@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Katro.Interface
+namespace Katro.Interface.Management
 {
     /// <summary>
     /// Manages the current desktop environment.
@@ -29,6 +29,7 @@ namespace Katro.Interface
             _desktop = new(canvas);
 
             WallpaperManager.Load();
+            FontManager.Load();
 
             IsRunning = true;
         }
@@ -45,6 +46,7 @@ namespace Katro.Interface
             _desktop = new(canvas);
 
             WallpaperManager.Load();
+            FontManager.Load();
 
             IsRunning = true;
         }
