@@ -1,4 +1,5 @@
 ﻿using Cosmos.Kernel.System.Graphics;
+using Katro.Constants.Interface;
 using Katro.Interface.Fonts;
 using Katro.Interface.Management;
 using System;
@@ -36,7 +37,7 @@ namespace Katro.Interface.Controls
         /// <summary>
         /// The color of this label.
         /// </summary>
-        public Color Color { get; set; } = Color.White;
+        public Color Color { get; set; } = PaletteManager.Current.GetColor(ColorRoles.Foreground);
 
         /// <inheritdoc/>
         public override void Draw(Canvas canvas)
