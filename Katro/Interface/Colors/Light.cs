@@ -17,10 +17,10 @@ namespace Katro.Interface.Colors
         /// <inheritdoc/>
         public override Dictionary<string, Color> Colors { get; } = new()
         {
-            { ColorKeys.Foreground, Color.FromArgb(25, 25, 30) },
-            { ColorKeys.WindowTitlebar, Color.FromArgb(245, 240, 240) },
-            { ColorKeys.WindowBody, Color.FromArgb(225, 220, 220) },
-            { ColorKeys.WindowBorder, Color.FromArgb(155, 150, 155) }
+            { ColorRoles.Foreground, Color.FromArgb(12, 12, 12) },
+            { ColorRoles.WindowTitlebar, Color.FromArgb(162, 162, 162) },
+            { ColorRoles.WindowBody, Color.FromArgb(250, 250, 250) },
+            { ColorRoles.WindowBorder, Color.FromArgb(193, 193, 193) }
         };
     }
 }
