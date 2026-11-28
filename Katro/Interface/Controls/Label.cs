@@ -46,7 +46,7 @@ namespace Katro.Interface.Controls
             FontSize = size;
             Weight = weight;
 
-            var textSize = FontManager.Measure(Text, Font, Weight);
+            var textSize = FontManager.Measure(Text, Font, Weight, FontSize);
             Width = textSize.Width;
             Height = textSize.Height;
         }

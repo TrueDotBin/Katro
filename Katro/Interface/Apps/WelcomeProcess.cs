@@ -30,27 +30,22 @@ namespace Katro.Interface.Apps
                 Data = new("Welcome to Katro!", centerX, centerY, WindowWidth, WindowHeight)
             };
 
-            var welcomeLabel = new Label("Welcome!", FontManager.Inter, 32, Fonts.FontWeight.Bold)
+            var welcomeLabel = new Label("Welcome!", FontManager.Inter, 32, Fonts.FontWeight.Bold);
+            var content = new Label($"You are currently logged in as {UserManager.CurrentUser.Username}.", FontManager.Inter);
+            var closeButton = new Button("Close", FontManager.Inter, () => ProcessManager.Terminate(this));
+
+            var stack = new StackPanel()
             {
-                X = 10,
-                Y = 10
+                Vertical = true,
+                Spacing = 10,
+                Padding = 10
             };
 
-            var content = new Label($"You are currently logged in as {UserManager.CurrentUser.Username}.", FontManager.Inter)
-            {
-                X = 10,
-                Y = 47
-            };
+            stack.Controls.Add(welcomeLabel);
+            stack.Controls.Add(content);
+            stack.Controls.Add(closeButton);
 
-            var closeButton = new Button("Close", FontManager.Inter, () => ProcessManager.Terminate(this))
-            {
-                X = 10,
-                Y = 68
-            };
-
-            Window.AddControl(welcomeLabel);
-            Window.AddControl(content);
-            Window.AddControl(closeButton);
+            Window.AddControl(stack);
 
             AssociateWindow();
         }
