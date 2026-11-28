@@ -21,7 +21,8 @@ namespace Katro.Interface.Colors
             { ColorRoles.Foreground, Color.FromArgb(12, 12, 12) },
             { ColorRoles.WindowTitlebar, Color.FromArgb(162, 162, 162) },
             { ColorRoles.WindowBody, Color.FromArgb(250, 250, 250) },
-            { ColorRoles.WindowBorder, Color.FromArgb(193, 193, 193) }
+            { ColorRoles.WindowBorder, Color.FromArgb(193, 193, 193) },
+            { ColorRoles.Taskbar, Color.FromArgb(243, 243, 243) }
         };
     }
 }

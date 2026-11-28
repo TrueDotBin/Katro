@@ -1,6 +1,7 @@
 ﻿using Cosmos.Kernel.System.Graphics;
 using Cosmos.Kernel.System.Input;
 using Katro.Constants.Interface;
+using Katro.Interface.Colors;
 using Katro.Interface.Fonts;
 using Katro.Interface.Input;
 using Katro.Interface.Management;
@@ -60,6 +61,7 @@ namespace Katro.Interface.Controls
         private Rectangle _bnds;
         private bool _wasPressed;
         private Action _onClick;
+        private Color _currentBg;
 
         private const int Padding = 5;
 
@@ -80,13 +82,21 @@ namespace Katro.Interface.Controls
         public override void Update(int x, int y)
         {
             _bnds = new(x, y, Width, Height);
+            _currentBg = Background;
 
             var isPressed = MouseManager.LeftButton;
 
-            if (MouseCollisionManager.IsColliding(_bnds) &&
-                isPressed && !_wasPressed)
+            if (MouseCollisionManager.IsColliding(_bnds))
             {
-                _onClick?.Invoke();
+                _currentBg = ColorHelper.Lighten(Background, 10);
+
+                if (isPressed)
+                {
+                    _currentBg = ColorHelper.Darken(Background, 10);
+
+                    if (!_wasPressed)
+                        _onClick.Invoke();
+                }
             }
 
             _wasPressed = isPressed;
@@ -97,7 +107,7 @@ namespace Katro.Interface.Controls
         {
             _bnds = new(x, y, Width, Height);
 
-            canvas.DrawFilledRectangle(Background, x, y, Width, Height);
+            canvas.DrawFilledRectangle(_currentBg, x, y, Width, Height);
             FontManager.DrawString(canvas, Font, Text, Weight, Foreground, 16, HorizontalAlignment, VerticalAlignment, _bnds);
         }
     }

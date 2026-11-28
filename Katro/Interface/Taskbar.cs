@@ -1,0 +1,52 @@
+﻿using Cosmos.Kernel.System.Graphics;
+using Katro.Constants.Interface;
+using Katro.Interface.Controls;
+using Katro.Interface.Management;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Katro.Interface
+{
+    /// <summary>
+    /// A desktop interface component that provides access to applications and useful system functions.
+    /// </summary>
+    public class Taskbar
+    {
+        private bool _isMenuOpen;
+
+        private const int Margin = 5;
+        private const int Padding = 5;
+        private const int Height = 40;
+
+        private Button _startButton;
+
+        public Taskbar()
+        {
+            _startButton = new Button("Katro", FontManager.Inter, () => _isMenuOpen = !_isMenuOpen, weight: Fonts.FontWeight.Bold)
+            {
+                X = Margin + Padding,
+                Y = Margin + Padding,
+            };
+        }
+
+        /// <summary>
+        /// Updates the taskbar.
+        /// </summary>
+        public void Update()
+        {
+            _startButton.Update();
+        }
+
+        /// <summary>
+        /// Draws the taskbar.
+        /// </summary>
+        public void Draw(Canvas canvas)
+        {
+            canvas.DrawFilledRectangle(PaletteManager.Current.GetColor(ColorRoles.Taskbar), Margin,
+                Margin, canvas.Width - (Margin * 2), Height);
+
+            _startButton.Draw(canvas);
+        }
+    }
+}

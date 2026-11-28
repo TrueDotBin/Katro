@@ -33,5 +33,10 @@ namespace Katro.Constants.Interface
         /// The color of a window's border.
         /// </summary>
         public const string WindowBorder = "window.border";
+
+        /// <summary>
+        /// The color of the taskbar.
+        /// </summary>
+        public const string Taskbar = "taskbar";
     }
 }

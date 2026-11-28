@@ -15,12 +15,23 @@ namespace Katro.Interface
     /// <summary>
     /// The desktop environment for Katro.
     /// </summary>
-    public class KTDesktop(Canvas display)
+    public class KTDesktop
     {
         /// <summary>
         /// The current display that every pixel is drawn on.
         /// </summary>
-        public Canvas Display { get; } = display;
+        public Canvas Display { get; }
+
+        /// <summary>
+        /// The current taskbar.
+        /// </summary>
+        public Taskbar Taskbar { get; }
+
+        public KTDesktop(Canvas display)
+        {
+            Display = display;
+            Taskbar = new();
+        }
 
         /// <summary>
         /// Draws the interface on the display.
@@ -28,11 +39,11 @@ namespace Katro.Interface
         public void Draw()
         {
             Display.DrawImage(WallpaperManager.Current, 0, 0, Display.Width, Display.Height);
-
             WindowManager.Draw(Display);
 
-            Display.DrawFilledRectangle(Color.White, MouseManager.X, MouseManager.Y, 5, 5);
+            Taskbar.Draw(Display);
 
+            Display.DrawFilledRectangle(Color.White, MouseManager.X, MouseManager.Y, 5, 5);
             Display.Display();
         }
 
@@ -41,6 +52,7 @@ namespace Katro.Interface
         /// </summary>
         public void Update()
         {
+            Taskbar.Update();
             ProcessManager.Update();
             WindowManager.Update();
         }

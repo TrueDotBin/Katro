@@ -34,12 +34,12 @@ namespace Katro.Interface.Management
             if (IsRunning)
                 return;
 
-            var canvas = Canvas.GetFullScreen();
-            _desktop = new(canvas);
-
             WallpaperManager.Load();
             FontManager.Load();
             PaletteManager.Initialize();
+
+            var canvas = Canvas.GetFullScreen();
+            _desktop = new(canvas);
 
             ProcessManager.Start(new WelcomeProcess());
 
