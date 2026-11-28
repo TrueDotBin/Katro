@@ -30,7 +30,7 @@ namespace Katro.Interface
             Display.DrawImage(WallpaperManager.Current, 0, 0, Display.Width, Display.Height);
 
             FontManager.DrawString(Display, FontManager.Inter, $"Katro {Info.Version}",
-                FontWeight.Regular, PaletteManager.Current.GetColor(ColorKeys.Foreground), 16, 5, 5);
+                FontWeight.Regular, PaletteManager.Current.GetColor(ColorRoles.Foreground), 16, 5, 5);
 
             WindowManager.Draw(Display);
 

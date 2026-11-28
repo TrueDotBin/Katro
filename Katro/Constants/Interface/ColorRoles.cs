@@ -7,7 +7,7 @@ namespace Katro.Constants.Interface
     /// <summary>
     /// The keys for each role.
     /// </summary>
-    public static class ColorKeys
+    public static class ColorRoles
     {
         /// <summary>
         /// The color of the text.

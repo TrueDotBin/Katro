@@ -30,8 +30,8 @@ namespace Katro.Interface.Management
 
         private static void DrawWindowBody(Canvas canvas, WindowData data)
         {
-            canvas.DrawFilledRectangle(PaletteManager.Current.GetColor(ColorKeys.WindowBody), data.X, data.Y, data.Width, data.Height);
-            canvas.DrawRectangle(PaletteManager.Current.GetColor(ColorKeys.WindowBorder), data.X, data.Y, data.Width, data.Height);
+            canvas.DrawFilledRectangle(PaletteManager.Current.GetColor(ColorRoles.WindowBody), data.X, data.Y, data.Width, data.Height);
+            canvas.DrawRectangle(PaletteManager.Current.GetColor(ColorRoles.WindowBorder), data.X, data.Y, data.Width, data.Height);
         }
 
         private static void DrawWindowTitlebar(Canvas canvas, WindowData data)
@@ -44,7 +44,7 @@ namespace Katro.Interface.Management
             FontManager.DrawString
             (
                 canvas, FontManager.Inter, data.Title, FontWeight.Bold,
-                PaletteManager.Current.GetColor(ColorKeys.Foreground), 16, HorizontalAlignment.Center, VerticalAlignment.Center,
+                PaletteManager.Current.GetColor(ColorRoles.Foreground), 16, HorizontalAlignment.Center, VerticalAlignment.Center,
                 titleBarRect
             );
         }
