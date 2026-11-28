@@ -22,10 +22,7 @@ namespace Katro.Interface
         /// </summary>
         public void Draw()
         {
-            Display.Clear();
-            
-            Display.DrawString("Hello, World!", PCScreenFont.DefaultFont, Color.White, 10, 10);
-
+            Display.DrawImage(WallpaperManager.Current, 0, 0, Display.Width, Display.Height);
             Display.Display();
         }
     }

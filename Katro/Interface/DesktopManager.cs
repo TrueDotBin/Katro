@@ -28,6 +28,8 @@ namespace Katro.Interface
             var canvas = Canvas.GetFullScreen();
             _desktop = new(canvas);
 
+            WallpaperManager.Load();
+
             IsRunning = true;
         }
 
@@ -41,6 +43,8 @@ namespace Katro.Interface
 
             var canvas = Canvas.GetFullScreen(new Mode(width, height, ColorDepth.ColorDepth32));
             _desktop = new(canvas);
+
+            WallpaperManager.Load();
 
             IsRunning = true;
         }

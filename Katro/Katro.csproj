@@ -8,10 +8,12 @@
 
   <ItemGroup>
     <None Remove="Resources\Fonts\Psf\Spleen.psfu" />
+    <None Remove="Resources\Images\Wallpapers\Katro.png" />
   </ItemGroup>
 
   <ItemGroup>
     <EmbeddedResource Include="Resources\Fonts\Psf\Spleen.psfu" />
+    <EmbeddedResource Include="Resources\Images\Wallpapers\Katro.png" />
   </ItemGroup>
 
   <!-- Core kernel packages -->
