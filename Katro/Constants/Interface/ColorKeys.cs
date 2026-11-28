@@ -13,5 +13,20 @@ namespace Katro.Constants.Interface
         /// The color of the text.
         /// </summary>
         public const string Foreground = "foreground";
+
+        /// <summary>
+        /// The color of a window's titlebar.
+        /// </summary>
+        public const string WindowTitlebar = "window.titlebar";
+
+        /// <summary>
+        /// The color of a window's body.
+        /// </summary>
+        public const string WindowBody = "window.body";
+
+        /// <summary>
+        /// The color of a window's border.
+        /// </summary>
+        public const string WindowBorder = "window.border";
     }
 }

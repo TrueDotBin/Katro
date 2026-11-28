@@ -26,7 +26,7 @@ namespace Katro.Interface.Colors
         public Color GetColor(string key)
         {
             if (!Colors.TryGetValue(key, out var color))
-                throw new Exception($"Cannot find palette {key}");
+                throw new Exception($"Cannot find palette key {key}");
 
             return color;
         }

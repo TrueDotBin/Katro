@@ -50,9 +50,14 @@ namespace Katro
             try
             {
                 if (DesktopManager.IsRunning)
+                {
+                    DesktopManager.Update();
                     DesktopManager.Draw();
+                }
                 else
+                {
                     _shell.Run();
+                }
             }
             catch (Exception ex)
             {

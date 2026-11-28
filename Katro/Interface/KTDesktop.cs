@@ -1,5 +1,6 @@
 ﻿using Cosmos.Kernel.System.Graphics;
 using Cosmos.Kernel.System.Graphics.Fonts;
+using Cosmos.Kernel.System.Input;
 using Katro.Constants.Interface;
 using Katro.Interface.Controls;
 using Katro.Interface.Fonts;
@@ -31,7 +32,19 @@ namespace Katro.Interface
             FontManager.DrawString(Display, FontManager.Inter, $"Katro {Info.Version}",
                 FontWeight.Regular, PaletteManager.Current.GetColor(ColorKeys.Foreground), 16, 5, 5);
 
+            WindowManager.Draw(Display);
+
+            Display.DrawFilledRectangle(Color.White, MouseManager.X, MouseManager.Y, 5, 5);
+
             Display.Display();
+        }
+
+        /// <summary>
+        /// Updates the window manager, taskbar, etc.
+        /// </summary>
+        public void Update()
+        {
+            WindowManager.Update();
         }
     }
 }

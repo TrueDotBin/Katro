@@ -8,7 +8,7 @@ namespace Katro.Interface.Windows
     /// <summary>
     /// Information about a window.
     /// </summary>
-    public class WindowData(string title, Rectangle rect)
+    public class WindowData(string title, int x, int y, int width, int height)
     {
         /// <summary>
         /// The title of this window.
@@ -16,9 +16,24 @@ namespace Katro.Interface.Windows
         public string Title { get; set; } = title;
 
         /// <summary>
-        /// The full bounds of the window, including the title bar.
+        /// The X position of the window.
         /// </summary>
-        public Rectangle Bounds { get; set; } = rect;
+        public int X { get; set; } = x;
+
+        /// <summary>
+        /// The Y position of the window.
+        /// </summary>
+        public int Y { get; set; } = y;
+
+        /// <summary>
+        /// The width of the window.
+        /// </summary>
+        public int Width { get; set; } = width;
+
+        /// <summary>
+        /// The height of the window.
+        /// </summary>
+        public int Height { get; set; } = height;
 
         /// <summary>
         /// Whether this window shouldn't have a title bar.

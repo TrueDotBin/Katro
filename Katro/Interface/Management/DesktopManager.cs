@@ -1,4 +1,6 @@
 ﻿using Cosmos.Kernel.System.Graphics;
+using Katro.Interface.Controls;
+using Katro.Interface.Windows;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -36,22 +38,10 @@ namespace Katro.Interface.Management
         }
 
         /// <summary>
-        /// Initializes the desktop.
+        /// Updates the desktop.
         /// </summary>
-        public static void Initialize(int width, int height)
-        {
-            if (IsRunning)
-                return;
-
-            var canvas = Canvas.GetFullScreen(new Mode(width, height, ColorDepth.ColorDepth32));
-            _desktop = new(canvas);
-
-            WallpaperManager.Load();
-            FontManager.Load();
-            PaletteManager.Initialize();
-
-            IsRunning = true;
-        }
+        public static void Update()
+            => _desktop?.Update();
 
         /// <summary>
         /// Displays the desktop.
