@@ -25,12 +25,12 @@ namespace Katro.Interface.Processing
         /// <summary>
         /// The current state of this process.
         /// </summary>
-        public ProcessState State { get; set; } = ProcessState.Running;
+        public ProcessState State { get; set; }
 
         /// <summary>
-        /// Starts a new process.
+        /// Associated the window.
         /// </summary>
-        public Process()
+        public void AssociateWindow()
         {
             if (Window is not null)
                 WindowManager.Windows.Add(Window);

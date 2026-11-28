@@ -44,6 +44,7 @@ namespace Katro.Interface
         /// </summary>
         public void Update()
         {
+            ProcessManager.Update();
             WindowManager.Update();
         }
     }

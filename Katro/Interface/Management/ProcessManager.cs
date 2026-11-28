@@ -24,6 +24,7 @@ namespace Katro.Interface.Management
         public static void Start(Process proc)
         {
             proc.Id = _processes.Count;
+            proc.State = ProcessState.Running;
             _processes.Add(proc);
         }
 
