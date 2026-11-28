@@ -23,5 +23,10 @@ namespace Katro.Constants.Interface
         /// The corner radius of the taskbar.
         /// </summary>
         public const int Taskbar = 16;
+        
+        /// <summary>
+        /// THe corner radius of the application menu.
+        /// </summary>
+        public const int Menu = 10;
     }
 }

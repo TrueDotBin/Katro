@@ -25,7 +25,7 @@ namespace Katro.Constants.Interface
         public const string WindowTitlebar = "window.titlebar";
 
         /// <summary>
-        /// The color of a window's body.
+        /// The color of a window's body and the application menu.
         /// </summary>
         public const string WindowBody = "window.body";
 

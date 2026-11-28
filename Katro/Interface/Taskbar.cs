@@ -14,17 +14,19 @@ namespace Katro.Interface
     /// </summary>
     public class Taskbar
     {
-        private bool _isMenuOpen;
-
         private const int Margin = 5;
         private const int Padding = 5;
         private const int Height = 40;
+        private const int MenuMargin = 15;
 
         private Button _startButton;
+        private KatroMenu _menu;
 
         public Taskbar()
         {
-            _startButton = new Button("Katro", FontManager.Inter, () => _isMenuOpen = !_isMenuOpen, 24, Fonts.FontWeight.Bold)
+            _menu = new();
+
+            _startButton = new("Katro", FontManager.Inter, _menu.Toggle, 24, Fonts.FontWeight.Bold)
             {
                 X = Margin + Padding
             };
@@ -37,6 +39,7 @@ namespace Katro.Interface
         /// </summary>
         public void Update()
         {
+            _menu.Update(Margin, Margin + Height + MenuMargin);
             _startButton.Update();
         }
 
@@ -49,6 +52,8 @@ namespace Katro.Interface
                 Margin, canvas.Width - (Margin * 2), Height, Radii.Taskbar);
 
             _startButton.Draw(canvas);
+
+            _menu.DrawMenu(Margin, Margin + Height + MenuMargin, canvas); 
         }
     }
 }
