@@ -16,7 +16,7 @@ namespace Katro.Interface.Apps
         public WelcomeProcess()
         {
             const int WindowWidth = 250;
-            const int WindowHeight = 100;
+            const int WindowHeight = 150;
 
             var desktop = DesktopManager.GetDesktop();
             var screenWidth = desktop?.Display.Width ?? 800;
@@ -42,8 +42,15 @@ namespace Katro.Interface.Apps
                 Y = 47
             };
 
+            var closeButton = new Button("Close", FontManager.Inter, () => ProcessManager.Terminate(this))
+            {
+                X = 10,
+                Y = 68
+            };
+
             Window.AddControl(welcomeLabel);
             Window.AddControl(content);
+            Window.AddControl(closeButton);
 
             AssociateWindow();
         }

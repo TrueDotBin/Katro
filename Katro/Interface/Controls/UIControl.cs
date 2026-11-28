@@ -43,6 +43,23 @@ namespace Katro.Interface.Controls
         /// <summary>
         /// Draws the control.
         /// </summary>
-        public abstract void Draw(Canvas canvas);
+        public abstract void Draw(Canvas canvas, int x, int y);
+
+        /// <summary>
+        /// Draws the control.
+        /// </summary>
+        public void Draw(Canvas canvas)
+            => Draw(canvas, X, Y);
+
+        /// <summary>
+        /// Updates the control.
+        /// </summary>
+        public virtual void Update(int x, int y) { }
+
+        /// <summary>
+        /// Updates the control.
+        /// </summary>
+        public void Update()
+            => Update(X, Y);
     }
 }

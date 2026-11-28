@@ -1,0 +1,104 @@
+﻿using Cosmos.Kernel.System.Graphics;
+using Cosmos.Kernel.System.Input;
+using Katro.Constants.Interface;
+using Katro.Interface.Fonts;
+using Katro.Interface.Input;
+using Katro.Interface.Management;
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Text;
+using TrueDotBin.CosmosUtils.Graphics;
+
+namespace Katro.Interface.Controls
+{
+    /// <summary>
+    /// A control that can be clicked.
+    /// </summary>
+    public sealed class Button : UIControl
+    {
+        /// <summary>
+        /// The font to use for this label.
+        /// </summary>
+        public FontFamily Font { get; set; }
+
+        /// <summary>
+        /// The size of this font.
+        /// </summary>
+        public int FontSize { get; set; }
+
+        /// <summary>
+        /// The text to show.
+        /// </summary>
+        public string Text { get; set; }
+
+        /// <summary>
+        /// The weight to use for this font.
+        /// </summary>
+        public FontWeight Weight { get; set; }
+
+        /// <summary>
+        /// The color of this button.
+        /// </summary>
+        public Color Background { get; set; } = PaletteManager.Current.GetColor(ColorRoles.Background);
+
+        /// <summary>
+        /// The color of this button's label.
+        /// </summary>
+        public Color Foreground { get; set; } = PaletteManager.Current.GetColor(ColorRoles.Foreground);
+        
+        /// <summary>
+        /// The horizontal alignment of this button's label.
+        /// </summary>
+        public HorizontalAlignment HorizontalAlignment { get; set; } = HorizontalAlignment.Center;
+
+        /// <summary>
+        /// The vertical alignment of this button's label.
+        /// </summary>
+        public VerticalAlignment VerticalAlignment { get; set; } = VerticalAlignment.Center;
+
+        private Rectangle _bnds;
+        private bool _wasPressed;
+        private Action _onClick;
+
+        private const int Padding = 5;
+
+        public Button(string text, FontFamily font, Action onClick, int size = 16, FontWeight weight = FontWeight.Regular)
+        {
+            Text = text;
+            Font = font;
+            _onClick = onClick;
+            FontSize = size;
+            Weight = weight;
+
+            var textSize = FontManager.Measure(Text, Font, Weight);
+            Width = textSize.Width + Padding;
+            Height = textSize.Height + Padding;
+        }
+
+        /// <inheritdoc/>
+        public override void Update(int x, int y)
+        {
+            _bnds = new(x, y, Width, Height);
+
+            var isPressed = MouseManager.LeftButton;
+
+            if (MouseCollisionManager.IsColliding(_bnds) &&
+                isPressed && !_wasPressed)
+            {
+                _onClick?.Invoke();
+            }
+
+            _wasPressed = isPressed;
+        }
+
+        /// <inheritdoc/>
+        public override void Draw(Canvas canvas, int x, int y)
+        {
+            _bnds = new(x, y, Width, Height);
+
+            canvas.DrawFilledRectangle(Background, x, y, Width, Height);
+            FontManager.DrawString(canvas, Font, Text, Weight, Foreground, 16, HorizontalAlignment, VerticalAlignment, _bnds);
+        }
+    }
+}

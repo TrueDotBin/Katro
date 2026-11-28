@@ -33,7 +33,7 @@ namespace Katro.Interface.Management
         /// </summary>
         public static void Update()
         {
-            foreach (var proc in _processes)
+            foreach (var proc in _processes.ToList())
             {
                 if (proc.State != ProcessState.Running)
                     continue;

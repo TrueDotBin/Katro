@@ -1,4 +1,5 @@
 ﻿using Cosmos.Kernel.System.Graphics;
+using Cosmos.Kernel.System.Graphics.Rendering3D;
 using Cosmos.Kernel.System.Input;
 using Katro.Constants.Interface;
 using Katro.Interface.Fonts;
@@ -54,7 +55,10 @@ namespace Katro.Interface.Management
             DrawWindowBody(canvas, window.Data);
             DrawWindowTitlebar(canvas, window.Data);
 
-            window.Draw(window.Data.X, window.Data.Y + TitlebarMargin + TitlebarHeight, canvas);
+            if (window.Data.Borderless)
+                window.Draw(window.Data.X, window.Data.Y, canvas);
+            else
+                window.Draw(window.Data.X, window.Data.Y + TitlebarMargin + TitlebarHeight, canvas);
         }
 
         /// <summary>
@@ -68,7 +72,7 @@ namespace Katro.Interface.Management
                 _currentFocus.Data.Y = MouseManager.Y - _lastY;
             }
 
-            foreach (var window in Windows)
+            foreach (var window in Windows.ToList())
             {
                 var bounds = new Rectangle(window.Data.X + TitlebarMargin, window.Data.Y + TitlebarMargin,
                     window.Data.Width - TitlebarMargin, TitlebarHeight);
@@ -83,6 +87,11 @@ namespace Katro.Interface.Management
                 {
                     _currentFocus = null;
                 }
+
+                if (window.Data.Borderless)
+                    window.Update(window.Data.X, window.Data.Y);
+                else
+                    window.Update(window.Data.X, window.Data.Y + TitlebarMargin + TitlebarHeight);
             }
         }
 
@@ -91,7 +100,7 @@ namespace Katro.Interface.Management
         /// </summary>
         public static void Draw(Canvas canvas)
         {
-            foreach (var window in Windows)
+            foreach (var window in Windows.ToList())
             {
                 DrawWindow(canvas, window);
             }

@@ -12,37 +12,49 @@ namespace Katro.Interface.Controls
     /// <summary>
     /// A control that displays text.
     /// </summary>
-    public sealed class Label(string text, FontFamily font, int size = 16, FontWeight weight = FontWeight.Regular) : UIControl
+    public sealed class Label : UIControl
     {
         /// <summary>
         /// The font to use for this label.
         /// </summary>
-        public FontFamily Font { get; set; } = font;
+        public FontFamily Font { get; set; }
 
         /// <summary>
         /// The size of this font.
         /// </summary>
-        public int FontSize { get; set; } = size;
+        public int FontSize { get; set; }
 
         /// <summary>
         /// The text to show.
         /// </summary>
-        public string Text { get; set; } = text;
+        public string Text { get; set; }
 
         /// <summary>
         /// The weight to use for this font.
         /// </summary>
-        public FontWeight Weight { get; set; } = weight;
+        public FontWeight Weight { get; set; }
 
         /// <summary>
         /// The color of this label.
         /// </summary>
         public Color Color { get; set; } = PaletteManager.Current.GetColor(ColorRoles.Foreground);
 
-        /// <inheritdoc/>
-        public override void Draw(Canvas canvas)
+        public Label(string text, FontFamily font, int size = 16, FontWeight weight = FontWeight.Regular)
         {
-            FontManager.DrawString(canvas, Font, Text, Weight, Color, FontSize, X, Y);
+            Text = text;
+            Font = font;
+            FontSize = size;
+            Weight = weight;
+
+            var textSize = FontManager.Measure(Text, Font, Weight);
+            Width = textSize.Width;
+            Height = textSize.Height;
+        }
+
+        /// <inheritdoc/>
+        public override void Draw(Canvas canvas, int x, int y)
+        {
+            FontManager.DrawString(canvas, Font, Text, Weight, Color, FontSize, x, y);
         }
     }
 }

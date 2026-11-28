@@ -17,6 +17,7 @@ namespace Katro.Interface.Colors
         /// <inheritdoc/>
         public override Dictionary<string, Color> Colors { get; } = new()
         {
+            { ColorRoles.Background, Color.FromArgb(34, 34, 34) },
             { ColorRoles.Foreground, Color.FromArgb(241, 241, 241) },
             { ColorRoles.WindowTitlebar, Color.FromArgb(42, 42, 42) },
             { ColorRoles.WindowBody, Color.FromArgb(28, 28, 28) },

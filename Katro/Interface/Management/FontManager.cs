@@ -68,5 +68,14 @@ namespace Katro.Interface.Management
             var font = family.Fonts[weight];
             canvas.DrawString(str, font, size, color, x, y);
         }
+
+        /// <summary>
+        /// Calculates the width of a string using the specified font.
+        /// </summary>
+        public static (int Width, int Height) Measure(string text, FontFamily family, FontWeight weight)
+        {
+            var font = family.Fonts[weight];
+            return (font.MeasureString(text), font.GetLineHeight());
+        }
     }
 }

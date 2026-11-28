@@ -10,6 +10,11 @@ namespace Katro.Constants.Interface
     public static class ColorRoles
     {
         /// <summary>
+        /// The color of the background.
+        /// </summary>
+        public const string Background = "background";
+
+        /// <summary>
         /// The color of the text.
         /// </summary>
         public const string Foreground = "foreground";

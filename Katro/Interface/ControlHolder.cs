@@ -24,28 +24,34 @@ namespace Katro.Interface
             => Controls.Add(ctrl);
 
         /// <summary>
-        /// Draws every control.
+        /// Draws every single control.
         /// </summary>
         /// <param name="x">The source X offset.</param>
         /// <param name="y">The source Y offset.</param>
         public void Draw(int x, int y, Canvas canvas)
         {
-            foreach (var control in Controls)
+            foreach (var control in Controls.ToList())
             {
-                var ctrlX = control.X + x;
-                var ctrlY = control.Y + y;
-
-                var oldX = control.X;
-                var oldY = control.Y;
-
-                control.X = ctrlX;
-                control.Y = ctrlY;
+                var absoluteX = control.X + x;
+                var absoluteY = control.Y + y;
 
                 if (control.Visible)
-                    control.Draw(canvas);
+                    control.Draw(canvas, absoluteX, absoluteY);
+            }
+        }
 
-                control.X = oldX;
-                control.Y = oldY;
+        /// <summary>
+        /// Updates every single control.
+        /// </summary>
+        public void Update(int x, int y)
+        {
+            foreach (var control in Controls.ToList())
+            {
+                var absoluteX = control.X + x;
+                var absoluteY = control.Y + y;
+
+                if (control.Enabled)
+                    control.Update(absoluteX, absoluteY);
             }
         }
     }
