@@ -24,11 +24,12 @@ namespace Katro.Interface
 
         public Taskbar()
         {
-            _startButton = new Button("Katro", FontManager.Inter, () => _isMenuOpen = !_isMenuOpen, weight: Fonts.FontWeight.Bold)
+            _startButton = new Button("Katro", FontManager.Inter, () => _isMenuOpen = !_isMenuOpen, 24, Fonts.FontWeight.Bold)
             {
-                X = Margin + Padding,
-                Y = Margin + Padding,
+                X = Margin + Padding
             };
+
+            _startButton.Y = ((Height - _startButton.Height) / 2) + Margin;
         }
 
         /// <summary>
