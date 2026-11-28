@@ -1,6 +1,7 @@
 ﻿using Cosmos.Kernel.System.Graphics;
 using Cosmos.Kernel.System.Input;
 using Katro.Constants.Interface;
+using Katro.Extensions;
 using Katro.Interface.Colors;
 using Katro.Interface.Fonts;
 using Katro.Interface.Input;
@@ -107,7 +108,7 @@ namespace Katro.Interface.Controls
         {
             _bnds = new(x, y, Width, Height);
 
-            canvas.DrawFilledRectangle(_currentBg, x, y, Width, Height);
+            canvas.DrawFilledRoundedRectangle(_currentBg, x, y, Width, Height, Radii.Button);
             FontManager.DrawString(canvas, Font, Text, Weight, Foreground, 16, HorizontalAlignment, VerticalAlignment, _bnds);
         }
     }

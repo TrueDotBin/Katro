@@ -1,5 +1,6 @@
 ﻿using Cosmos.Kernel.System.Graphics;
 using Katro.Constants.Interface;
+using Katro.Extensions;
 using Katro.Interface.Controls;
 using Katro.Interface.Management;
 using System;
@@ -43,8 +44,8 @@ namespace Katro.Interface
         /// </summary>
         public void Draw(Canvas canvas)
         {
-            canvas.DrawFilledRectangle(PaletteManager.Current.GetColor(ColorRoles.Taskbar), Margin,
-                Margin, canvas.Width - (Margin * 2), Height);
+            canvas.DrawFilledRoundedRectangle(PaletteManager.Current.GetColor(ColorRoles.Taskbar), Margin,
+                Margin, canvas.Width - (Margin * 2), Height, Radii.Taskbar);
 
             _startButton.Draw(canvas);
         }

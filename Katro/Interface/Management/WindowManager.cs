@@ -2,6 +2,7 @@
 using Cosmos.Kernel.System.Graphics.Rendering3D;
 using Cosmos.Kernel.System.Input;
 using Katro.Constants.Interface;
+using Katro.Extensions;
 using Katro.Interface.Fonts;
 using Katro.Interface.Input;
 using Katro.Interface.Windows;
@@ -31,8 +32,11 @@ namespace Katro.Interface.Management
 
         private static void DrawWindowBody(Canvas canvas, WindowData data)
         {
-            canvas.DrawFilledRectangle(PaletteManager.Current.GetColor(ColorRoles.WindowBody), data.X, data.Y, data.Width, data.Height);
-            canvas.DrawRectangle(PaletteManager.Current.GetColor(ColorRoles.WindowBorder), data.X, data.Y, data.Width, data.Height);
+            canvas.DrawFilledRoundedRectangle(PaletteManager.Current.GetColor(ColorRoles.WindowBody), data.X, data.Y,
+                data.Width, data.Height, Radii.Window);
+
+            canvas.DrawRoundedRectangle(PaletteManager.Current.GetColor(ColorRoles.WindowBorder), data.X, data.Y,
+                data.Width, data.Height, Radii.Window);
         }
 
         private static void DrawWindowTitlebar(Canvas canvas, WindowData data)
@@ -40,7 +44,11 @@ namespace Katro.Interface.Management
             if (data.Borderless)
                 return;
 
-            var titleBarRect = new Rectangle(data.X + TitlebarMargin, data.Y + TitlebarMargin, data.Width - TitlebarMargin, TitlebarHeight);
+            var titleBarRect = new Rectangle(data.X + TitlebarMargin, data.Y + TitlebarMargin,
+                data.Width - (TitlebarMargin * 2), TitlebarHeight);
+
+            canvas.DrawFilledRoundedRectangle(PaletteManager.Current.GetColor(ColorRoles.WindowTitlebar), titleBarRect.X,
+                titleBarRect.Y, titleBarRect.Width, titleBarRect.Height, Radii.Window);
 
             FontManager.DrawString
             (
