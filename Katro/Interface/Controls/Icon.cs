@@ -1,0 +1,62 @@
+﻿using Cosmos.Kernel.System.Graphics;
+using Cosmos.Kernel.System.Input;
+using Katro.Interface.Colors;
+using Katro.Interface.Input;
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Text;
+
+namespace Katro.Interface.Controls
+{
+    /// <summary>
+    /// Displays an image and optionally does something when clicked.
+    /// </summary>
+    public sealed class Icon : UIControl
+    {
+        /// <summary>
+        /// The image that should be displayed.
+        /// </summary>
+        public Image Image { get; set; }
+
+        /// <summary>
+        /// The opacity of this image.
+        /// </summary>
+        public byte Opacity { get; set; }
+
+        /// <summary>
+        /// The action that gets executed when this icon is clicked.
+        /// </summary>
+        public Action? OnClick { get; set; }
+
+        private Rectangle _bnds;
+        private bool _wasPressed;
+
+        public Icon(Image image, int width, int height, byte opacity = 255)
+        {
+            Image = image;
+            Width = width;
+            Height = height;
+            Opacity = opacity;
+        }
+
+        /// <inheritdoc/>
+        public override void Update(int x, int y)
+        {
+            _bnds = new(x, y, Width, Height);
+
+            var isPressed = MouseManager.LeftButton;
+
+            if (MouseCollisionManager.IsColliding(_bnds) && isPressed && !_wasPressed)
+                OnClick?.Invoke();
+
+            _wasPressed = isPressed;
+        }
+
+        /// <inheritdoc/>
+        public override void Draw(Canvas canvas, int x, int y)
+        {
+            canvas.DrawImage(Image, x, y, Width, Height, Opacity);
+        }
+    }
+}
