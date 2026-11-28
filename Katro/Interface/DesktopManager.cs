@@ -13,15 +13,22 @@ namespace Katro.Interface
         private static KTDesktop? _desktop;
 
         /// <summary>
+        /// Whether the desktop is running.
+        /// </summary>
+        public static bool IsRunning { get; private set; }
+
+        /// <summary>
         /// Initializes the desktop with a default resolution.
         /// </summary>
         public static void Initialize()
         {
-            if (_desktop is not null)
+            if (IsRunning)
                 return;
 
             var canvas = Canvas.GetFullScreen();
             _desktop = new(canvas);
+
+            IsRunning = true;
         }
 
         /// <summary>
@@ -29,11 +36,13 @@ namespace Katro.Interface
         /// </summary>
         public static void Initialize(int width, int height)
         {
-            if (_desktop is not null)
+            if (IsRunning)
                 return;
 
             var canvas = Canvas.GetFullScreen(new Mode(width, height, ColorDepth.ColorDepth32));
             _desktop = new(canvas);
+
+            IsRunning = true;
         }
 
         /// <summary>
@@ -47,8 +56,13 @@ namespace Katro.Interface
         /// </summary>
         public static void Stop()
         {
+            if (!IsRunning)
+                return;
+
             _desktop = null;
             Canvas.DisableFullScreen();
+
+            IsRunning = false;
         }
     }
 }

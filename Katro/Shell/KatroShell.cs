@@ -12,6 +12,7 @@ using Katro.FileSystem;
 using Katro.Constants.Shell;
 using Katro.Users;
 using Katro.Shell.Commands.Network;
+using Katro.Shell.Commands.Graphics;
 
 namespace Katro.Shell
 {
@@ -69,7 +70,7 @@ namespace Katro.Shell
             Commands.Add(new Copy());
             Commands.Add(new Mv());
             Commands.Add(new Commands.System.Services());
-            Commands.Add(new Gc());
+            Commands.Add(new StartDesktop());
             Commands.Add(new SysInfo());
             Commands.Add(new Beep());
             Commands.Add(new Play());
@@ -85,6 +86,7 @@ namespace Katro.Shell
             Commands.Add(new IpConfig());
             Commands.Add(new Curl());
             Commands.Add(new Download());
+            Commands.Add(new StartDesktop());
         }
 
         /// <summary>

@@ -32,6 +32,11 @@ namespace Katro.Enums
         /// <summary>
         /// This command uses the network.
         /// </summary>
-        Network
+        Network,
+
+        /// <summary>
+        /// This command requires graphics.
+        /// </summary>
+        Graphics
     }
 }

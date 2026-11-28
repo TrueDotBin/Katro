@@ -8,6 +8,7 @@ using TrueDotBin.CosmosUtils;
 using Sys = Cosmos.Kernel.System;
 
 using Org.BouncyCastle.Crypto.Digests;
+using Katro.Interface;
 
 namespace Katro
 {
@@ -48,7 +49,10 @@ namespace Katro
         {
             try
             {
-                _shell.Run();
+                if (DesktopManager.IsRunning)
+                    DesktopManager.Draw();
+                else
+                    _shell.Run();
             }
             catch (Exception ex)
             {
