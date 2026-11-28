@@ -19,6 +19,31 @@ namespace Katro.Interface.Management
         /// </summary>
         public static bool IsRunning { get; private set; }
 
+        private static void CreateTestWindow()
+        {
+            var window = new UIWindow()
+            {
+                Data = new("Test Window", 10, 10, 200, 100)
+            };
+
+            var welcomeLabel = new Label("Welcome!", FontManager.Inter, 32, Fonts.FontWeight.Bold)
+            {
+                X = 10,
+                Y = 10
+            };
+
+            var content = new Label("This is a test window.", FontManager.Inter)
+            {
+                X = 10,
+                Y = 47
+            };
+
+            window.AddControl(welcomeLabel);
+            window.AddControl(content);
+
+            WindowManager.Windows.Add(window);
+        }
+
         /// <summary>
         /// Initializes the desktop with a default resolution.
         /// </summary>
@@ -33,6 +58,8 @@ namespace Katro.Interface.Management
             WallpaperManager.Load();
             FontManager.Load();
             PaletteManager.Initialize();
+
+            CreateTestWindow();
 
             IsRunning = true;
         }
