@@ -41,9 +41,9 @@ namespace Katro.Interface.Apps
                 Padding = 10
             };
 
-            stack.Controls.Add(welcomeLabel);
-            stack.Controls.Add(content);
-            stack.Controls.Add(closeButton);
+            stack.AddControl(welcomeLabel);
+            stack.AddControl(content);
+            stack.AddControl(closeButton);
 
             Window.AddControl(stack);
 

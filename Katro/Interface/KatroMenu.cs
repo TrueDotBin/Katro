@@ -1,7 +1,9 @@
 ﻿using Cosmos.Kernel.System.Graphics;
 using Katro.Constants.Interface;
 using Katro.Extensions;
+using Katro.Interface.Controls;
 using Katro.Interface.Management;
+using Katro.Users;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -33,6 +35,34 @@ namespace Katro.Interface
         /// </summary>
         public void Toggle()
             => IsOpen = !IsOpen;
+
+        public KatroMenu()
+        {
+            var mainLabel = new Label("Katro", FontManager.Inter, 32, Fonts.FontWeight.Bold)
+            {
+                X = 10,
+                Y = 10
+            };
+
+            AddControl(mainLabel);
+
+            var userStackPanel = new StackPanel()
+            {
+                X = 10,
+                Vertical = true,
+                Spacing = 4
+            };
+
+            var usernameLabel = new Label(UserManager.CurrentUser.Username, FontManager.Inter, 24, Fonts.FontWeight.Bold);
+            var userDirectoryLabel = new Label(UserManager.CurrentUser.HomeDirectory, FontManager.Inter, 16);
+            
+            userStackPanel.AddControl(usernameLabel);
+            userStackPanel.AddControl(userDirectoryLabel);
+
+            userStackPanel.Y = Height - userStackPanel.Height - 10;
+
+            AddControl(userStackPanel);
+        }
 
         /// <summary>
         /// Draws this menu.

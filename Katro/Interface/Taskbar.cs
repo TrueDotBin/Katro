@@ -17,8 +17,7 @@ namespace Katro.Interface
         private const int Margin = 5;
         private const int Padding = 5;
         private const int Height = 40;
-        private const int MenuMargin = 15;
-
+        
         private Button _startButton;
         private KatroMenu _menu;
 
@@ -39,7 +38,7 @@ namespace Katro.Interface
         /// </summary>
         public void Update()
         {
-            _menu.Update(Margin, Margin + Height + MenuMargin);
+            _menu.Update(Margin, Margin + Height);
             _startButton.Update();
         }
 
@@ -53,7 +52,7 @@ namespace Katro.Interface
 
             _startButton.Draw(canvas);
 
-            _menu.DrawMenu(Margin, Margin + Height + MenuMargin, canvas); 
+            _menu.DrawMenu(Margin, Margin + Height, canvas); 
         }
     }
 }
