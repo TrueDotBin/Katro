@@ -3,6 +3,7 @@ using Katro.Constants.Interface;
 using Katro.Extensions;
 using Katro.Interface.Controls;
 using Katro.Interface.Management;
+using Katro.Power;
 using Katro.Users;
 using System;
 using System.Collections.Generic;
@@ -38,13 +39,21 @@ namespace Katro.Interface
 
         public KatroMenu()
         {
-            var mainLabel = new Label("Katro", FontManager.Inter, 32, Fonts.FontWeight.Bold)
+            var topStackPanel = new StackPanel()
             {
+                Vertical = true,
                 X = 10,
-                Y = 10
+                Y = 10,
+                Spacing = 10
             };
 
-            AddControl(mainLabel);
+            var mainLabel = new Label("Katro", FontManager.Inter, 32, Fonts.FontWeight.Bold);
+            var versionLabel = new Label($"Version {Info.Version}", FontManager.Inter);
+
+            topStackPanel.AddControl(mainLabel);
+            topStackPanel.AddControl(versionLabel);
+
+            AddControl(topStackPanel);
 
             var userStackPanel = new StackPanel()
             {
@@ -62,6 +71,25 @@ namespace Katro.Interface
             userStackPanel.Y = Height - userStackPanel.Height - 10;
 
             AddControl(userStackPanel);
+
+            var actionStackPanel = new StackPanel()
+            {
+                Spacing = 10
+            };
+
+            var shutdownButton = new Icon(IconManager.Shutdown, 24, 24);
+            shutdownButton.OnClick += PowerManager.Shutdown;
+
+            var rebootButton = new Icon(IconManager.Reboot, 24, 24);
+            rebootButton.OnClick += PowerManager.Reboot;
+
+            actionStackPanel.AddControl(shutdownButton);
+            actionStackPanel.AddControl(rebootButton);
+
+            actionStackPanel.Y = userStackPanel.Y;
+            actionStackPanel.X = Width - actionStackPanel.Width - 10;
+
+            AddControl(actionStackPanel);
         }
 
         /// <summary>

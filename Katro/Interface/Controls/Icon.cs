@@ -29,21 +29,33 @@ namespace Katro.Interface.Controls
         /// </summary>
         public Action? OnClick { get; set; }
 
+        /// <summary>
+        /// The X offset of the image.
+        /// </summary>
+        public int OffsetX { get; set; }
+
+        /// <summary>
+        /// The Y offset of the image.
+        /// </summary>
+        public int OffsetY { get; set; }
+
         private Rectangle _bnds;
         private bool _wasPressed;
 
-        public Icon(Image image, int width, int height, byte opacity = 255)
+        public Icon(Image image, int width, int height, int offsetX = 0, int offsetY = 0, byte opacity = 255)
         {
             Image = image;
             Width = width;
             Height = height;
+            OffsetX = offsetX;
+            OffsetY = offsetY;
             Opacity = opacity;
         }
 
         /// <inheritdoc/>
         public override void Update(int x, int y)
         {
-            _bnds = new(x, y, Width, Height);
+            _bnds = new(x + OffsetX, y + OffsetY, Width, Height);
 
             var isPressed = MouseManager.LeftButton;
 
@@ -56,7 +68,7 @@ namespace Katro.Interface.Controls
         /// <inheritdoc/>
         public override void Draw(Canvas canvas, int x, int y)
         {
-            canvas.DrawImage(Image, x, y, Width, Height, Opacity);
+            canvas.DrawImage(Image, x + OffsetX, y + OffsetY, Width, Height, Opacity);
         }
     }
 }

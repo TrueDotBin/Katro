@@ -10,14 +10,13 @@
     <None Remove="Resources\Fonts\Psf\Spleen.psfu" />
     <None Remove="Resources\Fonts\TrueType\InterBold.ttf" />
     <None Remove="Resources\Fonts\TrueType\InterRegular.ttf" />
+    <None Remove="Resources\Images\Icons\Reboot.png" />
+    <None Remove="Resources\Images\Icons\Shutdown.png" />
     <None Remove="Resources\Images\Wallpapers\Katro.png" />
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="Resources\Fonts\Psf\Spleen.psfu" />
-    <EmbeddedResource Include="Resources\Fonts\TrueType\InterBold.ttf" />
-    <EmbeddedResource Include="Resources\Fonts\TrueType\InterRegular.ttf" />
-    <EmbeddedResource Include="Resources\Images\Wallpapers\Katro.png" />
+    <EmbeddedResource Include="Resources\**\*.*" />
   </ItemGroup>
 
   <!-- Core kernel packages -->

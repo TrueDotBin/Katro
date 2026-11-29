@@ -1,0 +1,46 @@
+﻿using Cosmos.Kernel.System.Graphics;
+using Katro.Interface.Apps;
+using Katro.Interface.Controls;
+using Katro.Interface.Windows;
+using System;
+using System.Collections.Generic;
+using System.Text;
+using TrueDotBin.CosmosUtils.Resources;
+
+namespace Katro.Interface.Management
+{
+    /// <summary>
+    /// Manages the desktop environment's icons.
+    /// </summary>
+    public static class IconManager
+    {
+        private static bool _loaded;
+
+        /// <summary>
+        /// The shutdown icon.
+        /// </summary>
+        public static Png Shutdown { get; private set; }
+
+        /// <summary>
+        /// The reboot icon.
+        /// </summary>
+        public static Png Reboot { get; private set; }
+
+        /// <summary>
+        /// Loads all the icons.
+        /// </summary>
+        public static void Load()
+        {
+            if (!EmbeddedResourceLoader.TryLoadResource("Katro.Resources.Images.Icons.Shutdown.png",
+                typeof(Kernel).Assembly, out var shutdownIconBytes))
+                return;
+
+            if (!EmbeddedResourceLoader.TryLoadResource("Katro.Resources.Images.Icons.Reboot.png",
+                typeof(Kernel).Assembly, out var rebootIconBytes))
+                return;
+
+            Shutdown = new(shutdownIconBytes);
+            Reboot = new(rebootIconBytes);
+        }
+    }
+}
