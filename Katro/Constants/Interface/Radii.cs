@@ -20,6 +20,11 @@ namespace Katro.Constants.Interface
         public const int Button = 6;
 
         /// <summary>
+        /// The corner radius of a text box.
+        /// </summary>
+        public const int TextBox = 4;
+
+        /// <summary>
         /// The corner radius of the taskbar.
         /// </summary>
         public const int Taskbar = 16;

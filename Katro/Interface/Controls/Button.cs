@@ -20,7 +20,7 @@ namespace Katro.Interface.Controls
     public sealed class Button : UIControl
     {
         /// <summary>
-        /// The font to use for this label.
+        /// The font to use for this button.
         /// </summary>
         public FontFamily Font { get; set; }
 
