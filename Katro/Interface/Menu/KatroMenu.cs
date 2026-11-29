@@ -79,10 +79,10 @@ namespace Katro.Interface.Menu
             };
 
             var shutdownButton = new Icon(IconManager.Shutdown, 24, 24);
-            shutdownButton.OnClick += MenuActions.Shutdown;
+            shutdownButton.OnClick += () => MenuActions.Shutdown(this);
 
             var rebootButton = new Icon(IconManager.Reboot, 24, 24);
-            rebootButton.OnClick += MenuActions.Reboot;
+            rebootButton.OnClick += () => MenuActions.Reboot(this);
 
             actionStackPanel.AddControl(shutdownButton);
             actionStackPanel.AddControl(rebootButton);
@@ -91,6 +91,23 @@ namespace Katro.Interface.Menu
             actionStackPanel.X = Width - actionStackPanel.Width - 10;
 
             AddControl(actionStackPanel);
+
+            var centerGrid = new GridPanel()
+            {
+                Spacing = 10,
+                Columns = 5,
+                Padding = 2,
+                CellWidth = 64,
+                CellHeight = 64
+            };
+
+            for (int _ = 0; _ < 16; _++)
+                centerGrid.AddControl(new Icon(IconManager.Shutdown, 64, 64));
+
+            AddControl(centerGrid);
+
+            centerGrid.X = (Width - centerGrid.Width) / 2;
+            centerGrid.Y = (Height - centerGrid.Height) / 2;
         }
 
         /// <summary>

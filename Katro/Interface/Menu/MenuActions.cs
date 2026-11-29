@@ -14,8 +14,10 @@ namespace Katro.Interface.Menu
         /// <summary>
         /// Asks the user if they want to restart the device.
         /// </summary>
-        public static void Reboot()
+        public static void Reboot(KatroMenu menu)
         {
+            menu.IsOpen = false;
+
             MessageDialog.Show("Reboot", "Are you sure you want to reboot?", (index) =>
             {
                 if (index == 0)
@@ -26,8 +28,10 @@ namespace Katro.Interface.Menu
         /// <summary>
         /// Asks the user if they want to power off the device.
         /// </summary>
-        public static void Shutdown()
+        public static void Shutdown(KatroMenu menu)
         {
+            menu.IsOpen = false;
+
             MessageDialog.Show("Shutdown", "Are you sure you want to shutdown?", (index) =>
             {
                 if (index == 0)
