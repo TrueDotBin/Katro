@@ -9,7 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Katro.Interface
+namespace Katro.Interface.Menu
 {
     /// <summary>
     /// The application menu.
@@ -78,10 +78,10 @@ namespace Katro.Interface
             };
 
             var shutdownButton = new Icon(IconManager.Shutdown, 24, 24);
-            shutdownButton.OnClick += PowerManager.Shutdown;
+            shutdownButton.OnClick += MenuActions.Shutdown;
 
             var rebootButton = new Icon(IconManager.Reboot, 24, 24);
-            rebootButton.OnClick += PowerManager.Reboot;
+            rebootButton.OnClick += MenuActions.Reboot;
 
             actionStackPanel.AddControl(shutdownButton);
             actionStackPanel.AddControl(rebootButton);

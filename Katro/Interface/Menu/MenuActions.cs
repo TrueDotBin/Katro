@@ -1,0 +1,38 @@
+﻿using Katro.Interface.Dialogs;
+using Katro.Power;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Katro.Interface.Menu
+{
+    /// <summary>
+    /// The actions that get executed when clicking certain buttons.
+    /// </summary>
+    public static class MenuActions
+    {
+        /// <summary>
+        /// Asks the user if they want to restart the device.
+        /// </summary>
+        public static void Reboot()
+        {
+            MessageDialog.Show("Reboot", "Are you sure you want to reboot?", (index) =>
+            {
+                if (index == 0)
+                    PowerManager.Reboot();
+            }, "Yes", "No");
+        }
+
+        /// <summary>
+        /// Asks the user if they want to power off the device.
+        /// </summary>
+        public static void Shutdown()
+        {
+            MessageDialog.Show("Shutdown", "Are you sure you want to shutdown?", (index) =>
+            {
+                if (index == 0)
+                    PowerManager.Shutdown();
+            }, "Yes", "No");
+        }
+    }
+}
