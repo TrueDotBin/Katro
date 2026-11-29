@@ -1,5 +1,6 @@
 ﻿using Cosmos.Kernel.System.Graphics;
 using Katro.Constants.Interface;
+using Katro.Enums.Interface;
 using Katro.Extensions;
 using Katro.Interface.Controls;
 using Katro.Interface.Management;
@@ -41,7 +42,7 @@ namespace Katro.Interface.Menu
         {
             var topStackPanel = new StackPanel()
             {
-                Vertical = true,
+                Orientation = Orientation.Vertical,
                 X = 10,
                 Y = 10,
                 Spacing = 10
@@ -58,7 +59,7 @@ namespace Katro.Interface.Menu
             var userStackPanel = new StackPanel()
             {
                 X = 10,
-                Vertical = true,
+                Orientation = Orientation.Vertical,
                 Spacing = 4
             };
 

@@ -1,5 +1,6 @@
 ﻿
 using Cosmos.Kernel.System.Graphics;
+using Katro.Enums.Interface;
 using Katro.Interface.Management;
 using System.Collections.Generic;
 using System.Linq;
@@ -29,9 +30,9 @@ namespace Katro.Interface.Controls
         public int Padding { get; set; } = 5;
 
         /// <summary>
-        /// Whether this stack panel is vertical.
+        /// The direction in which controls are arranged.
         /// </summary>
-        public bool Vertical { get; set; }
+        public Orientation Orientation { get; set; } = Orientation.Horizontal;
 
         /// <summary>
         /// Adds a control.
@@ -65,17 +66,19 @@ namespace Katro.Interface.Controls
 
             int totalSpacing = Spacing * (controls.Count - 1);
 
-            if (Vertical)
+            switch (Orientation)
             {
-                Width = controls.Max(c => c.Width) + Padding * 2;
-                Height = controls.Sum(c => c.Height)
-                    + totalSpacing + Padding * 2;
-            }
-            else
-            {
-                Width = controls.Sum(c => c.Width)
-                    + totalSpacing + Padding * 2;
-                Height = controls.Max(c => c.Height) + Padding * 2;
+                case Orientation.Horizontal:
+                    Width = controls.Max(c => c.Width) + Padding * 2;
+                    Height = controls.Sum(c => c.Height) + totalSpacing + Padding * 2;
+
+                    break;
+
+                case Orientation.Vertical:
+                    Width = controls.Sum(c => c.Width) + totalSpacing + Padding * 2;
+                    Height = controls.Max(c => c.Height) + Padding * 2;
+
+                    break;
             }
         }
 
@@ -87,17 +90,15 @@ namespace Katro.Interface.Controls
 
             foreach (var control in controls)
             {
-                int controlX = Vertical ? x + Padding : x + currentPosition;
-                int controlY = Vertical ? y + currentPosition : y + Padding;
+                int controlX = Orientation == Orientation.Vertical ? x + Padding : x + currentPosition;
+                int controlY = Orientation == Orientation.Vertical ? y + currentPosition : y + Padding;
 
                 if (canvas is null)
                     control.Update(controlX, controlY);
                 else
                     control.Draw(canvas, controlX, controlY);
 
-                currentPosition += (Vertical
-                    ? control.Height
-                    : control.Width) + Spacing;
+                currentPosition += (Orientation == Orientation.Vertical ? control.Height : control.Width) + Spacing;
             }
         }
 

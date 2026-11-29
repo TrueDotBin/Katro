@@ -1,4 +1,5 @@
-﻿using Katro.Interface.Controls;
+﻿using Katro.Enums.Interface;
+using Katro.Interface.Controls;
 using Katro.Interface.Management;
 using Katro.Interface.Processing;
 using Katro.Users;
@@ -36,7 +37,7 @@ namespace Katro.Interface.Apps
 
             var stack = new StackPanel()
             {
-                Vertical = true,
+                Orientation = Orientation.Vertical,
                 Spacing = 10,
                 Padding = 10
             };
