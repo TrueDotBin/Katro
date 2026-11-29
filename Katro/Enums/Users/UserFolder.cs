@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Katro.Enums
+namespace Katro.Enums.Users
 {
     /// <summary>
     /// Extra folders for user accounts.

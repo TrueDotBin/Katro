@@ -13,6 +13,7 @@ using Katro.Constants.Shell;
 using Katro.Users;
 using Katro.Shell.Commands.Network;
 using Katro.Shell.Commands.Graphics;
+using Katro.Enums.Users;
 
 namespace Katro.Shell
 {
@@ -112,7 +113,7 @@ namespace Katro.Shell
 
             context.Shell = this;
 
-            var isSuperuser = UserManager.IsType(Enums.UserType.Superuser) || UserManager.Elevated;
+            var isSuperuser = UserManager.IsType(UserType.Superuser) || UserManager.Elevated;
             if (cmd.RequiresSuperuser && !isSuperuser)
             {
                 s_logger.Log(LogLevel.Error, "Permission denied");

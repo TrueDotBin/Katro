@@ -1,6 +1,6 @@
 ﻿using Katro.Constants.FileSystem;
 using Katro.Crypto;
-using Katro.Enums;
+using Katro.Enums.Users;
 using Katro.FileSystem;
 using Katro.Output;
 using System;

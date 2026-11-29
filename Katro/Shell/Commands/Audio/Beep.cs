@@ -1,5 +1,5 @@
 ﻿using Katro.Constants.Shell;
-using Katro.Enums;
+using Katro.Enums.Commands;
 using System;
 using System.Collections.Generic;
 using System.Text;

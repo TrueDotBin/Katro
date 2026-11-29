@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Katro.Enums
+namespace Katro.Enums.Commands
 {
     /// <summary>
     /// The category of a command, e.g., file system

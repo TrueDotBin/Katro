@@ -1,7 +1,7 @@
 ﻿using Cosmos.Kernel.System.Diagnostics;
 using Katro.Constants.Shell;
 using Katro.Crypto;
-using Katro.Enums;
+using Katro.Enums.Commands;
 using Katro.Output;
 using Katro.Users;
 

@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Katro.Enums
+namespace Katro.Enums.Users
 {
     /// <summary>
     /// The type of a <see cref="User"/>.

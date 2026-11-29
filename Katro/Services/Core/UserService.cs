@@ -1,4 +1,5 @@
 ﻿using Katro.Configuration;
+using Katro.Enums.Users;
 using Katro.FileSystem;
 using Katro.Services.Abstractions;
 using Katro.Users;
@@ -32,7 +33,7 @@ namespace Katro.Services.Core
                 if (UserManager.GetUsers().Count == 0)
                 {
                     Logger.Log(LogLevel.Warning, "No users found, creating default users");
-                    UserManager.AddUser("root", string.Empty, Enums.UserType.Superuser);
+                    UserManager.AddUser("root", string.Empty, UserType.Superuser);
 
                     Logger.Log(LogLevel.Warning, "The root account has no password, CHANGE IT IMMEDIATELY!");
                     Logger.Log(LogLevel.Warning, "passwd root");

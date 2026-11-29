@@ -1,7 +1,7 @@
 ﻿using Katro.Constants.FileSystem;
 using Katro.Converters;
 using Katro.Crypto;
-using Katro.Enums;
+using Katro.Enums.Users;
 using System;
 using System.Collections.Generic;
 using System.Security.Cryptography;

@@ -1,7 +1,7 @@
 ﻿using Cosmos.Kernel.System.Diagnostics;
 using Cosmos.Kernel.System.Network;
 using Katro.Constants.Shell;
-using Katro.Enums;
+using Katro.Enums.Commands;
 using Katro.Network;
 using Katro.Output;
 

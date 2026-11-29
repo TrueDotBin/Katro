@@ -1,6 +1,6 @@
 ﻿using Cosmos.Kernel.System.Diagnostics;
 using Katro.Constants.Shell;
-using Katro.Enums;
+using Katro.Enums.Commands;
 using Katro.Output;
 
 namespace Katro.Shell.Commands.System

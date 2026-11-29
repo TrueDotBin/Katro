@@ -1,4 +1,4 @@
-﻿using Katro.Enums;
+﻿using Katro.Enums.Users;
 using Katro.FileSystem;
 using Katro.Shell.Commands;
 using Katro.Users;
