@@ -69,14 +69,14 @@ namespace Katro.Interface.Controls
             switch (Orientation)
             {
                 case Orientation.Horizontal:
-                    Width = controls.Max(c => c.Width) + Padding * 2;
-                    Height = controls.Sum(c => c.Height) + totalSpacing + Padding * 2;
+                    Width = controls.Sum(c => c.Width) + totalSpacing + Padding * 2;
+                    Height = controls.Max(c => c.Height) + Padding * 2;
 
                     break;
 
                 case Orientation.Vertical:
-                    Width = controls.Sum(c => c.Width) + totalSpacing + Padding * 2;
-                    Height = controls.Max(c => c.Height) + Padding * 2;
+                    Width = controls.Max(c => c.Width) + Padding * 2;
+                    Height = controls.Sum(c => c.Height) + totalSpacing + Padding * 2;
 
                     break;
             }
