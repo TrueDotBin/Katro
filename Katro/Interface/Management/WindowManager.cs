@@ -27,6 +27,9 @@ namespace Katro.Interface.Management
         private static UIWindow? _currentFocus;
         private static int _lastX;
         private static int _lastY;
+        private static bool _isGrabbing;
+        private static bool _wasPressed;
+
         private const int TitlebarHeight = 20;
         private const int TitlebarMargin = 5;
 
@@ -70,37 +73,47 @@ namespace Katro.Interface.Management
         }
 
         /// <summary>
-        /// Allows the user to move each window.
+        /// Updates every single window.
         /// </summary>
         public static void Update()
         {
-            if (_currentFocus is not null)
+            if (_currentFocus is not null && _isGrabbing && MouseManager.LeftButton)
             {
                 _currentFocus.Data.X = MouseManager.X - _lastX;
                 _currentFocus.Data.Y = MouseManager.Y - _lastY;
             }
 
-            foreach (var window in Windows.ToList())
-            {
-                var bounds = new Rectangle(window.Data.X + TitlebarMargin, window.Data.Y + TitlebarMargin,
-                    window.Data.Width - TitlebarMargin, TitlebarHeight);
+            if (!MouseManager.LeftButton)
+                _isGrabbing = false;
 
-                if (MouseCollisionManager.IsColliding(bounds) && MouseManager.LeftButton)
-                {
-                    _currentFocus = window;
-                    _lastX = MouseManager.X - _currentFocus.Data.X;
-                    _lastY = MouseManager.Y - _currentFocus.Data.Y;
-                }
-                else
-                {
-                    _currentFocus = null;
-                }
+            var snapshot = Windows.ToList();
+            for (int i = snapshot.Count - 1; i >= 0; i--)
+            {
+                var clicked = MouseManager.LeftButton && !_wasPressed;
+                var window = snapshot[i];
+
+                var bounds = new Rectangle(window.Data.X + TitlebarMargin, window.Data.Y + TitlebarMargin,
+                    window.Data.Width - (TitlebarMargin * 2), TitlebarHeight);
 
                 if (window.Data.Borderless)
                     window.Update(window.Data.X, window.Data.Y);
                 else
                     window.Update(window.Data.X, window.Data.Y + TitlebarMargin + TitlebarHeight);
+
+                if (MouseCollisionManager.IsColliding(bounds) && clicked)
+                {
+                    _isGrabbing = true;
+                    _currentFocus = window;
+                    BringToFront(_currentFocus);
+
+                    _lastX = MouseManager.X - _currentFocus.Data.X;
+                    _lastY = MouseManager.Y - _currentFocus.Data.Y;
+
+                    break;
+                }
             }
+
+            _wasPressed = MouseManager.LeftButton;
         }
 
         /// <summary>
@@ -112,6 +125,15 @@ namespace Katro.Interface.Management
             {
                 DrawWindow(canvas, window);
             }
+        }
+
+        /// <summary>
+        /// Brings a window to the front.
+        /// </summary>
+        public static void BringToFront(UIWindow window)
+        {
+            Windows.Remove(window);
+            Windows.Add(window);
         }
     }
 }
