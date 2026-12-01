@@ -1,4 +1,6 @@
 ﻿using Katro.Interface.Dialogs;
+using Katro.Interface.Management;
+using Katro.Interface.Processing;
 using Katro.Power;
 using System;
 using System.Collections.Generic;
@@ -37,6 +39,15 @@ namespace Katro.Interface.Menu
                 if (index == 0)
                     PowerManager.Shutdown();
             }, "Yes", "No");
+        }
+
+        /// <summary>
+        /// Starts a process.
+        /// </summary>
+        public static void Start(KatroMenu menu, Process process)
+        {
+            menu.IsOpen = false;
+            ProcessManager.Start(process);
         }
     }
 }

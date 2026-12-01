@@ -2,6 +2,7 @@
 using Katro.Constants.Interface;
 using Katro.Enums.Interface;
 using Katro.Extensions;
+using Katro.Interface.Apps;
 using Katro.Interface.Controls;
 using Katro.Interface.Management;
 using Katro.Power;
@@ -101,8 +102,10 @@ namespace Katro.Interface.Menu
                 CellHeight = 64
             };
 
-            for (int _ = 0; _ < 16; _++)
-                centerGrid.AddControl(new Icon(IconManager.Shutdown, 64, 64));
+            var infoAppIcon = new Icon(IconManager.InfoApp, 64, 64);
+            infoAppIcon.OnClick += () => MenuActions.Start(this, new InformationApp());
+
+            centerGrid.AddControl(infoAppIcon);
 
             AddControl(centerGrid);
 

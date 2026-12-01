@@ -28,7 +28,7 @@ namespace Katro.Interface.Processing
         public ProcessState State { get; set; }
 
         /// <summary>
-        /// Associated the window.
+        /// Associates the window with this process, use this after creating the window and adding its controls.
         /// </summary>
         public void AssociateWindow()
         {

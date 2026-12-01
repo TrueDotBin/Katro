@@ -27,6 +27,11 @@ namespace Katro.Interface.Management
         public static Png Reboot { get; private set; }
 
         /// <summary>
+        /// The icon for the information app.
+        /// </summary>
+        public static Png InfoApp { get; private set; }
+
+        /// <summary>
         /// Loads all the icons.
         /// </summary>
         public static void Load()
@@ -39,8 +44,13 @@ namespace Katro.Interface.Management
                 typeof(Kernel).Assembly, out var rebootIconBytes))
                 return;
 
+            if (!EmbeddedResourceLoader.TryLoadResource("Katro.Resources.Images.Icons.InformationApp.png",
+                typeof(Kernel).Assembly, out var infoAppIconBytes))
+                return;
+
             Shutdown = new(shutdownIconBytes);
             Reboot = new(rebootIconBytes);
+            InfoApp = new(infoAppIconBytes);
         }
     }
 }
