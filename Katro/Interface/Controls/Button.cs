@@ -42,7 +42,15 @@ namespace Katro.Interface.Controls
         /// <summary>
         /// The color of this button.
         /// </summary>
-        public Color Background { get; set; } = PaletteManager.Current.GetColor(ColorRoles.Background);
+        public Color Background
+        {
+            get;
+            set
+            {
+                field = value;
+                _states = new(value);
+            }
+        } = PaletteManager.Current.GetColor(ColorRoles.Background);
 
         /// <summary>
         /// The color of this button's label.
@@ -62,6 +70,7 @@ namespace Katro.Interface.Controls
         private Rectangle _bnds;
         private Action _onClick;
         private Color _currentBg;
+        private ColorStates _states;
 
         private const int Padding = 5;
 
@@ -76,21 +85,23 @@ namespace Katro.Interface.Controls
             var textSize = FontManager.Measure(Text, Font, Weight, FontSize);
             Width = textSize.Width + Padding;
             Height = textSize.Height + Padding;
+
+            _states = new(Background);
         }
 
         /// <inheritdoc/>
         public override void Update(int x, int y)
         {
             _bnds = new(x, y, Width, Height);
-            _currentBg = Background;
+            _currentBg = _states.Normal;
 
             if (MouseCollisionManager.IsColliding(_bnds))
             {
-                _currentBg = ColorHelper.Lighten(Background, 10);
+                _currentBg = _states.Hover;
                 CursorManager.State = Enums.Interface.MouseCursorState.Hand;
 
                 if (MouseButtonManager.LeftButton.Held)
-                    _currentBg = ColorHelper.Darken(Background, 10);
+                    _currentBg = _states.Press;
 
                 if (MouseButtonManager.LeftButton.Released)
                     _onClick.Invoke();

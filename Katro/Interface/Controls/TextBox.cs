@@ -48,7 +48,15 @@ namespace Katro.Interface.Controls
         /// <summary>
         /// The color of this text box.
         /// </summary>
-        public Color Background { get; set; } = PaletteManager.Current.GetColor(ColorRoles.Background);
+        public Color Background
+        {
+            get;
+            set
+            {
+                field = value;
+                _states = new(value);
+            }
+        } = PaletteManager.Current.GetColor(ColorRoles.Background);
 
         /// <summary>
         /// The color of this text box's label.
@@ -63,6 +71,7 @@ namespace Katro.Interface.Controls
         private int _cursor = 0;
         private int _textOffset;
         private Canvas _textCanvas;
+        private ColorStates _states;
 
         public TextBox(FontFamily font, int width, int size = 16, FontWeight weight = FontWeight.Regular, string? placeholder = null)
         {
@@ -75,6 +84,8 @@ namespace Katro.Interface.Controls
 
             var clipWidth = Width - Padding * 2;
             _textCanvas = new Canvas(clipWidth, Height);
+
+            _states = new(Background);
         }
 
         private void HandleKey(KeyEvent key)
@@ -147,7 +158,7 @@ namespace Katro.Interface.Controls
             _currentBg = Background;
 
             if (!_isFocused)
-                _currentBg = ColorHelper.Darken(Background, 10);
+                _currentBg = _states.Press;
 
             if (MouseButtonManager.LeftButton.Pressed)
                 _isFocused = MouseCollisionManager.IsColliding(_bnds);
@@ -155,7 +166,7 @@ namespace Katro.Interface.Controls
             if (MouseCollisionManager.IsColliding(_bnds))
             {
                 CursorManager.State = MouseCursorState.Arrow;
-                _currentBg = ColorHelper.Lighten(Background, 10);
+                _currentBg = _states.Hover;
             }
             else
             {
