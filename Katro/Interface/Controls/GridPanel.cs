@@ -13,11 +13,6 @@ namespace Katro.Interface.Controls
     /// </summary>
     public sealed class GridPanel : UIControl
     {
-        private int _spacing = 5;
-        private int _padding = 5;
-        private int _cellWidth = 100;
-        private int _cellHeight = 100;
-        private int _cols = 2;
         private List<UIControl> _controls = [];
 
         /// <summary>
@@ -30,10 +25,10 @@ namespace Katro.Interface.Controls
         /// </summary>
         public int Spacing
         {
-            get => _spacing;
+            get;
             set
             {
-                _spacing = value;
+                field = value;
                 CalculateLayout(_controls);
             }
         }
@@ -43,10 +38,10 @@ namespace Katro.Interface.Controls
         /// </summary>
         public int Padding
         {
-            get => _padding;
+            get;
             set
             {
-                _padding = value;
+                field = value;
                 CalculateLayout(_controls);
             }
         }
@@ -56,10 +51,10 @@ namespace Katro.Interface.Controls
         /// </summary>
         public int CellWidth
         {
-            get => _cellWidth;
+            get;
             set
             {
-                _cellWidth = value;
+                field = value;
                 CalculateLayout(_controls);
             }
         }
@@ -69,10 +64,10 @@ namespace Katro.Interface.Controls
         /// </summary>
         public int CellHeight
         {
-            get => _cellHeight;
+            get;
             set
             {
-                _cellHeight = value;
+                field = value;
                 CalculateLayout(_controls);
             }
         }
@@ -82,10 +77,10 @@ namespace Katro.Interface.Controls
         /// </summary>
         public int Columns
         {
-            get => _cols;
+            get;
             set
             {
-                _cols = value;
+                field = value;
                 CalculateLayout(_controls);
             }
         }

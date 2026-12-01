@@ -12,8 +12,6 @@ namespace Katro.Interface.Controls
     /// </summary>
     public sealed class StackPanel : UIControl
     {
-        private int _spacing = 5;
-        private int _padding = 5;
         private List<UIControl> _controls = [];
 
         /// <summary>
@@ -26,10 +24,10 @@ namespace Katro.Interface.Controls
         /// </summary>
         public int Spacing
         {
-            get => _spacing;
+            get;
             set
             {
-                _spacing = value;
+                field = value;
                 CalculateLayout(_controls);
             }
         }
@@ -39,10 +37,10 @@ namespace Katro.Interface.Controls
         /// </summary>
         public int Padding
         {
-            get => _padding;
+            get;
             set
             {
-                _padding = value;
+                field = value;
                 CalculateLayout(_controls);
             }
         }
