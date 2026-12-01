@@ -61,7 +61,7 @@ namespace Katro.Interface.Controls
             {
                 CursorManager.State = Enums.Interface.MouseCursorState.Hand;
 
-                if (MouseButtonManager.LeftButton.Pressed)
+                if (MouseButtonManager.LeftButton.Released)
                     OnClick?.Invoke();
             }
             else

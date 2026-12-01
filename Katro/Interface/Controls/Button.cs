@@ -90,12 +90,10 @@ namespace Katro.Interface.Controls
                 CursorManager.State = Enums.Interface.MouseCursorState.Hand;
 
                 if (MouseButtonManager.LeftButton.Held)
-                {
                     _currentBg = ColorHelper.Darken(Background, 10);
 
-                    if (MouseButtonManager.LeftButton.Released)
-                        _onClick.Invoke();
-                }
+                if (MouseButtonManager.LeftButton.Released)
+                    _onClick.Invoke();
             }
             else
             {
