@@ -1,6 +1,7 @@
 ﻿using Cosmos.Kernel.System.Graphics;
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace Katro.Interface.Images
@@ -10,12 +11,12 @@ namespace Katro.Interface.Images
     /// </summary>
     public sealed class RawImage : Image
     {
+        [UnsafeAccessor(UnsafeAccessorKind.Method, Name = "set_RawData")]
+        private static extern void SetRawData(Image image, int[] data);
+
         public RawImage(int width, int height, int[] data, ColorDepth depth) : base(width, height, depth)
         {
-            // i dont want to suffer with reflection workarounds just for this bullshit to work but i have to
-
-            var property = typeof(Image).GetProperty(nameof(Image.RawData));
-            property!.SetValue(this, (int[])data.Clone());
+            SetRawData(this, (int[])data.Clone());
         }
     }
 }
