@@ -34,6 +34,7 @@ namespace Katro.Interface.Management
             if (IsRunning)
                 return;
 
+            CursorManager.Load();
             IconManager.Load();
             WallpaperManager.Load();
             FontManager.Load();

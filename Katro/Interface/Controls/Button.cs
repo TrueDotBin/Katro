@@ -90,6 +90,7 @@ namespace Katro.Interface.Controls
             if (MouseCollisionManager.IsColliding(_bnds))
             {
                 _currentBg = ColorHelper.Lighten(Background, 10);
+                CursorManager.State = Enums.Interface.MouseCursorState.Hand;
 
                 if (isPressed)
                 {
@@ -98,6 +99,10 @@ namespace Katro.Interface.Controls
                     if (!_wasPressed)
                         _onClick.Invoke();
                 }
+            }
+            else
+            {
+                CursorManager.State = Enums.Interface.MouseCursorState.Arrow;
             }
 
             _wasPressed = isPressed;

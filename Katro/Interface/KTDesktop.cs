@@ -43,7 +43,7 @@ namespace Katro.Interface
 
             Taskbar.Draw(Display);
 
-            Display.DrawFilledRectangle(Color.White, MouseManager.X, MouseManager.Y, 5, 5);
+            CursorManager.Draw(Display);
             Display.Display();
         }
 

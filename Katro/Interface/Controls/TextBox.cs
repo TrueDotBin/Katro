@@ -156,7 +156,14 @@ namespace Katro.Interface.Controls
                 _isFocused = MouseCollisionManager.IsColliding(_bnds);
 
             if (MouseCollisionManager.IsColliding(_bnds))
+            {
+                CursorManager.State = MouseCursorState.Arrow;
                 _currentBg = ColorHelper.Lighten(Background, 10);
+            }
+            else
+            {
+                CursorManager.State = MouseCursorState.Hand;
+            }
 
             if (_isFocused && KeyboardManager.TryReadKey(out var info))
                 HandleKey(info);

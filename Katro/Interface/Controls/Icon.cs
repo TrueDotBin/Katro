@@ -2,6 +2,7 @@
 using Cosmos.Kernel.System.Input;
 using Katro.Interface.Colors;
 using Katro.Interface.Input;
+using Katro.Interface.Management;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -59,8 +60,16 @@ namespace Katro.Interface.Controls
 
             var isPressed = MouseManager.LeftButton;
 
-            if (MouseCollisionManager.IsColliding(_bnds) && isPressed && !_wasPressed)
-                OnClick?.Invoke();
+            if (MouseCollisionManager.IsColliding(_bnds))
+            {
+                CursorManager.State = Enums.Interface.MouseCursorState.Hand;
+                if (isPressed && !_wasPressed)
+                    OnClick?.Invoke();
+            }
+            else
+            {
+                CursorManager.State = Enums.Interface.MouseCursorState.Arrow;
+            }
 
             _wasPressed = isPressed;
         }
