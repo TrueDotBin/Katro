@@ -18,7 +18,15 @@ namespace Katro.Interface.Controls
         /// <summary>
         /// The image that should be displayed.
         /// </summary>
-        public Image Image { get; set; }
+        public Image Image
+        {
+            get;
+            set
+            {
+                field = value;
+                _states = new(field);
+            }
+        }
 
         /// <summary>
         /// The opacity of this image.
@@ -41,6 +49,8 @@ namespace Katro.Interface.Controls
         public int OffsetY { get; set; }
 
         private Rectangle _bnds;
+        private Image _currentImage;
+        private ImageStates _states;
 
         public Icon(Image image, int width, int height, int offsetX = 0, int offsetY = 0, byte opacity = 255)
         {
@@ -50,16 +60,23 @@ namespace Katro.Interface.Controls
             OffsetX = offsetX;
             OffsetY = offsetY;
             Opacity = opacity;
+
+            _states = new(Image);
         }
 
         /// <inheritdoc/>
         public override void Update(int x, int y)
         {
             _bnds = new(x + OffsetX, y + OffsetY, Width, Height);
+            _currentImage = Image;
 
             if (MouseCollisionManager.IsColliding(_bnds))
             {
+                _currentImage = _states.Hover;
                 CursorManager.State = Enums.Interface.MouseCursorState.Hand;
+
+                if (MouseButtonManager.LeftButton.Held)
+                    _currentImage = _states.Press;
 
                 if (MouseButtonManager.LeftButton.Released)
                     OnClick?.Invoke();
@@ -73,7 +90,7 @@ namespace Katro.Interface.Controls
         /// <inheritdoc/>
         public override void Draw(Canvas canvas, int x, int y)
         {
-            canvas.DrawImage(Image, x + OffsetX, y + OffsetY, Width, Height, Opacity);
+            canvas.DrawImage(_currentImage, x + OffsetX, y + OffsetY, Width, Height, Opacity);
         }
     }
 }
