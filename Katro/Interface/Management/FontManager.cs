@@ -53,10 +53,12 @@ namespace Katro.Interface.Management
         /// </summary>
         public static void DrawString(Canvas canvas, FontFamily family, string str,
             FontWeight weight, Color color, int size, HorizontalAlignment horizontal,
-            VerticalAlignment vertical, Rectangle rect)
+            VerticalAlignment vertical, Rectangle rect, int offsetX = 0, int offsetY = 0)
         {
+            var offsetRect = new Rectangle(rect.X + offsetX, rect.Y + offsetY, rect.Width, rect.Height);
+
             var font = family.Fonts[weight];
-            canvas.DrawStringAligned(str, font, size, color, rect, horizontal, vertical);
+            canvas.DrawStringAligned(str, font, size, color, offsetRect, horizontal, vertical);
         }
 
         /// <summary>

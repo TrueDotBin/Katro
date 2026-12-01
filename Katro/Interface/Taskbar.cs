@@ -6,7 +6,9 @@ using Katro.Interface.Management;
 using Katro.Interface.Menu;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Text;
+using TrueDotBin.CosmosUtils.Graphics;
 
 namespace Katro.Interface
 {
@@ -48,8 +50,16 @@ namespace Katro.Interface
         /// </summary>
         public void Draw(Canvas canvas)
         {
-            canvas.DrawFilledRoundedRectangle(PaletteManager.Current.GetColor(ColorRoles.Taskbar), Margin,
-                Margin, canvas.Width - (Margin * 2), Height, Radii.Taskbar);
+            var taskbarRect = new Rectangle(Margin, Margin, canvas.Width - (Margin * 2), Height);
+
+            canvas.DrawFilledRoundedRectangle(PaletteManager.Current.GetColor(ColorRoles.Taskbar), taskbarRect.X,
+                taskbarRect.Y, taskbarRect.Width, taskbarRect.Height, Radii.Taskbar);
+
+            var timeString = DateTime.Now.ToString("HH:mm:ss");
+
+            FontManager.DrawString(canvas, FontManager.Inter, timeString, Fonts.FontWeight.Regular,
+                PaletteManager.Current.GetColor(ColorRoles.Foreground), 16, HorizontalAlignment.Right,
+                VerticalAlignment.Center, taskbarRect, -10);
 
             _startButton.Draw(canvas);
 
