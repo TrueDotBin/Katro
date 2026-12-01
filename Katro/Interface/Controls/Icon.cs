@@ -41,7 +41,6 @@ namespace Katro.Interface.Controls
         public int OffsetY { get; set; }
 
         private Rectangle _bnds;
-        private bool _wasPressed;
 
         public Icon(Image image, int width, int height, int offsetX = 0, int offsetY = 0, byte opacity = 255)
         {
@@ -58,20 +57,17 @@ namespace Katro.Interface.Controls
         {
             _bnds = new(x + OffsetX, y + OffsetY, Width, Height);
 
-            var isPressed = MouseManager.LeftButton;
-
             if (MouseCollisionManager.IsColliding(_bnds))
             {
                 CursorManager.State = Enums.Interface.MouseCursorState.Hand;
-                if (isPressed && !_wasPressed)
+
+                if (MouseButtonManager.LeftButton.Pressed)
                     OnClick?.Invoke();
             }
             else
             {
                 CursorManager.State = Enums.Interface.MouseCursorState.Arrow;
             }
-
-            _wasPressed = isPressed;
         }
 
         /// <inheritdoc/>

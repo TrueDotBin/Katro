@@ -4,6 +4,7 @@ using Cosmos.Kernel.System.Input;
 using Katro.Constants.Interface;
 using Katro.Interface.Controls;
 using Katro.Interface.Fonts;
+using Katro.Interface.Input;
 using Katro.Interface.Management;
 using System;
 using System.Collections.Generic;
@@ -52,6 +53,8 @@ namespace Katro.Interface
         /// </summary>
         public void Update()
         {
+            MouseButtonManager.Update();
+
             Taskbar.Update();
             ProcessManager.Update();
             WindowManager.Update();

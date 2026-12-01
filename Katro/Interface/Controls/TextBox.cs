@@ -59,7 +59,6 @@ namespace Katro.Interface.Controls
 
         private bool _isFocused;
         private Color _currentBg;
-        private bool _wasPressed;
         private Rectangle _bnds;
         private int _cursor = 0;
         private int _textOffset;
@@ -150,9 +149,7 @@ namespace Katro.Interface.Controls
             if (!_isFocused)
                 _currentBg = ColorHelper.Darken(Background, 10);
 
-            var isPressed = MouseManager.LeftButton;
-
-            if (isPressed && !_wasPressed)
+            if (MouseButtonManager.LeftButton.Pressed)
                 _isFocused = MouseCollisionManager.IsColliding(_bnds);
 
             if (MouseCollisionManager.IsColliding(_bnds))
@@ -169,8 +166,6 @@ namespace Katro.Interface.Controls
                 HandleKey(info);
 
             UpdateTextOffset();
-
-            _wasPressed = isPressed;
         }
 
         /// <inheritdoc/>

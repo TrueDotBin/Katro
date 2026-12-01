@@ -60,7 +60,6 @@ namespace Katro.Interface.Controls
         public VerticalAlignment VerticalAlignment { get; set; } = VerticalAlignment.Center;
 
         private Rectangle _bnds;
-        private bool _wasPressed;
         private Action _onClick;
         private Color _currentBg;
 
@@ -85,18 +84,16 @@ namespace Katro.Interface.Controls
             _bnds = new(x, y, Width, Height);
             _currentBg = Background;
 
-            var isPressed = MouseManager.LeftButton;
-
             if (MouseCollisionManager.IsColliding(_bnds))
             {
                 _currentBg = ColorHelper.Lighten(Background, 10);
                 CursorManager.State = Enums.Interface.MouseCursorState.Hand;
 
-                if (isPressed)
+                if (MouseButtonManager.LeftButton.Held)
                 {
                     _currentBg = ColorHelper.Darken(Background, 10);
 
-                    if (!_wasPressed)
+                    if (MouseButtonManager.LeftButton.Released)
                         _onClick.Invoke();
                 }
             }
@@ -104,8 +101,6 @@ namespace Katro.Interface.Controls
             {
                 CursorManager.State = Enums.Interface.MouseCursorState.Arrow;
             }
-
-            _wasPressed = isPressed;
         }
 
         /// <inheritdoc/>

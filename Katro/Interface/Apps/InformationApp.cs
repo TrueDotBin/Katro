@@ -55,7 +55,7 @@ namespace Katro.Interface.Apps
                 "",
                 $"Current theme: {PaletteManager.Current.Name}",
                 "",
-                $"Built with Cosmos {Kernel.VersionString}" // cosmos property that displays the current version
+                $"Built with Cosmos {Kernel.VersionString}" // cosmos property that displays the current cosmos version
             ];
 
             var headingLabel = new Label("About this system", FontManager.Inter, 32, Fonts.FontWeight.Bold);
