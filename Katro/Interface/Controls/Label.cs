@@ -1,5 +1,6 @@
 ﻿using Cosmos.Kernel.System.Graphics;
 using Katro.Constants.Interface;
+using Katro.Interface.Colors;
 using Katro.Interface.Fonts;
 using Katro.Interface.Management;
 using System;

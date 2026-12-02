@@ -7,6 +7,7 @@ using Katro.Interface.Controls;
 using Katro.Enums.Interface;
 using Katro.Interface.Management;
 using Katro.Users;
+using Katro.Interface.Colors;
 
 namespace Katro.Interface.Apps
 {

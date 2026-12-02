@@ -1,6 +1,7 @@
 ﻿using Cosmos.Kernel.System.Graphics;
 using Katro.Constants.Interface;
 using Katro.Extensions;
+using Katro.Interface.Colors;
 using Katro.Interface.Controls;
 using Katro.Interface.Management;
 using Katro.Interface.Menu;

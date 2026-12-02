@@ -3,6 +3,7 @@ using Cosmos.Kernel.System.Graphics.Rendering3D;
 using Cosmos.Kernel.System.Input;
 using Katro.Constants.Interface;
 using Katro.Extensions;
+using Katro.Interface.Colors;
 using Katro.Interface.Fonts;
 using Katro.Interface.Input;
 using Katro.Interface.Management;

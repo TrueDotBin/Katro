@@ -3,6 +3,7 @@ using Katro.Constants.Interface;
 using Katro.Enums.Interface;
 using Katro.Extensions;
 using Katro.Interface.Apps;
+using Katro.Interface.Colors;
 using Katro.Interface.Controls;
 using Katro.Interface.Management;
 using Katro.Power;
