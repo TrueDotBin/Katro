@@ -17,7 +17,7 @@ namespace Katro.Interface.Apps
     public sealed class InformationApp : Process
     {
         private const int Padding = 30;
-        private const int VerticalPadding = 40;
+        private const int VerticalPadding = 45;
     
         public InformationApp()
         {
