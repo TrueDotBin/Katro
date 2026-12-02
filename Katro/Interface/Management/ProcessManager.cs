@@ -50,15 +50,21 @@ namespace Katro.Interface.Management
             => _processes.FirstOrDefault(p => p.Id == id);
 
         /// <summary>
+        /// Stops a process.
+        /// </summary>
+        /// <remarks>
+        /// If you want to forcefully terminate a process, use <see cref="Terminate(Process)"/>
+        /// </remarks>
+        public static void Stop(Process proc)
+        {
+            proc.State = ProcessState.Exited;
+        }
+
+        /// <summary>
         /// Terminates a process.
         /// </summary>
         public static void Terminate(Process proc)
-        {
-            proc.State = ProcessState.Exited;
-
-            if (proc.Window is not null)
-                WindowManager.Close(proc.Window);
-        }
+            => _processes.Remove(proc);
 
         /// <summary>
         /// Terminates a process by its ID.
@@ -71,6 +77,22 @@ namespace Katro.Interface.Management
                 return;
 
             Terminate(proc);
+        }
+
+        /// <summary>
+        /// Stops a process by its ID.
+        /// </summary>
+        /// <remarks>
+        /// If you want to forcefully terminate a process, use <see cref="Terminate(int)"/>
+        /// </remarks>
+        public static void Stop(int id)
+        {
+            var proc = GetById(id);
+
+            if (proc is null)
+                return;
+
+            Stop(proc);
         }
     }
 }

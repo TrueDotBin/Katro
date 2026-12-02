@@ -38,12 +38,17 @@ namespace Katro.Interface.Management
         /// Whether the cursor should be drawn.
         /// </summary>
         public static bool Visible { get; set; } = true;
+        
+        private static bool _hasLoaded;
 
         /// <summary>
         /// Loads the cursor.
         /// </summary>
         public static void Load()
         {
+            if (_hasLoaded)
+                return;
+
             if (!EmbeddedResourceLoader.TryLoadResource("Katro.Resources.Images.Cursors.Arrow.png",
                 typeof(Kernel).Assembly, out var arrowCursorBytes))
                 return;
@@ -59,6 +64,8 @@ namespace Katro.Interface.Management
             Arrow = new(arrowCursorBytes);
             Hand = new(handCursorBytes);
             Text = new(textCursorBytes);
+
+            _hasLoaded = true;
         }
 
         private static Image GetCursorImage()

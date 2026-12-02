@@ -4,6 +4,7 @@ using Cosmos.Kernel.System.Input;
 using Katro.Constants.Interface;
 using Katro.Extensions;
 using Katro.Interface.Colors;
+using Katro.Interface.Controls;
 using Katro.Interface.Fonts;
 using Katro.Interface.Input;
 using Katro.Interface.Management;
@@ -31,8 +32,9 @@ namespace Katro.Interface.Windows
         private static int _cascadeY;
 
         private const int CascadeOffset = 5;
-        private const int TitlebarHeight = 20;
+        private const int TitlebarHeight = 24;
         private const int TitlebarMargin = 5;
+        private const int ButtonMargin = 5;
 
         private static void DrawWindowBody(Canvas canvas, WindowData data)
         {
@@ -71,6 +73,20 @@ namespace Katro.Interface.Windows
                 window.Draw(window.Data.Position.X, window.Data.Position.Y, canvas);
             else
                 window.Draw(window.Data.Position.X, window.Data.Position.Y + TitlebarMargin + TitlebarHeight, canvas);
+        }
+
+        private static void AddTitlebarControls(UIWindow window)
+        {
+            var size = TitlebarHeight - 2;
+            var closeButton = new Icon(IconManager.Close, size, size)
+            {
+                X = window.Data.Width - size - TitlebarMargin - ButtonMargin,
+                Y = -TitlebarHeight + (TitlebarHeight - size) / 2
+            };
+
+            closeButton.OnClick += () => Close(window);
+
+            window.AddControl(closeButton);
         }
 
         private static (int X, int Y) DetermineWindowPosition(UIWindow window, int screenWidth = 0, int screenHeight = 0)
@@ -179,7 +195,12 @@ namespace Katro.Interface.Windows
         /// Closes a window.
         /// </summary>
         public static void Close(UIWindow window)
-            => _windows.Remove(window);
+        {
+            if (window.Process is not null)
+                ProcessManager.Stop(window.Process);
+
+            _windows.Remove(window);
+        }
 
         /// <summary>
         /// Adds a new window.
@@ -193,6 +214,8 @@ namespace Katro.Interface.Windows
             var (x, y) = DetermineWindowPosition(window, screenWidth, screenHeight);
             window.Data.Position.X = x;
             window.Data.Position.Y = y;
+
+            AddTitlebarControls(window);
 
             _windows.Add(window);
         }

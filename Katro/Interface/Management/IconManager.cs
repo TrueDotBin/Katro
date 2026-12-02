@@ -14,12 +14,17 @@ namespace Katro.Interface.Management
     /// </summary>
     public static class IconManager
     {
-        private static bool _loaded;
+        private static bool _hasLoaded;
 
         /// <summary>
         /// The shutdown icon.
         /// </summary>
         public static Png Shutdown { get; private set; }
+
+        /// <summary>
+        /// The close icon.
+        /// </summary>
+        public static Png Close { get; private set; }
 
         /// <summary>
         /// The reboot icon.
@@ -36,12 +41,19 @@ namespace Katro.Interface.Management
         /// </summary>
         public static void Load()
         {
+            if (_hasLoaded)
+                return;
+
             if (!EmbeddedResourceLoader.TryLoadResource("Katro.Resources.Images.Icons.Shutdown.png",
                 typeof(Kernel).Assembly, out var shutdownIconBytes))
                 return;
 
             if (!EmbeddedResourceLoader.TryLoadResource("Katro.Resources.Images.Icons.Reboot.png",
                 typeof(Kernel).Assembly, out var rebootIconBytes))
+                return;
+
+            if (!EmbeddedResourceLoader.TryLoadResource("Katro.Resources.Images.Icons.Close.png",
+                typeof(Kernel).Assembly, out var closeIconBytes))
                 return;
 
             if (!EmbeddedResourceLoader.TryLoadResource("Katro.Resources.Images.Icons.InformationApp.png",
@@ -51,6 +63,9 @@ namespace Katro.Interface.Management
             Shutdown = new(shutdownIconBytes);
             Reboot = new(rebootIconBytes);
             InfoApp = new(infoAppIconBytes);
+            Close = new(closeIconBytes);
+
+            _hasLoaded = true;
         }
     }
 }

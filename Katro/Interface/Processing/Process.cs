@@ -32,12 +32,20 @@ namespace Katro.Interface.Processing
         public void AssociateWindow()
         {
             if (Window is not null)
+            {
                 WindowManager.Open(Window);
+                Window.Process = this;
+            }                
         }
 
         /// <summary>
         /// Updates this process.
         /// </summary>
         public virtual void Update() { }
+
+        /// <summary>
+        /// Called when the process is exiting.
+        /// </summary>
+        public virtual void OnExiting() { }
     }
 }

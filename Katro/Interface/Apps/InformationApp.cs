@@ -36,8 +36,8 @@ namespace Katro.Interface.Apps
             };
 
             var desktop = DesktopManager.GetDesktop();
-            var screenWidth = desktop?.Display.Width ?? 800;
-            var screenHeight = desktop?.Display.Height ?? 600;
+            var screenWidth = desktop?.Display.Width ?? 0;
+            var screenHeight = desktop?.Display.Height ?? 0;
             var refreshRate = desktop?.Display.RefreshRate;
             var displayName = desktop?.Display.Name ?? "Display";
 
