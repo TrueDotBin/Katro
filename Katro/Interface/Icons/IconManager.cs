@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Text;
 using TrueDotBin.CosmosUtils.Resources;
 
-namespace Katro.Interface.Management
+namespace Katro.Interface.Icons
 {
     /// <summary>
     /// Manages the desktop environment's icons.

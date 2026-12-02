@@ -6,6 +6,7 @@ using Katro.Extensions;
 using Katro.Interface.Colors;
 using Katro.Interface.Controls;
 using Katro.Interface.Fonts;
+using Katro.Interface.Icons;
 using Katro.Interface.Input;
 using Katro.Interface.Management;
 using Katro.Interface.Processing;

@@ -5,6 +5,7 @@ using Katro.Extensions;
 using Katro.Interface.Apps;
 using Katro.Interface.Colors;
 using Katro.Interface.Controls;
+using Katro.Interface.Icons;
 using Katro.Interface.Management;
 using Katro.Power;
 using Katro.Users;
