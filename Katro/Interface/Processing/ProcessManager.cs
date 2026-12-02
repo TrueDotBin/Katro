@@ -1,11 +1,10 @@
 ﻿using Cosmos.Kernel.System.Graphics;
-using Katro.Interface.Processing;
 using Katro.Interface.Windows;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Katro.Interface.Management
+namespace Katro.Interface.Processing
 {
     /// <summary>
     /// Manages all processes.

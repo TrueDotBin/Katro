@@ -1,5 +1,4 @@
 ﻿using Katro.Interface.Dialogs;
-using Katro.Interface.Management;
 using Katro.Interface.Processing;
 using Katro.Power;
 using System;
