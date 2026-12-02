@@ -4,6 +4,7 @@ using Cosmos.Kernel.System.Input;
 using Katro.Constants.Interface;
 using Katro.Interface.Controls;
 using Katro.Interface.Fonts;
+using Katro.Interface.Icons;
 using Katro.Interface.Input;
 using Katro.Interface.Management;
 using Katro.Interface.Processing;
@@ -42,6 +43,8 @@ namespace Katro.Interface
         public void Draw()
         {
             Display.DrawImage(WallpaperManager.Current, 0, 0, Display.Width, Display.Height);
+            DesktopIconManager.Draw(Display, y: Taskbar.Height + Taskbar.Margin);
+
             WindowManager.Draw(Display);
 
             Taskbar.Draw(Display);
@@ -57,6 +60,7 @@ namespace Katro.Interface
         {
             MouseButtonManager.Update();
 
+            DesktopIconManager.Update(y: Taskbar.Height + Taskbar.Margin);
             Taskbar.Update();
             ProcessManager.Update();
             WindowManager.Update();

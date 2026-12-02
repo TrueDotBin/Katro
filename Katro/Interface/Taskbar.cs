@@ -18,9 +18,17 @@ namespace Katro.Interface
     /// </summary>
     public class Taskbar
     {
-        private const int Margin = 5;
+        /// <summary>
+        /// The height of the taskbar.
+        /// </summary>
+        public int Height { get; set; } = 40;
+
+        /// <summary>
+        /// The taskbar's margin.
+        /// </summary>
+        public const int Margin = 5;
+
         private const int Padding = 5;
-        private const int Height = 40;
         
         private Button _startButton;
         private KatroMenu _menu;

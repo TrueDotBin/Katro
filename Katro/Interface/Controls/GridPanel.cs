@@ -126,7 +126,7 @@ namespace Katro.Interface.Controls
             if (Columns <= 0)
                 return;
 
-            CalculateLayout(controls);
+            CalculateLayout(_controls);
 
             for (int i = 0; i < controls.Count; i++)
             {

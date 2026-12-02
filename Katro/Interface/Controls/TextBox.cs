@@ -36,12 +36,12 @@ namespace Katro.Interface.Controls
         public FontFamily Font { get; set; }
 
         /// <summary>
-        /// The size of this font.
+        /// The size of this text box's font.
         /// </summary>
         public int FontSize { get; set; }
 
         /// <summary>
-        /// The weight to use for this font.
+        /// The weight to use for this text box's font.
         /// </summary>
         public FontWeight Weight { get; set; }
 

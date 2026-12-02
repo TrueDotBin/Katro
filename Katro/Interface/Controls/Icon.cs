@@ -13,7 +13,7 @@ namespace Katro.Interface.Controls
     /// <summary>
     /// Displays an image and optionally does something when clicked.
     /// </summary>
-    public sealed class Icon : UIControl
+    public class Icon : UIControl
     {
         /// <summary>
         /// The image that should be displayed.
@@ -24,6 +24,8 @@ namespace Katro.Interface.Controls
             set
             {
                 field = value;
+
+                _imageHeight = value.Height;
                 _states = new(field);
             }
         }
@@ -48,6 +50,7 @@ namespace Katro.Interface.Controls
         /// </summary>
         public int OffsetY { get; set; }
 
+        private int _imageHeight;
         private Rectangle _bnds;
         private Image _currentImage;
         private ImageStates _states;
@@ -61,13 +64,14 @@ namespace Katro.Interface.Controls
             OffsetY = offsetY;
             Opacity = opacity;
 
+            _imageHeight = height;
             _states = new(Image);
         }
 
         /// <inheritdoc/>
         public override void Update(int x, int y)
         {
-            _bnds = new(x + OffsetX, y + OffsetY, Width, Height);
+            _bnds = new(x + OffsetX, y + OffsetY, Width, _imageHeight);
             _currentImage = Image;
 
             if (MouseCollisionManager.IsColliding(_bnds))
@@ -90,7 +94,7 @@ namespace Katro.Interface.Controls
         /// <inheritdoc/>
         public override void Draw(Canvas canvas, int x, int y)
         {
-            canvas.DrawImage(_currentImage, x + OffsetX, y + OffsetY, Width, Height, Opacity);
+            canvas.DrawImage(_currentImage, x + OffsetX, y + OffsetY, Width, _imageHeight, Opacity);
         }
     }
 }

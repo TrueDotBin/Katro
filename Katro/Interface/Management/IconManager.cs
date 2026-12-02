@@ -32,6 +32,16 @@ namespace Katro.Interface.Management
         public static Png Reboot { get; private set; }
 
         /// <summary>
+        /// The file icon.
+        /// </summary>
+        public static Png File { get; private set; }
+
+        /// <summary>
+        /// The folder icon.
+        /// </summary>
+        public static Png Folder { get; private set; }
+
+        /// <summary>
         /// The icon for the information app.
         /// </summary>
         public static Png InfoApp { get; private set; }
@@ -56,6 +66,14 @@ namespace Katro.Interface.Management
                 typeof(Kernel).Assembly, out var closeIconBytes))
                 return;
 
+            if (!EmbeddedResourceLoader.TryLoadResource("Katro.Resources.Images.Icons.File.png",
+                typeof(Kernel).Assembly, out var fileIconBytes))
+                return;
+
+            if (!EmbeddedResourceLoader.TryLoadResource("Katro.Resources.Images.Icons.Folder.png",
+                typeof(Kernel).Assembly, out var folderIconBytes))
+                return;
+
             if (!EmbeddedResourceLoader.TryLoadResource("Katro.Resources.Images.Icons.InformationApp.png",
                 typeof(Kernel).Assembly, out var infoAppIconBytes))
                 return;
@@ -63,6 +81,8 @@ namespace Katro.Interface.Management
             Shutdown = new(shutdownIconBytes);
             Reboot = new(rebootIconBytes);
             InfoApp = new(infoAppIconBytes);
+            File = new(fileIconBytes);
+            Folder = new(folderIconBytes);
             Close = new(closeIconBytes);
 
             _hasLoaded = true;

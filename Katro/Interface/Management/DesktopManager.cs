@@ -2,6 +2,7 @@
 using Katro.Interface.Apps;
 using Katro.Interface.Colors;
 using Katro.Interface.Controls;
+using Katro.Interface.Icons;
 using Katro.Interface.Processing;
 using Katro.Interface.Windows;
 using System;
@@ -43,6 +44,8 @@ namespace Katro.Interface.Management
             PaletteManager.Initialize();
 
             var canvas = Canvas.GetFullScreen();
+            DesktopIconManager.Load(canvas.Width);
+
             _desktop = new(canvas);
 
             ProcessManager.Start(new WelcomeProcess());
