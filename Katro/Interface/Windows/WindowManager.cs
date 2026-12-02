@@ -5,14 +5,14 @@ using Katro.Constants.Interface;
 using Katro.Extensions;
 using Katro.Interface.Fonts;
 using Katro.Interface.Input;
-using Katro.Interface.Windows;
+using Katro.Interface.Management;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Text;
 using TrueDotBin.CosmosUtils.Graphics;
 
-namespace Katro.Interface.Management
+namespace Katro.Interface.Windows
 {
     /// <summary>
     /// Manages all open windows.
