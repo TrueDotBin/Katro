@@ -23,7 +23,7 @@ namespace Katro.Interface.Apps
         {
             Window = new()
             {
-                Data = new WindowData("Information", 10, 60, 500, 0)
+                Data = new("Information",  0, 0, new(WindowPositionMode.Cascade, 10, 50))
             };
 
             var mainPanel = new StackPanel()
@@ -88,6 +88,7 @@ namespace Katro.Interface.Apps
             Window.Data.Height = mainPanel.Height + VerticalPadding;
 
             AssociateWindow();
+            WindowManager.RecalculatePosition(Window);
         }
     }
 }

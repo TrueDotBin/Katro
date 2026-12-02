@@ -2,6 +2,7 @@
 using Katro.Interface.Controls;
 using Katro.Interface.Management;
 using Katro.Interface.Processing;
+using Katro.Interface.Windows;
 using Katro.Users;
 using System;
 using System.Collections.Generic;
@@ -28,7 +29,7 @@ namespace Katro.Interface.Apps
 
             Window = new()
             {
-                Data = new("Welcome to Katro!", centerX, centerY, WindowWidth, WindowHeight)
+                Data = new("Welcome to Katro!", WindowWidth, WindowHeight, new(WindowPositionMode.Center))
             };
 
             var welcomeLabel = new Label("Welcome!", FontManager.Inter, 32, Fonts.FontWeight.Bold);
@@ -49,6 +50,7 @@ namespace Katro.Interface.Apps
             Window.AddControl(stack);
 
             AssociateWindow();
+            WindowManager.RecalculatePosition(Window);
         }
     }
 }

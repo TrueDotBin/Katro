@@ -32,7 +32,7 @@ namespace Katro.Interface.Processing
         public void AssociateWindow()
         {
             if (Window is not null)
-                WindowManager.Windows.Add(Window);
+                WindowManager.Open(Window);
         }
 
         /// <summary>

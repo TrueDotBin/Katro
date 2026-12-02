@@ -23,6 +23,7 @@ namespace Katro.Interface.Dialogs
 
         internal MessageDialog(string title, string message, params string[] buttons)
         {
+            Data.Position.Mode = Enums.Interface.WindowPositionMode.Center;
             Data.Title = title;
 
             var msgLabel = new Label(message, FontManager.Inter)
@@ -57,17 +58,9 @@ namespace Katro.Interface.Dialogs
             Data.Width = Math.Max(msgLabel.Width, buttonRow.Width) + WidthPadding;
             Data.Height = msgLabel.Height + buttonRow.Height + HeightPadding;
 
-            var desktop = DesktopManager.GetDesktop();
-            var screenWidth = desktop?.Display.Width ?? 800;
-            var screenHeight = desktop?.Display.Height ?? 600;
-
-            var centerX = (screenWidth - Data.Width) / 2;
-            var centerY = (screenHeight - Data.Height) / 2;
-
-            Data.X = Math.Max(0, (screenWidth - Data.Width) / 2);
-            Data.Y = Math.Max(0, (screenHeight - Data.Height) / 2);
-
             buttonRow.Y = Data.Height - buttonRow.Height - ButtonRowMargin;
+
+            WindowManager.RecalculatePosition(this);
         }
 
         /// <summary>
@@ -80,10 +73,10 @@ namespace Katro.Interface.Dialogs
             dialog.OnButton += (index) =>
             {
                 onButton.Invoke(index);
-                WindowManager.Windows.Remove(dialog);
+                WindowManager.Close(dialog);
             };
 
-            WindowManager.Windows.Add(dialog);
+            WindowManager.Open(dialog);
         }
     }
 }

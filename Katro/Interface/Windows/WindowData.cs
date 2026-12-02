@@ -8,7 +8,7 @@ namespace Katro.Interface.Windows
     /// <summary>
     /// Information about a window.
     /// </summary>
-    public class WindowData(string title, int x, int y, int width, int height)
+    public class WindowData(string title, int width, int height, WindowPosition position)
     {
         /// <summary>
         /// The title of this window.
@@ -16,14 +16,9 @@ namespace Katro.Interface.Windows
         public string Title { get; set; } = title;
 
         /// <summary>
-        /// The X position of the window.
+        /// The position of this window.
         /// </summary>
-        public int X { get; set; } = x;
-
-        /// <summary>
-        /// The Y position of the window.
-        /// </summary>
-        public int Y { get; set; } = y;
+        public WindowPosition Position { get; set; } = position;
 
         /// <summary>
         /// The width of the window.

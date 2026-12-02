@@ -20,26 +20,26 @@ namespace Katro.Interface.Windows
     /// </summary>
     public static class WindowManager
     {
-        /// <summary>
-        /// The list of all open windows.
-        /// </summary>
-        public static List<UIWindow> Windows { get; set; } = [];
+        private static List<UIWindow> _windows = [];
 
         private static UIWindow? _currentFocus;
         private static int _lastX;
         private static int _lastY;
         private static bool _isGrabbing;
         private static bool _wasPressed;
+        private static int _cascadeX;
+        private static int _cascadeY;
 
+        private const int CascadeOffset = 5;
         private const int TitlebarHeight = 20;
         private const int TitlebarMargin = 5;
 
         private static void DrawWindowBody(Canvas canvas, WindowData data)
         {
-            canvas.DrawFilledRoundedRectangle(PaletteManager.Current.GetColor(ColorRoles.WindowBody), data.X, data.Y,
+            canvas.DrawFilledRoundedRectangle(PaletteManager.Current.GetColor(ColorRoles.WindowBody), data.Position.X, data.Position.Y,
                 data.Width, data.Height, Radii.Window);
 
-            canvas.DrawRoundedRectangle(PaletteManager.Current.GetColor(ColorRoles.WindowBorder), data.X, data.Y,
+            canvas.DrawRoundedRectangle(PaletteManager.Current.GetColor(ColorRoles.WindowBorder), data.Position.X, data.Position.Y,
                 data.Width, data.Height, Radii.Window);
         }
 
@@ -48,7 +48,7 @@ namespace Katro.Interface.Windows
             if (data.Borderless)
                 return;
 
-            var titleBarRect = new Rectangle(data.X + TitlebarMargin, data.Y + TitlebarMargin,
+            var titleBarRect = new Rectangle(data.Position.X + TitlebarMargin, data.Position.Y + TitlebarMargin,
                 data.Width - (TitlebarMargin * 2), TitlebarHeight);
 
             canvas.DrawFilledRoundedRectangle(PaletteManager.Current.GetColor(ColorRoles.WindowTitlebar), titleBarRect.X,
@@ -68,9 +68,41 @@ namespace Katro.Interface.Windows
             DrawWindowTitlebar(canvas, window.Data);
 
             if (window.Data.Borderless)
-                window.Draw(window.Data.X, window.Data.Y, canvas);
+                window.Draw(window.Data.Position.X, window.Data.Position.Y, canvas);
             else
-                window.Draw(window.Data.X, window.Data.Y + TitlebarMargin + TitlebarHeight, canvas);
+                window.Draw(window.Data.Position.X, window.Data.Position.Y + TitlebarMargin + TitlebarHeight, canvas);
+        }
+
+        private static (int X, int Y) DetermineWindowPosition(UIWindow window, int screenWidth = 0, int screenHeight = 0)
+        {
+            var position = window.Data.Position;
+
+            switch (position.Mode)
+            {
+                case Enums.Interface.WindowPositionMode.Manual:
+                    return (position.X, position.Y);
+
+                case Enums.Interface.WindowPositionMode.Center:
+                    if (screenWidth == 0 || screenHeight == 0)
+                        return (0, 0);
+
+                    var centerX = (screenWidth - window.Data.Width) / 2;
+                    var centerY = (screenHeight - window.Data.Height) / 2;
+
+                    return (centerX, centerY);
+
+                case Enums.Interface.WindowPositionMode.Cascade:
+                    var positionX = position.X + _cascadeX;
+                    var positionY = position.Y + _cascadeY;
+
+                    _cascadeX += CascadeOffset;
+                    _cascadeY += CascadeOffset;
+
+                    return (positionX, positionY);
+
+                default:
+                    return (0, 0);
+            }
         }
 
         /// <summary>
@@ -80,26 +112,26 @@ namespace Katro.Interface.Windows
         {
             if (_currentFocus is not null && _isGrabbing && MouseManager.LeftButton)
             {
-                _currentFocus.Data.X = MouseManager.X - _lastX;
-                _currentFocus.Data.Y = MouseManager.Y - _lastY;
+                _currentFocus.Data.Position.X = MouseManager.X - _lastX;
+                _currentFocus.Data.Position.Y = MouseManager.Y - _lastY;
             }
 
             if (!MouseManager.LeftButton)
                 _isGrabbing = false;
 
-            var snapshot = Windows.ToList();
+            var snapshot = _windows.ToList();
             for (int i = snapshot.Count - 1; i >= 0; i--)
             {
                 var clicked = MouseManager.LeftButton && !_wasPressed;
                 var window = snapshot[i];
 
-                var bounds = new Rectangle(window.Data.X + TitlebarMargin, window.Data.Y + TitlebarMargin,
+                var bounds = new Rectangle(window.Data.Position.X + TitlebarMargin, window.Data.Position.Y + TitlebarMargin,
                     window.Data.Width - (TitlebarMargin * 2), TitlebarHeight);
 
                 if (window.Data.Borderless)
-                    window.Update(window.Data.X, window.Data.Y);
+                    window.Update(window.Data.Position.X, window.Data.Position.Y);
                 else
-                    window.Update(window.Data.X, window.Data.Y + TitlebarMargin + TitlebarHeight);
+                    window.Update(window.Data.Position.X, window.Data.Position.Y + TitlebarMargin + TitlebarHeight);
 
                 if (MouseCollisionManager.IsColliding(bounds) && clicked)
                 {
@@ -107,8 +139,8 @@ namespace Katro.Interface.Windows
                     _currentFocus = window;
                     BringToFront(_currentFocus);
 
-                    _lastX = MouseManager.X - _currentFocus.Data.X;
-                    _lastY = MouseManager.Y - _currentFocus.Data.Y;
+                    _lastX = MouseManager.X - _currentFocus.Data.Position.X;
+                    _lastY = MouseManager.Y - _currentFocus.Data.Position.Y;
 
                     break;
                 }
@@ -122,7 +154,7 @@ namespace Katro.Interface.Windows
         /// </summary>
         public static void Draw(Canvas canvas)
         {
-            foreach (var window in Windows.ToList())
+            foreach (var window in _windows.ToList())
             {
                 DrawWindow(canvas, window);
             }
@@ -133,8 +165,50 @@ namespace Katro.Interface.Windows
         /// </summary>
         public static void BringToFront(UIWindow window)
         {
-            Windows.Remove(window);
-            Windows.Add(window);
+            _windows.Remove(window);
+            _windows.Add(window);
+        }
+
+        /// <summary>
+        /// Gets the list of windows.
+        /// </summary>
+        public static IReadOnlyList<UIWindow> GetWindows()
+            => _windows.AsReadOnly();
+
+        /// <summary>
+        /// Closes a window.
+        /// </summary>
+        public static void Close(UIWindow window)
+            => _windows.Remove(window);
+
+        /// <summary>
+        /// Adds a new window.
+        /// </summary>
+        public static void Open(UIWindow window)
+        {
+            var display = DesktopManager.GetDesktop()?.Display;
+            var screenWidth = display?.Width ?? 0;
+            var screenHeight = display?.Height ?? 0;
+
+            var (x, y) = DetermineWindowPosition(window, screenWidth, screenHeight);
+            window.Data.Position.X = x;
+            window.Data.Position.Y = y;
+
+            _windows.Add(window);
+        }
+
+        /// <summary>
+        /// Recalculates the position for a window.
+        /// </summary>
+        public static void RecalculatePosition(UIWindow window)
+        {
+            var display = DesktopManager.GetDesktop()?.Display;
+            var screenWidth = display?.Width ?? 0;
+            var screenHeight = display?.Height ?? 0;
+
+            var (x, y) = DetermineWindowPosition(window, screenWidth, screenHeight);
+            window.Data.Position.X = x;
+            window.Data.Position.Y = y;
         }
     }
 }

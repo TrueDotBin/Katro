@@ -12,6 +12,6 @@ namespace Katro.Interface.Windows
         /// <summary>
         /// The data for this window.
         /// </summary>
-        public WindowData Data { get; set; } = new("", 0, 0, 0, 0);
+        public WindowData Data { get; set; } = new("", 0, 0, new());
     }
 }

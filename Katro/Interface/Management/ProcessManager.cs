@@ -57,7 +57,7 @@ namespace Katro.Interface.Management
             proc.State = ProcessState.Exited;
 
             if (proc.Window is not null)
-                WindowManager.Windows.Remove(proc.Window);
+                WindowManager.Close(proc.Window);
         }
 
         /// <summary>
