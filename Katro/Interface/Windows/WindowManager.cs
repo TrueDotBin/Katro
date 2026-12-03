@@ -191,7 +191,7 @@ namespace Katro.Interface.Windows
         /// Gets the list of windows.
         /// </summary>
         public static IReadOnlyList<UIWindow> GetWindows()
-            => _windows.AsReadOnly();
+            => _windows.ToList().AsReadOnly();
 
         /// <summary>
         /// Closes a window.

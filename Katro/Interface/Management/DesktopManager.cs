@@ -17,7 +17,11 @@ namespace Katro.Interface.Management
     /// </summary>
     public static class DesktopManager
     {
-        private static Logger _logger = new("Desktop Manager");
+        /// <summary>
+        /// The desktop manager's logger.
+        /// </summary>
+        public static Logger Logger { get; } = new("Desktop Manager");
+
         private static KTDesktop? _desktop;
 
         /// <summary>
@@ -39,25 +43,25 @@ namespace Katro.Interface.Management
             if (IsRunning)
                 return;
 
-            _logger.Log(LogLevel.Info, "Loading cursors");
+            Logger.Log(LogLevel.Info, "Loading cursors");
             CursorManager.Load();
 
-            _logger.Log(LogLevel.Info, "Loading icons");
+            Logger.Log(LogLevel.Info, "Loading icons");
             IconManager.Load();
 
-            _logger.Log(LogLevel.Info, "Loading wallpapers");
+            Logger.Log(LogLevel.Info, "Loading wallpapers");
             WallpaperManager.Load();
 
-            _logger.Log(LogLevel.Info, "Loading fonts");
+            Logger.Log(LogLevel.Info, "Loading fonts");
             FontManager.Load();
 
-            _logger.Log(LogLevel.Info, "Loading color palettes");
+            Logger.Log(LogLevel.Info, "Loading color palettes");
             PaletteManager.Initialize();
 
             var canvas = Canvas.GetFullScreen();
-            _logger.Log(LogLevel.Info, $"Screen size: {canvas.Width}x{canvas.Height}");
+            Logger.Log(LogLevel.Info, $"Screen size: {canvas.Width}x{canvas.Height}");
 
-            _logger.Log(LogLevel.Info, "Loading desktop icons");
+            Logger.Log(LogLevel.Info, "Loading desktop icons");
             DesktopIconManager.Load(canvas.Width);
 
             _desktop = new(canvas);

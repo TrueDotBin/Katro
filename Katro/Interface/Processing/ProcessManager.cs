@@ -16,7 +16,7 @@ namespace Katro.Interface.Processing
         /// <summary>
         /// The list of all currently running processes.
         /// </summary>
-        public static IReadOnlyList<Process> Processes => _processes.AsReadOnly();
+        public static IReadOnlyList<Process> Processes => _processes.ToList().AsReadOnly();
 
         /// <summary>
         /// Starts a new process.

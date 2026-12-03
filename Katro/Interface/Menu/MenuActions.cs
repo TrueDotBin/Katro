@@ -1,9 +1,13 @@
 ﻿using Katro.Interface.Dialogs;
+using Katro.Interface.Management;
 using Katro.Interface.Processing;
+using Katro.Interface.Windows;
+using Katro.Output;
 using Katro.Power;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using TrueDotBin.CosmosUtils.Logging;
 
 namespace Katro.Interface.Menu
 {
@@ -37,7 +41,28 @@ namespace Katro.Interface.Menu
             {
                 if (index == 0)
                     PowerManager.Shutdown();
-            }, "Yes", "No");
+
+                if (index == 2)
+                {
+                    Terminal.Clear();
+                    DesktopManager.GetDesktop()?.Display.Clear();
+
+                    DesktopManager.Logger.Log(LogLevel.Info, "Terminating all running processes");
+                    foreach (var process in ProcessManager.Processes)
+                    {
+                        ProcessManager.Terminate(process);
+                    }
+
+                    DesktopManager.Logger.Log(LogLevel.Info, "Closing all open windows");
+                    foreach (var window in WindowManager.GetWindows())
+                    {
+                        WindowManager.Close(window);
+                    }
+
+                    DesktopManager.Logger.Log(LogLevel.Info, "Stopping the desktop");
+                    DesktopManager.Stop();
+                }
+            }, "Yes", "No", "Back to command-line mode");
         }
 
         /// <summary>
