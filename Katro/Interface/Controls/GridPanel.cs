@@ -148,6 +148,8 @@ namespace Katro.Interface.Controls
         /// <inheritdoc/>
         public override void Update(int x, int y)
         {
+            base.Update(x, y);
+
             var controls = GetLayoutControls();
             LayoutControls(x, y, controls);
         }

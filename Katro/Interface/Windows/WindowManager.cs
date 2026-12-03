@@ -1,4 +1,5 @@
-﻿using Cosmos.Kernel.System.Graphics;
+﻿using Cosmos.Kernel.System.Diagnostics;
+using Cosmos.Kernel.System.Graphics;
 using Cosmos.Kernel.System.Graphics.Rendering3D;
 using Cosmos.Kernel.System.Input;
 using Katro.Constants.Interface;
@@ -90,7 +91,7 @@ namespace Katro.Interface.Windows
                 Y = -TitlebarHeight + (TitlebarHeight - size) / 2
             };
 
-            closeButton.OnClick += () => Close(window);
+            closeButton.Clicked += () => Close(window);
 
             window.AddControl(closeButton);
         }

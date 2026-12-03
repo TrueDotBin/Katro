@@ -86,10 +86,10 @@ namespace Katro.Interface.Menu
             };
 
             var shutdownButton = new ImageBox(IconManager.Shutdown, 24, 24);
-            shutdownButton.OnClick += () => MenuActions.Shutdown(this);
+            shutdownButton.Clicked += () => MenuActions.Shutdown(this);
 
             var rebootButton = new ImageBox(IconManager.Reboot, 24, 24);
-            rebootButton.OnClick += () => MenuActions.Reboot(this);
+            rebootButton.Clicked += () => MenuActions.Reboot(this);
 
             actionStackPanel.AddControl(shutdownButton);
             actionStackPanel.AddControl(rebootButton);
@@ -109,7 +109,7 @@ namespace Katro.Interface.Menu
             };
 
             var infoAppIcon = new ImageBox(IconManager.InfoApp, 64, 64);
-            infoAppIcon.OnClick += () => MenuActions.Start(this, new InformationApp());
+            infoAppIcon.Clicked += () => MenuActions.Start(this, new InformationApp());
 
             centerGrid.AddControl(infoAppIcon);
 

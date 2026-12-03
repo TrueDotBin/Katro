@@ -38,7 +38,7 @@ namespace Katro.Interface.Controls
         /// <summary>
         /// The action that gets executed when this icon is clicked.
         /// </summary>
-        public Action? OnClick { get; set; }
+        public Action? Clicked { get; set; }
 
         /// <summary>
         /// The X offset of the image.
@@ -51,10 +51,9 @@ namespace Katro.Interface.Controls
         public int OffsetY { get; set; }
 
         private int _imageHeight;
-        private Rectangle _bnds;
         private Image _currentImage;
         private ImageStates _states;
-        private bool _canInteract => OnClick is not null;
+        private bool _canInteract => Clicked is not null;
 
         public ImageBox(Image image, int width, int height, int offsetX = 0, int offsetY = 0, byte opacity = 255)
         {
@@ -65,39 +64,45 @@ namespace Katro.Interface.Controls
             OffsetY = offsetY;
             Opacity = opacity;
 
+            _currentImage = Image;
             _imageHeight = height;
             _states = new(Image);
         }
 
         /// <inheritdoc/>
         public override void Update(int x, int y)
+            => base.Update(x + OffsetX, y + OffsetY);
+
+        /// <inheritdoc/>
+        public override void Draw(Canvas canvas, int x, int y)
+            => canvas.DrawImage(_currentImage, x + OffsetX, y + OffsetY, Width, _imageHeight, Opacity);
+
+        /// <inheritdoc/>
+        public override void OnClick()
+            => Clicked?.Invoke();
+
+        /// <inheritdoc/>
+        public override void OnMouseEnter()
         {
-            _bnds = new(x + OffsetX, y + OffsetY, Width, _imageHeight);
-            _currentImage = Image;
-
-            if (MouseCollisionManager.IsColliding(_bnds))
+            if (_canInteract)
             {
-                if (_canInteract)
-                    _currentImage = _states.Hover;
-
+                _currentImage = _states.Hover;
                 CursorManager.State = Enums.Interface.MouseCursorState.Hand;
-
-                if (MouseButtonManager.LeftButton.Held && _canInteract)
-                    _currentImage = _states.Press;
-
-                if (MouseButtonManager.LeftButton.Released)
-                    OnClick?.Invoke();
-            }
-            else
-            {
-                CursorManager.State = Enums.Interface.MouseCursorState.Arrow;
             }
         }
 
         /// <inheritdoc/>
-        public override void Draw(Canvas canvas, int x, int y)
+        public override void OnMouseLeave()
         {
-            canvas.DrawImage(_currentImage, x + OffsetX, y + OffsetY, Width, _imageHeight, Opacity);
+            _currentImage = Image;
+            CursorManager.State = Enums.Interface.MouseCursorState.Arrow;
+        }
+
+        /// <inheritdoc/>
+        public override void OnMouseDown()
+        {
+            if (_canInteract)
+                _currentImage = _states.Press;
         }
     }
 }

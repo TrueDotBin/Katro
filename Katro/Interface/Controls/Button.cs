@@ -67,7 +67,6 @@ namespace Katro.Interface.Controls
         /// </summary>
         public VerticalAlignment VerticalAlignment { get; set; } = VerticalAlignment.Center;
 
-        private Rectangle _bnds;
         private Action _onClick;
         private Color _currentBg;
         private ColorStates _states;
@@ -87,38 +86,36 @@ namespace Katro.Interface.Controls
             Height = textSize.Height + Padding;
 
             _states = new(Background);
-        }
-
-        /// <inheritdoc/>
-        public override void Update(int x, int y)
-        {
-            _bnds = new(x, y, Width, Height);
-            _currentBg = _states.Normal;
-
-            if (MouseCollisionManager.IsColliding(_bnds))
-            {
-                _currentBg = _states.Hover;
-                CursorManager.State = Enums.Interface.MouseCursorState.Hand;
-
-                if (MouseButtonManager.LeftButton.Held)
-                    _currentBg = _states.Press;
-
-                if (MouseButtonManager.LeftButton.Released)
-                    _onClick.Invoke();
-            }
-            else
-            {
-                CursorManager.State = Enums.Interface.MouseCursorState.Arrow;
-            }
+            _currentBg = Background;
         }
 
         /// <inheritdoc/>
         public override void Draw(Canvas canvas, int x, int y)
         {
-            _bnds = new(x, y, Width, Height);
-
             canvas.DrawFilledRoundedRectangle(_currentBg, x, y, Width, Height, Radii.Button);
-            FontManager.DrawString(canvas, Font, Text, Weight, Foreground, 16, HorizontalAlignment, VerticalAlignment, _bnds);
+            FontManager.DrawString(canvas, Font, Text, Weight, Foreground, 16, HorizontalAlignment, VerticalAlignment, Bounds);
+        }
+
+        /// <inheritdoc/>
+        public override void OnClick()
+            => _onClick.Invoke();
+
+        /// <inheritdoc/>
+        public override void OnMouseEnter()
+        {
+            _currentBg = _states.Hover;
+            CursorManager.State = Enums.Interface.MouseCursorState.Hand;
+        }
+
+        /// <inheritdoc/>
+        public override void OnMouseDown()
+            => _currentBg = _states.Press;
+
+        /// <inheritdoc/>
+        public override void OnMouseLeave()
+        {
+            _currentBg = _states.Normal;
+            CursorManager.State = Enums.Interface.MouseCursorState.Arrow;
         }
     }
 }

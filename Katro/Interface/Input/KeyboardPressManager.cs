@@ -60,7 +60,7 @@ namespace Katro.Interface.Input
                 else if (key.Type == KeyEvent.KeyEventType.Break)
                 {
                     if (_current.Remove(key.Key))
-                        _released   .Add(key.Key);
+                        _released.Add(key.Key);
                 }
             }
         }

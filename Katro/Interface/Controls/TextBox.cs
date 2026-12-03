@@ -154,24 +154,13 @@ namespace Katro.Interface.Controls
         /// <inheritdoc/>
         public override void Update(int x, int y)
         {
-            _bnds = new(x, y, Width, Height);
+            base.Update(x, y);
+
+            CursorManager.State = MouseCursorState.Arrow;
             _currentBg = Background;
 
             if (!_isFocused)
                 _currentBg = _states.Press;
-
-            if (MouseButtonManager.LeftButton.Pressed)
-                _isFocused = MouseCollisionManager.IsColliding(_bnds);
-
-            if (MouseCollisionManager.IsColliding(_bnds))
-            {
-                CursorManager.State = MouseCursorState.Arrow;
-                _currentBg = _states.Hover;
-            }
-            else
-            {
-                CursorManager.State = MouseCursorState.Hand;
-            }
 
             if (_isFocused && KeyboardManager.TryReadKey(out var info))
                 HandleKey(info);
@@ -182,8 +171,6 @@ namespace Katro.Interface.Controls
         /// <inheritdoc/>
         public override void Draw(Canvas canvas, int x, int y)
         {
-            _bnds = new(x, y, Width, Height);
-
             var shouldShowPlaceholder = string.IsNullOrEmpty(Text) && !_isFocused;
 
             canvas.DrawFilledRoundedRectangle(_currentBg, x, y, Width, Height, Radii.TextBox);
@@ -223,6 +210,21 @@ namespace Katro.Interface.Controls
                     );
                 }
             }
+        }
+
+        /// <inheritdoc/>
+        public override void OnClick()
+            => _isFocused = true;
+
+        /// <inheritdoc/>
+        public override void OnClickOutside()
+            => _isFocused = false;
+
+        /// <inheritdoc/>
+        public override void OnMouseEnter()
+        {
+            _currentBg = _states.Hover;
+            CursorManager.State = MouseCursorState.Arrow;
         }
     }
 }
