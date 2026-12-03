@@ -34,7 +34,7 @@ namespace Katro.Interface.Apps
 
             var welcomeLabel = new Label("Welcome!", FontManager.Inter, 32, Fonts.FontWeight.Bold);
             var content = new Label($"You are currently logged in as {UserManager.CurrentUser.Username}.", FontManager.Inter);
-            var closeButton = new Button("Close", FontManager.Inter, () => ProcessManager.Terminate(this));
+            var closeButton = new Button("Close", FontManager.Inter, () => WindowManager.Close(Window));
 
             var stack = new StackPanel()
             {
