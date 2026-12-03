@@ -85,10 +85,10 @@ namespace Katro.Interface.Menu
                 Spacing = 10
             };
 
-            var shutdownButton = new Icon(IconManager.Shutdown, 24, 24);
+            var shutdownButton = new ImageBox(IconManager.Shutdown, 24, 24);
             shutdownButton.OnClick += () => MenuActions.Shutdown(this);
 
-            var rebootButton = new Icon(IconManager.Reboot, 24, 24);
+            var rebootButton = new ImageBox(IconManager.Reboot, 24, 24);
             rebootButton.OnClick += () => MenuActions.Reboot(this);
 
             actionStackPanel.AddControl(shutdownButton);
@@ -108,7 +108,7 @@ namespace Katro.Interface.Menu
                 CellHeight = 64
             };
 
-            var infoAppIcon = new Icon(IconManager.InfoApp, 64, 64);
+            var infoAppIcon = new ImageBox(IconManager.InfoApp, 64, 64);
             infoAppIcon.OnClick += () => MenuActions.Start(this, new InformationApp());
 
             centerGrid.AddControl(infoAppIcon);

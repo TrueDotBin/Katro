@@ -84,7 +84,7 @@ namespace Katro.Interface.Windows
         private static void AddTitlebarControls(UIWindow window)
         {
             var size = TitlebarHeight - 2;
-            var closeButton = new Icon(IconManager.Close, size, size)
+            var closeButton = new ImageBox(IconManager.Close, size, size)
             {
                 X = window.Data.Width - size - TitlebarMargin - ButtonMargin,
                 Y = -TitlebarHeight + (TitlebarHeight - size) / 2

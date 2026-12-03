@@ -49,7 +49,7 @@ namespace Katro.Interface.Icons
                 if (item is DirectoryInfo)
                     image = IconManager.Folder;
 
-                var icon = new LabeledIcon(image, IconSize, IconSize, text: name, font: FontManager.Inter);
+                var icon = new LabeledImageBox(image, IconSize, IconSize, text: name, font: FontManager.Inter);
                 _desktopGrid.AddControl(icon);
             }
         }

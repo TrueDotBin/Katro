@@ -13,7 +13,7 @@ namespace Katro.Interface.Controls
     /// <summary>
     /// Displays an image and optionally does something when clicked.
     /// </summary>
-    public class Icon : UIControl
+    public class ImageBox : UIControl
     {
         /// <summary>
         /// The image that should be displayed.
@@ -55,7 +55,7 @@ namespace Katro.Interface.Controls
         private Image _currentImage;
         private ImageStates _states;
 
-        public Icon(Image image, int width, int height, int offsetX = 0, int offsetY = 0, byte opacity = 255)
+        public ImageBox(Image image, int width, int height, int offsetX = 0, int offsetY = 0, byte opacity = 255)
         {
             Image = image;
             Width = width;

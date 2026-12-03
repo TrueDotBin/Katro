@@ -16,7 +16,7 @@ namespace Katro.Interface.Controls
     /// <summary>
     /// Displays an image with a label and optionally does something when clicked.
     /// </summary>
-    public sealed class LabeledIcon : Icon
+    public sealed class LabeledImageBox : ImageBox
     {
         /// <summary>
         /// The font to use for the label.
@@ -45,7 +45,7 @@ namespace Katro.Interface.Controls
 
         private const int LabelMargin = 5;
 
-        public LabeledIcon(Image image, int width, int height, int offsetX = 0, int offsetY = 0, byte opacity = 255,
+        public LabeledImageBox(Image image, int width, int height, int offsetX = 0, int offsetY = 0, byte opacity = 255,
             string text = "", FontFamily? font = null, int size = 16, FontWeight weight = FontWeight.Regular)
             : base(image, width, height, offsetX, offsetY, opacity)
         {
