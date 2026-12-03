@@ -43,6 +43,9 @@ namespace Katro.Interface.Management
             if (IsRunning)
                 return;
 
+            Logger.Log(LogLevel.Info, "Loading decorations");
+            DecorationManager.Load();
+
             Logger.Log(LogLevel.Info, "Loading cursors");
             CursorManager.Load();
 

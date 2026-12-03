@@ -33,6 +33,7 @@ namespace Katro.Interface.Windows
         private static int _cascadeX;
         private static int _cascadeY;
 
+        private const int ShadowOffset = 6;
         private const int CascadeOffset = 5;
         private const int TitlebarHeight = 24;
         private const int TitlebarMargin = 5;
@@ -68,6 +69,9 @@ namespace Katro.Interface.Windows
 
         private static void DrawWindow(Canvas canvas, UIWindow window)
         {
+            canvas.DrawShadow(window.Data.Position.X, window.Data.Position.Y, window.Data.Width, window.Data.Height,
+                ShadowOffset, ShadowOffset);
+
             DrawWindowBody(canvas, window.Data);
             DrawWindowTitlebar(canvas, window.Data);
 
