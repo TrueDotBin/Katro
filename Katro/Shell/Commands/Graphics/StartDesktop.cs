@@ -33,6 +33,7 @@ namespace Katro.Shell.Commands.Graphics
                 return CommandReturnCode.GeneralFailure;
             }
 
+            Terminal.WriteLine("Starting the desktop...");
             DesktopManager.Initialize();
             return CommandReturnCode.Success;
         }

@@ -8,6 +8,7 @@ using Katro.Interface.Windows;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using TrueDotBin.CosmosUtils.Logging;
 
 namespace Katro.Interface.Management
 {
@@ -16,6 +17,7 @@ namespace Katro.Interface.Management
     /// </summary>
     public static class DesktopManager
     {
+        private static Logger _logger = new("Desktop Manager");
         private static KTDesktop? _desktop;
 
         /// <summary>
@@ -37,13 +39,25 @@ namespace Katro.Interface.Management
             if (IsRunning)
                 return;
 
+            _logger.Log(LogLevel.Info, "Loading cursors");
             CursorManager.Load();
+
+            _logger.Log(LogLevel.Info, "Loading icons");
             IconManager.Load();
+
+            _logger.Log(LogLevel.Info, "Loading wallpapers");
             WallpaperManager.Load();
+
+            _logger.Log(LogLevel.Info, "Loading fonts");
             FontManager.Load();
+
+            _logger.Log(LogLevel.Info, "Loading color palettes");
             PaletteManager.Initialize();
 
             var canvas = Canvas.GetFullScreen();
+            _logger.Log(LogLevel.Info, $"Screen size: {canvas.Width}x{canvas.Height}");
+
+            _logger.Log(LogLevel.Info, "Loading desktop icons");
             DesktopIconManager.Load(canvas.Width);
 
             _desktop = new(canvas);
