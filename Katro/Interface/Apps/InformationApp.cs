@@ -18,12 +18,47 @@ namespace Katro.Interface.Apps
     {
         private const int Padding = 30;
         private const int VerticalPadding = 45;
+
+        private StackPanel InfoPanel(string label, object value)
+        {
+            var panel = new StackPanel()
+            {
+                Orientation = Orientation.Horizontal,
+                Spacing = 10
+            };
+
+            var mainLabel = new Label(label, FontManager.Inter, weight: Fonts.FontWeight.Bold);
+            var valueLabel = new Label(value.ToString() ?? "None", FontManager.Inter);
+
+            panel.AddControl(mainLabel);
+            panel.AddControl(valueLabel);
+
+            return panel;
+        }
+
+        private UIControl CreateInfoControl(string text)
+        {
+            if (text.Length == 0)
+            {
+                return new Spacer();
+            }
+
+            var separator = text.IndexOf(':');
+            if (separator >= 0)
+            {
+                var label = text[..separator].Trim();
+                var value = text[(separator + 1)..].Trim();
+                return InfoPanel(label, value);
+            }
+
+            return new Label(text, FontManager.Inter);
+        }
     
         public InformationApp()
         {
             Window = new()
             {
-                Data = new("Information",  0, 0, new(WindowPositionMode.Cascade, 10, 50))
+                Data = new("About",  0, 0, new(WindowPositionMode.Cascade, 10, 50))
             };
 
             var mainPanel = new StackPanel()
@@ -47,7 +82,7 @@ namespace Katro.Interface.Apps
                 $"Developer: {Info.Developer}",
                 "",
                 $"Username: {UserManager.CurrentUser.Username}",
-                $"Home Directory: {UserManager.CurrentUser.HomeDirectory}",
+                $"Home directory: {UserManager.CurrentUser.HomeDirectory}",
                 $"Users: {UserManager.GetUsers().Count} user(s)",
                 "",
                 $"Screen size: {screenWidth}x{screenHeight}",
@@ -59,19 +94,13 @@ namespace Katro.Interface.Apps
                 $"Built with Cosmos {Kernel.VersionString}" // cosmos property that displays the current cosmos version
             ];
 
-            var headingLabel = new Label("About this system", FontManager.Inter, 32, Fonts.FontWeight.Bold);
+            var headingLabel = new Label("About", FontManager.Inter, 32, Fonts.FontWeight.Bold);
             var infoControls = new List<UIControl>();
 
             foreach (var info in infos)
             {
-                if (info.Length == 0)
-                {
-                    infoControls.Add(new Spacer());
-                    continue;
-                }
-
-                var infoLabel = new Label(info, FontManager.Inter);
-                infoControls.Add(infoLabel);
+                var infoControl = CreateInfoControl(info);
+                infoControls.Add(infoControl);
             }
 
             mainPanel.AddControl(headingLabel);
