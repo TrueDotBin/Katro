@@ -20,6 +20,8 @@ namespace Katro.Interface.Menu
     /// </summary>
     public class KatroMenu : ControlHolder
     {
+        private const int Margin = 10;
+        
         /// <summary>
         /// The width of this menu.
         /// </summary>
@@ -124,9 +126,9 @@ namespace Katro.Interface.Menu
                 return;
 
             canvas.DrawFilledRoundedRectangle(PaletteManager.Current.GetColor(ColorRoles.WindowBody),
-                x, y, Width, Height, Radii.Menu);
+                x, y + Margin, Width, Height, Radii.Menu);
 
-            Draw(x, y, canvas);
+            Draw(x, y + Margin, canvas);
         }
     }
 }
