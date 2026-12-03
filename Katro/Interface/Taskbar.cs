@@ -3,6 +3,7 @@ using Katro.Constants.Interface;
 using Katro.Extensions;
 using Katro.Interface.Colors;
 using Katro.Interface.Controls;
+using Katro.Interface.Input;
 using Katro.Interface.Management;
 using Katro.Interface.Menu;
 using System;
@@ -50,8 +51,11 @@ namespace Katro.Interface
         /// </summary>
         public void Update()
         {
-            _menu.Update(Margin, Margin + Height);
+            _menu.UpdateMenu(Margin, Margin + Height);
             _startButton.Update();
+
+            if (KeyboardPressManager.Super)
+                _menu.Toggle();
         }
 
         /// <summary>

@@ -6,12 +6,14 @@ using Katro.Interface.Apps;
 using Katro.Interface.Colors;
 using Katro.Interface.Controls;
 using Katro.Interface.Icons;
+using Katro.Interface.Input;
 using Katro.Interface.Management;
 using Katro.Power;
 using Katro.Users;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Cosmos.Kernel.System.Input;
 
 namespace Katro.Interface.Menu
 {
@@ -115,6 +117,17 @@ namespace Katro.Interface.Menu
 
             centerGrid.X = (Width - centerGrid.Width) / 2;
             centerGrid.Y = (Height - centerGrid.Height) / 2;
+        }
+
+        /// <summary>
+        /// Updates this menu.
+        /// </summary>
+        public void UpdateMenu(int x, int y)
+        {
+            if (KeyboardPressManager.Pressed(Key.Escape) && IsOpen)
+                IsOpen = false;
+
+            Update(x, y);
         }
 
         /// <summary>

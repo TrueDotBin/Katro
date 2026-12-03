@@ -59,9 +59,10 @@ namespace Katro.Interface
         public void Update()
         {
             MouseButtonManager.Update();
+            KeyboardPressManager.Update();
 
-            DesktopIconManager.Update(y: Taskbar.Height + Taskbar.Margin);
             Taskbar.Update();
+            DesktopIconManager.Update(y: Taskbar.Height + Taskbar.Margin);
             ProcessManager.Update();
             WindowManager.Update();
         }
