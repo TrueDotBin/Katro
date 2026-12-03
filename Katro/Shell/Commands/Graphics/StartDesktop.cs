@@ -27,6 +27,12 @@ namespace Katro.Shell.Commands.Graphics
         /// <inheritdoc/>
         public override int Execute(CommandContext ctx)
         {
+            if (DesktopManager.IsRunning)
+            {
+                Terminal.WriteLine("Desktop is already running!");
+                return CommandReturnCode.GeneralFailure;
+            }
+
             DesktopManager.Initialize();
             return CommandReturnCode.Success;
         }
