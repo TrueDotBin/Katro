@@ -54,6 +54,7 @@ namespace Katro.Interface.Controls
         private Rectangle _bnds;
         private Image _currentImage;
         private ImageStates _states;
+        private bool _canInteract => OnClick is not null;
 
         public ImageBox(Image image, int width, int height, int offsetX = 0, int offsetY = 0, byte opacity = 255)
         {
@@ -76,10 +77,12 @@ namespace Katro.Interface.Controls
 
             if (MouseCollisionManager.IsColliding(_bnds))
             {
-                _currentImage = _states.Hover;
+                if (_canInteract)
+                    _currentImage = _states.Hover;
+
                 CursorManager.State = Enums.Interface.MouseCursorState.Hand;
 
-                if (MouseButtonManager.LeftButton.Held)
+                if (MouseButtonManager.LeftButton.Held && _canInteract)
                     _currentImage = _states.Press;
 
                 if (MouseButtonManager.LeftButton.Released)
