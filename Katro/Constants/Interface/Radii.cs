@@ -10,6 +10,11 @@ namespace Katro.Constants.Interface
     public static class Radii
     {
         /// <summary>
+        /// The corner radius of the diagnostics overlay.
+        /// </summary>
+        public const int DiagnosticsOverlay = 8;
+
+        /// <summary>
         /// The corner radius of a check box.
         /// </summary>
         public const int CheckBox = 2;

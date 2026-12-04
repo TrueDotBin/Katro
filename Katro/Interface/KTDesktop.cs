@@ -3,6 +3,7 @@ using Cosmos.Kernel.System.Graphics.Fonts;
 using Cosmos.Kernel.System.Input;
 using Katro.Constants.Interface;
 using Katro.Interface.Controls;
+using Katro.Interface.Diagnostics;
 using Katro.Interface.Fonts;
 using Katro.Interface.Icons;
 using Katro.Interface.Input;
@@ -31,10 +32,13 @@ namespace Katro.Interface
         /// </summary>
         public Taskbar Taskbar { get; }
 
+        private DiagnosticsOverlay _overlay;
+
         public KTDesktop(Canvas display)
         {
             Display = display;
             Taskbar = new();
+            _overlay = new(display);
         }
 
         /// <summary>
@@ -49,6 +53,8 @@ namespace Katro.Interface
 
             Taskbar.Draw(Display);
 
+            _overlay.Draw();
+
             CursorManager.Draw(Display);
             Display.Display();
         }
@@ -61,6 +67,7 @@ namespace Katro.Interface
             MouseButtonManager.Update();
             KeyboardPressManager.Update();
 
+            _overlay.Update();
             Taskbar.Update();
             DesktopIconManager.Update(y: Taskbar.Height + Taskbar.Margin);
             ProcessManager.Update();

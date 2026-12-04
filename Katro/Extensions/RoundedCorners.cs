@@ -24,7 +24,7 @@ namespace Katro.Extensions
 
             if (radius == 0)
             {
-                canvas.DrawRectangle(color, x, y, width, height);
+                canvas.DrawBlendedRectangle(color, x, y, width, height);
                 return;
             }
 
@@ -92,7 +92,7 @@ namespace Katro.Extensions
 
             if (radius == 0)
             {
-                canvas.DrawFilledRectangle(color, x, y, width, height);
+                canvas.DrawBlendedFilledRectangle(color, x, y, width, height);
                 return;
             }
 
@@ -125,7 +125,7 @@ namespace Katro.Extensions
             }
 
             if (height - radius * 2 > 0)
-                canvas.DrawFilledRectangle(color, x, y + radius, width, height - radius * 2);
+                canvas.DrawBlendedFilledRectangle(color, x, y + radius, width, height - radius * 2);
         }
     }
 }
