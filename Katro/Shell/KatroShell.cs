@@ -88,6 +88,7 @@ namespace Katro.Shell
             Commands.Add(new Curl());
             Commands.Add(new Download());
             Commands.Add(new StartDesktop());
+            Commands.Add(new Gc());
         }
 
         /// <summary>
