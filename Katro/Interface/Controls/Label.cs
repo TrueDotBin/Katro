@@ -3,6 +3,7 @@ using Katro.Constants.Interface;
 using Katro.Interface.Colors;
 using Katro.Interface.Fonts;
 using Katro.Interface.Management;
+using Katro.Interface.Text;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -16,38 +17,21 @@ namespace Katro.Interface.Controls
     public sealed class Label : UIControl
     {
         /// <summary>
-        /// The font to use for this label.
+        /// The settings for this label.
         /// </summary>
-        public FontFamily Font { get; set; }
-
-        /// <summary>
-        /// The size of this label's font.
-        /// </summary>
-        public int FontSize { get; set; }
+        public LabelSettings LabelSettings { get; set; }
 
         /// <summary>
         /// The text to show.
         /// </summary>
         public string Text { get; set; }
 
-        /// <summary>
-        /// The weight to use for this label's font.
-        /// </summary>
-        public FontWeight Weight { get; set; }
-
-        /// <summary>
-        /// The color of this label.
-        /// </summary>
-        public Color Color { get; set; } = PaletteManager.Current.GetColor(ColorRoles.Foreground);
-
         public Label(string text, FontFamily font, int size = 16, FontWeight weight = FontWeight.Regular)
         {
             Text = text;
-            Font = font;
-            FontSize = size;
-            Weight = weight;
+            LabelSettings = new(font, weight, size);
 
-            var textSize = FontManager.Measure(Text, Font, Weight, FontSize);
+            var textSize = FontManager.Measure(Text, LabelSettings.Font, LabelSettings.Weight, LabelSettings.FontSize);
             Width = textSize.Width;
             Height = textSize.Height;
         }
@@ -55,7 +39,8 @@ namespace Katro.Interface.Controls
         /// <inheritdoc/>
         public override void Draw(Canvas canvas, int x, int y)
         {
-            FontManager.DrawString(canvas, Font, Text, Weight, Color, FontSize, x, y);
+            FontManager.DrawString(canvas, LabelSettings.Font, Text,
+                LabelSettings.Weight, LabelSettings.Color, LabelSettings.FontSize, x, y);
         }
     }
 }

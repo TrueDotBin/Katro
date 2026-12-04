@@ -77,7 +77,7 @@ namespace Katro.Interface.Management
         public static (int Width, int Height) Measure(string text, FontFamily family, FontWeight weight, int size = 16)
         {
             var font = family.Fonts[weight];
-            return (font.MeasureString(text, size), font.GetLineHeight());
+            return (font.MeasureString(text, size), font.GetLineHeight(size));
         }
     }
 }

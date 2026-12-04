@@ -8,6 +8,7 @@ using Katro.Interface.Colors;
 using Katro.Interface.Fonts;
 using Katro.Interface.Input;
 using Katro.Interface.Management;
+using Katro.Interface.Text;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
@@ -31,19 +32,9 @@ namespace Katro.Interface.Controls
         public string Text { get; set; } = string.Empty;
 
         /// <summary>
-        /// The font to use for this text box.
+        /// The settings for this text box's label.
         /// </summary>
-        public FontFamily Font { get; set; }
-
-        /// <summary>
-        /// The size of this text box's font.
-        /// </summary>
-        public int FontSize { get; set; }
-
-        /// <summary>
-        /// The weight to use for this text box's font.
-        /// </summary>
-        public FontWeight Weight { get; set; }
+        public LabelSettings LabelSettings { get; set; }
 
         /// <summary>
         /// The color of this text box.
@@ -58,11 +49,6 @@ namespace Katro.Interface.Controls
             }
         } = PaletteManager.Current.GetColor(ColorRoles.Background);
 
-        /// <summary>
-        /// The color of this text box's label.
-        /// </summary>
-        public Color Foreground { get; set; } = PaletteManager.Current.GetColor(ColorRoles.Foreground);
-
         private const int Padding = 5;
 
         private bool _isFocused;
@@ -75,12 +61,12 @@ namespace Katro.Interface.Controls
 
         public TextBox(FontFamily font, int width, int size = 16, FontWeight weight = FontWeight.Regular, string? placeholder = null)
         {
-            Font = font;
-            FontSize = size;
-            Weight = weight;
+            LabelSettings = new(font, weight, size);
             Placeholder = placeholder;
             Width = width;
-            Height = Font.Fonts[Weight].GetLineHeight(size);
+
+            var height = FontManager.Measure(string.Empty, LabelSettings.Font, LabelSettings.Weight, LabelSettings.FontSize).Height;
+            Height = height;
 
             var clipWidth = Width - Padding * 2;
             _textCanvas = new Canvas(clipWidth, Height);
@@ -141,7 +127,7 @@ namespace Katro.Interface.Controls
         private void UpdateTextOffset()
         {
             var beforeCursor = Text[.._cursor];
-            var cursorX = FontManager.Measure(beforeCursor, Font, Weight, FontSize).Width;
+            var cursorX = FontManager.Measure(beforeCursor, LabelSettings.Font, LabelSettings.Weight, LabelSettings.FontSize).Width;
             var availableWidth = Width - Padding * 2;
 
             if (cursorX - _textOffset > availableWidth)
@@ -177,10 +163,10 @@ namespace Katro.Interface.Controls
 
             if (shouldShowPlaceholder)
             {
-                var placeholderColor = ColorHelper.Darken(Foreground, 20);
+                var placeholderColor = ColorHelper.Darken(LabelSettings.Color, 20);
 
-                FontManager.DrawString(canvas, Font, Placeholder ?? "", Weight, placeholderColor, FontSize,
-                    HorizontalAlignment.Left, VerticalAlignment.Center, _bnds);
+                FontManager.DrawString(canvas, LabelSettings.Font, Placeholder ?? "", LabelSettings.Weight, placeholderColor,
+                    LabelSettings.FontSize, HorizontalAlignment.Left, VerticalAlignment.Center, _bnds);
             }
             else
             {
@@ -193,18 +179,18 @@ namespace Katro.Interface.Controls
                     Height
                 );
 
-                FontManager.DrawString(_textCanvas, Font, Text, Weight, Foreground, FontSize,
-                    HorizontalAlignment.Left, VerticalAlignment.Center, textBounds);
+                FontManager.DrawString(_textCanvas, LabelSettings.Font, Text, LabelSettings.Weight,
+                    LabelSettings.Color, LabelSettings.FontSize, HorizontalAlignment.Left, VerticalAlignment.Center, textBounds);
 
                 canvas.DrawCanvas(_textCanvas, x + Padding, y);
 
                 if (_isFocused)
                 {
                     var beforeCursor = Text[.._cursor];
-                    var cursorX = FontManager.Measure(beforeCursor, Font, Weight, FontSize).Width;
+                    var cursorX = FontManager.Measure(beforeCursor, LabelSettings.Font, LabelSettings.Weight, LabelSettings.FontSize).Width;
 
                     canvas.DrawRectangle(
-                        Foreground, x + Padding + cursorX - _textOffset,
+                        LabelSettings.Color, x + Padding + cursorX - _textOffset,
                         y, 1,
                         Height
                     );

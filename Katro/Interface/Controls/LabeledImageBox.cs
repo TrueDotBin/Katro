@@ -5,6 +5,7 @@ using Katro.Interface.Colors;
 using Katro.Interface.Fonts;
 using Katro.Interface.Input;
 using Katro.Interface.Management;
+using Katro.Interface.Text;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -19,29 +20,14 @@ namespace Katro.Interface.Controls
     public sealed class LabeledImageBox : ImageBox
     {
         /// <summary>
-        /// The font to use for the label.
+        /// The settings for this image's label.
         /// </summary>
-        public FontFamily Font { get; set; } = FontManager.Inter;
-
-        /// <summary>
-        /// The size of the label's font.
-        /// </summary>
-        public int FontSize { get; set; } = 16;
+        public LabelSettings LabelSettings { get; set; }
 
         /// <summary>
         /// The text to use as the icon label.
         /// </summary>
         public string Label { get; set; }
-
-        /// <summary>
-        /// The weight to use for the label's font.
-        /// </summary>
-        public FontWeight Weight { get; set; } = FontWeight.Regular;
-
-        /// <summary>
-        /// The color of this icon's label.
-        /// </summary>
-        public Color Color { get; set; } = PaletteManager.Current.GetColor(ColorRoles.Foreground);
 
         private const int LabelMargin = 5;
 
@@ -53,10 +39,8 @@ namespace Katro.Interface.Controls
                 throw new NullReferenceException("Please set a font!");
 
             Label = text;
-            Height = Image.Height + FontSize + LabelMargin;
-            Font = font;
-            Weight = weight;
-            FontSize = size;
+            Height = Image.Height + size + LabelMargin;
+            LabelSettings = new(font, weight, size);
         }
 
         /// <inheritdoc/>
@@ -66,7 +50,7 @@ namespace Katro.Interface.Controls
 
             var rect = new Rectangle(x, y, Width, Height);
 
-            FontManager.DrawString(canvas, Font, Label, Weight, Color, FontSize,
+            FontManager.DrawString(canvas, LabelSettings.Font, Label, LabelSettings.Weight, LabelSettings.Color, LabelSettings.FontSize,
                 HorizontalAlignment.Center, VerticalAlignment.Bottom, rect);
         }
     }

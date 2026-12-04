@@ -6,6 +6,7 @@ using Katro.Interface.Colors;
 using Katro.Interface.Fonts;
 using Katro.Interface.Input;
 using Katro.Interface.Management;
+using Katro.Interface.Text;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -20,24 +21,14 @@ namespace Katro.Interface.Controls
     public sealed class Button : UIControl
     {
         /// <summary>
-        /// The font to use for this button.
+        /// The settings for this button's label.
         /// </summary>
-        public FontFamily Font { get; set; }
-
-        /// <summary>
-        /// The size of this font.
-        /// </summary>
-        public int FontSize { get; set; }
+        public LabelSettings LabelSettings { get; set; }
 
         /// <summary>
         /// The text to show.
         /// </summary>
         public string Text { get; set; }
-
-        /// <summary>
-        /// The weight to use for this font.
-        /// </summary>
-        public FontWeight Weight { get; set; }
 
         /// <summary>
         /// The color of this button.
@@ -51,11 +42,6 @@ namespace Katro.Interface.Controls
                 _states = new(value);
             }
         } = PaletteManager.Current.GetColor(ColorRoles.Background);
-
-        /// <summary>
-        /// The color of this button's label.
-        /// </summary>
-        public Color Foreground { get; set; } = PaletteManager.Current.GetColor(ColorRoles.Foreground);
         
         /// <summary>
         /// The horizontal alignment of this button's label.
@@ -76,12 +62,11 @@ namespace Katro.Interface.Controls
         public Button(string text, FontFamily font, Action onClick, int size = 16, FontWeight weight = FontWeight.Regular)
         {
             Text = text;
-            Font = font;
             _onClick = onClick;
-            FontSize = size;
-            Weight = weight;
 
-            var textSize = FontManager.Measure(Text, Font, Weight, FontSize);
+            LabelSettings = new(font, weight, size);
+
+            var textSize = FontManager.Measure(Text, LabelSettings.Font, LabelSettings.Weight, LabelSettings.FontSize);
             Width = textSize.Width + Padding;
             Height = textSize.Height + Padding;
 
@@ -93,7 +78,9 @@ namespace Katro.Interface.Controls
         public override void Draw(Canvas canvas, int x, int y)
         {
             canvas.DrawFilledRoundedRectangle(_currentBg, x, y, Width, Height, Radii.Button);
-            FontManager.DrawString(canvas, Font, Text, Weight, Foreground, 16, HorizontalAlignment, VerticalAlignment, Bounds);
+
+            FontManager.DrawString(canvas, LabelSettings.Font, Text, LabelSettings.Weight,
+                LabelSettings.Color, 16, HorizontalAlignment, VerticalAlignment, Bounds);
         }
 
         /// <inheritdoc/>
