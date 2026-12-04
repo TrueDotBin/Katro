@@ -14,6 +14,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using Cosmos.Kernel.System.Input;
+using Katro.Interface.Apps.Information;
 
 namespace Katro.Interface.Menu
 {
@@ -38,6 +39,14 @@ namespace Katro.Interface.Menu
         /// Whether the menu is open.
         /// </summary>
         public bool IsOpen { get; set; }
+
+        /// <summary>
+        /// The list of applications registered within Katro.
+        /// </summary>
+        public List<App> Applications { get; set; } =
+        [
+            new InformationApp()
+        ];
 
         /// <summary>
         /// Toggles whether the menu is open.
@@ -108,10 +117,17 @@ namespace Katro.Interface.Menu
                 CellHeight = 64
             };
 
-            var infoAppIcon = new ImageBox(IconManager.InfoApp, 64, 64);
-            infoAppIcon.Clicked += () => MenuActions.Start(this, new InformationApp());
-
-            centerGrid.AddControl(infoAppIcon);
+            foreach (var app in Applications)
+            {
+                var appIcon = new ImageBox(app.Icon, 64, 64);
+                appIcon.Clicked += () =>
+                {
+                    IsOpen = false;
+                    app.Launch();
+                };
+                
+                centerGrid.AddControl(appIcon);
+            }
 
             AddControl(centerGrid);
 

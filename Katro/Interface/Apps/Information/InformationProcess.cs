@@ -1,20 +1,21 @@
-﻿using Katro.Interface.Processing;
+﻿using Katro.Enums.Interface;
+using Katro.Interface.Colors;
+using Katro.Interface.Controls;
+using Katro.Interface.Icons;
+using Katro.Interface.Management;
+using Katro.Interface.Processing;
+using Katro.Interface.Windows;
+using Katro.Users;
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Katro.Interface.Windows;
-using Katro.Interface.Controls;
-using Katro.Enums.Interface;
-using Katro.Interface.Management;
-using Katro.Users;
-using Katro.Interface.Colors;
 
-namespace Katro.Interface.Apps
+namespace Katro.Interface.Apps.Information
 {
     /// <summary>
-    /// An app that displays information about the system.
+    /// The process for <see cref="InformationApp"/>
     /// </summary>
-    public sealed class InformationApp : Process
+    public sealed class InformationProcess : Process
     {
         private const int Padding = 30;
         private const int VerticalPadding = 45;
@@ -53,12 +54,12 @@ namespace Katro.Interface.Apps
 
             return new Label(text, FontManager.Inter);
         }
-    
-        public InformationApp()
+
+        public InformationProcess()
         {
             Window = new()
             {
-                Data = new("About",  0, 0, new(WindowPositionMode.Cascade, 10, 50))
+                Data = new("About", 0, 0, new(WindowPositionMode.Cascade, 10, 50))
             };
 
             var mainPanel = new StackPanel()

@@ -64,14 +64,5 @@ namespace Katro.Interface.Menu
                 }
             }, "Yes", "No", "Back to command-line mode");
         }
-
-        /// <summary>
-        /// Starts a process.
-        /// </summary>
-        public static void Start(KatroMenu menu, Process process)
-        {
-            menu.IsOpen = false;
-            ProcessManager.Start(process);
-        }
     }
 }
