@@ -30,7 +30,6 @@ namespace Katro.Interface.Windows
         private static int _lastX;
         private static int _lastY;
         private static bool _isGrabbing;
-        private static bool _wasPressed;
         private static int _cascadeX;
         private static int _cascadeY;
 
@@ -139,13 +138,12 @@ namespace Katro.Interface.Windows
                 _currentFocus.Data.Position.Y = MouseManager.Y - _lastY;
             }
 
-            if (!MouseManager.LeftButton)
+            if (MouseButtonManager.LeftButton.Released)
                 _isGrabbing = false;
 
             var snapshot = _windows.ToList();
             for (int i = snapshot.Count - 1; i >= 0; i--)
             {
-                var clicked = MouseManager.LeftButton && !_wasPressed;
                 var window = snapshot[i];
 
                 var bounds = new Rectangle(window.Data.Position.X + TitlebarMargin, window.Data.Position.Y + TitlebarMargin,
@@ -159,7 +157,7 @@ namespace Katro.Interface.Windows
                 if (!_windows.Contains(window))
                     continue;
 
-                if (MouseCollisionManager.IsColliding(bounds) && clicked)
+                if (MouseCollisionManager.IsColliding(bounds) && MouseButtonManager.LeftButton.Pressed)
                 {
                     _isGrabbing = true;
                     _currentFocus = window;
@@ -171,8 +169,6 @@ namespace Katro.Interface.Windows
                     break;
                 }
             }
-
-            _wasPressed = MouseManager.LeftButton;
         }
 
         /// <summary>
