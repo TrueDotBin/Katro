@@ -55,18 +55,36 @@ namespace Katro.Extensions
             var maxRadius = Math.Min(width, height) / 2;
             radius = Math.Clamp(radius, 0, maxRadius);
 
-            var topLeft = new Point(x + radius, y + radius);
-            var topRight = new Point(x + width - radius, y + radius);
-            var bottomLeft = new Point(x + radius, y + height - radius);
-            var bottomRight = new Point(x + width - radius, y + height - radius);
+            var inset = radius;
+            var radiusSquared = radius * radius;
 
-            canvas.DrawFilledRectangle(color, x + radius, y, width - (radius * 2), height);
-            canvas.DrawFilledRectangle(color, x, y + radius, width, height - (radius * 2));
+            for (int i = 0; i < radius; i++)
+            {
+                var distanceFromCenter = 2 * radius - 2 * i - 1;
 
-            canvas.DrawFilledCircle(color, topLeft.X, topLeft.Y, radius);
-            canvas.DrawFilledCircle(color, topRight.X, topRight.Y, radius);
-            canvas.DrawFilledCircle(color, bottomLeft.X, bottomLeft.Y, radius);
-            canvas.DrawFilledCircle(color, bottomRight.X, bottomRight.Y, radius);
+                while (inset > 0)
+                {
+                    var dx = 2 * (radius - inset) + 1;
+                    var dxSquared = dx * dx;
+                    var dcSquared = distanceFromCenter * distanceFromCenter;
+
+                    if (dxSquared + dcSquared > 4 * radiusSquared)
+                        break;
+
+                    inset--;
+                }
+
+                canvas.DrawLine(color,
+                    x + inset, y + i,
+                    x + width - 1 - inset, y + i);
+
+                canvas.DrawLine(color,
+                    x + inset, y + height - 1 - i,
+                    x + width - 1 - inset, y + height - 1 - i);
+            }
+
+            if (height - radius * 2 > 0)
+                canvas.DrawFilledRectangle(color, x, y + radius, width, height - radius * 2);
         }
     }
 }
