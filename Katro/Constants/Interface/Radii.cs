@@ -10,6 +10,11 @@ namespace Katro.Constants.Interface
     public static class Radii
     {
         /// <summary>
+        /// The corner radius of a check box.
+        /// </summary>
+        public const int CheckBox = 2;
+
+        /// <summary>
         /// The corner radius of a window.
         /// </summary>
         public const int Window = 12;
