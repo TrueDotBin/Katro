@@ -73,8 +73,6 @@ namespace Katro.Interface.Management
 
             _desktop = new(canvas);
 
-            ProcessManager.Start(new WelcomeProcess());
-
             IsRunning = true;
         }
 
