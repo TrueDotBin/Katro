@@ -1,4 +1,5 @@
 ﻿using Cosmos.Kernel.System.Graphics;
+using Cosmos.Kernel.System.Input;
 using Katro.Interface.Apps;
 using Katro.Interface.Colors;
 using Katro.Interface.Controls;
@@ -63,6 +64,9 @@ namespace Katro.Interface.Management
 
             var canvas = Canvas.GetFullScreen();
             Logger.Log(LogLevel.Info, $"Screen size: {canvas.Width}x{canvas.Height}");
+
+            MouseManager.SetScreenSize(canvas.Width, canvas.Height);
+            MouseManager.SetPosition(canvas.Width / 2, canvas.Height / 2);
 
             Logger.Log(LogLevel.Info, "Loading desktop icons");
             DesktopIconManager.Load(canvas.Width);
