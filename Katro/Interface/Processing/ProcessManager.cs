@@ -56,6 +56,9 @@ namespace Katro.Interface.Processing
         /// </remarks>
         public static void Stop(Process proc)
         {
+            if (!_processes.Contains(proc))
+                return;
+
             proc.State = ProcessState.Exited;
         }
 
