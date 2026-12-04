@@ -156,6 +156,9 @@ namespace Katro.Interface.Windows
                 else
                     window.Update(window.Data.Position.X, window.Data.Position.Y + TitlebarMargin + TitlebarHeight);
 
+                if (!_windows.Contains(window))
+                    continue;
+
                 if (MouseCollisionManager.IsColliding(bounds) && clicked)
                 {
                     _isGrabbing = true;
