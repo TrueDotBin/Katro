@@ -1,5 +1,6 @@
 ﻿using Cosmos.Kernel.System.Graphics;
 using Katro.Interface.Controls;
+using Katro.Interface.Images;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
