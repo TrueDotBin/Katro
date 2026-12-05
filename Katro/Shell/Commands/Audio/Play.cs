@@ -1,4 +1,5 @@
 ﻿using Cosmos.Kernel.System.Audio;
+using Katro.Audio;
 using Katro.Constants.Shell;
 using Katro.Enums.Commands;
 using Katro.FileSystem;
@@ -39,10 +40,7 @@ namespace Katro.Shell.Commands.Audio
             if (!File.Exists(path))
                 return CommandReturnCode.NoEntry;
 
-            var bytes = File.ReadAllBytes(path);
-            var audioStream = MemoryAudioStream.FromWave(bytes);
-
-            if (!AudioManager.Play(audioStream))
+            if (!SoundPlayer.Play(path, out var _))
             {
                 Terminal.WriteLine("Failed to play audio file");
                 return CommandReturnCode.GeneralFailure;
