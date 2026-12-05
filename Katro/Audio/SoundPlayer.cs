@@ -20,7 +20,7 @@ namespace Katro.Audio
         {
             var audioStream = MemoryAudioStream.FromWave(data);
 
-            if (inBackground)
+            if (!inBackground)
             {
                 playback = null;
                 return AudioManager.Play(audioStream);

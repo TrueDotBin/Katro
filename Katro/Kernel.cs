@@ -9,6 +9,7 @@ using Sys = Cosmos.Kernel.System;
 
 using Org.BouncyCastle.Crypto.Digests;
 using Katro.Interface.Management;
+using Katro.Audio;
 
 namespace Katro
 {
@@ -21,6 +22,8 @@ namespace Katro
 
         protected override void BeforeRun()
         {
+            SoundManager.Load();
+
             Defaults.DefaultOutputFormat = new()
             {
                 ShowSource = true
@@ -43,6 +46,8 @@ namespace Katro
             };
 
             _shell.Initialize();
+
+            SoundPlayer.Play(SoundManager.Startup, out var _, true);
         }
 
         protected override void Run()

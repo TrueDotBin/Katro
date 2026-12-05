@@ -1,4 +1,6 @@
-﻿using Katro.Configuration;
+﻿using Cosmos.Kernel.System.Audio;
+using Katro.Audio;
+using Katro.Configuration;
 using Katro.Output;
 using Katro.Services;
 using System;
@@ -15,6 +17,8 @@ namespace Katro.Power
         private static void Cleanup()
         {
             Terminal.WriteLine("See you next time!");
+            SoundPlayer.Play(SoundManager.Shutdown, out var _);
+
             ServiceHost.StopAll();
         }
 
