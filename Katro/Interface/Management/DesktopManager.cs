@@ -1,6 +1,7 @@
 ﻿using Cosmos.Kernel.System.Graphics;
 using Cosmos.Kernel.System.Input;
 using Katro.Interface.Apps;
+using Katro.Interface.Apps.Information;
 using Katro.Interface.Colors;
 using Katro.Interface.Controls;
 using Katro.Interface.Icons;
@@ -70,6 +71,9 @@ namespace Katro.Interface.Management
 
             Logger.Log(LogLevel.Info, "Loading desktop icons");
             DesktopIconManager.Load(canvas.Width);
+
+            Logger.Log(LogLevel.Info, "Registering built-in apps");
+            AppManager.Register("info", new InformationApp());
 
             _desktop = new(canvas);
 

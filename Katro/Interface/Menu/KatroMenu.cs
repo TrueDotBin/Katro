@@ -41,14 +41,6 @@ namespace Katro.Interface.Menu
         public bool IsOpen { get; set; }
 
         /// <summary>
-        /// The list of applications registered within Katro.
-        /// </summary>
-        public List<App> Applications { get; set; } =
-        [
-            new InformationApp()
-        ];
-
-        /// <summary>
         /// Toggles whether the menu is open.
         /// </summary>
         public void Toggle()
@@ -117,7 +109,7 @@ namespace Katro.Interface.Menu
                 CellHeight = 64
             };
 
-            foreach (var app in Applications)
+            foreach (var app in AppManager.AvailableApps.Values)
             {
                 var appIcon = new ImageBox(app.Icon, 64, 64);
                 appIcon.Clicked += () =>
