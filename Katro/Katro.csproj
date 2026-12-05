@@ -12,7 +12,6 @@
     <None Remove="Resources\Fonts\TrueType\InterRegular.ttf" />
     <None Remove="Resources\Images\Icons\Reboot.png" />
     <None Remove="Resources\Images\Icons\Shutdown.png" />
-    <None Remove="Resources\Images\Wallpapers\Katro.png" />
   </ItemGroup>
 
   <ItemGroup>

@@ -15,21 +15,18 @@ namespace Katro.Interface.Colors
         public override string Name { get; } = "Katro Dark";
 
         /// <inheritdoc/>
-        public override Color Background { get; } = Color.FromArgb(34, 34, 34);
+        public override Color Accent { get; } = Color.FromArgb(0, 123, 255);
 
         /// <inheritdoc/>
-        public override Color Foreground { get; } = Color.FromArgb(241, 241, 241);
+        public override Color Background { get; } = Color.FromArgb(22, 28, 40);
 
         /// <inheritdoc/>
-        public override Color WindowTitlebar { get; } = Color.FromArgb(42, 42, 42);
+        public override Color Text { get; } = Color.FromArgb(225, 233, 242);
 
         /// <inheritdoc/>
-        public override Color WindowBody { get; } = Color.FromArgb(28, 28, 28);
-        
-        /// <inheritdoc/>
-        public override Color WindowBorder { get; } = Color.FromArgb(15, 15, 15);
+        public override Color Primary { get; } = Color.FromArgb(7, 111, 229);
 
         /// <inheritdoc/>
-        public override Color Taskbar { get; } = Color.FromArgb(64, 64, 64);
+        public override Color Secondary { get; } = Color.FromArgb(0, 89, 141);
     }
 }

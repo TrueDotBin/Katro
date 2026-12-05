@@ -31,6 +31,6 @@ namespace Katro.Interface.Text
         /// <summary>
         /// The color of this label.
         /// </summary>
-        public Color Color { get; set; } = PaletteManager.Current.Foreground;
+        public Color Color { get; set; } = PaletteManager.Current.Text;
     }
 }

@@ -146,7 +146,7 @@ namespace Katro.Interface.Menu
             if (!IsOpen)
                 return;
 
-            canvas.DrawFilledRoundedRectangle(PaletteManager.Current.WindowBody, x, y + Margin, Width, Height, Radii.Menu);
+            canvas.DrawFilledRoundedRectangle(PaletteManager.Current.Background, x, y + Margin, Width, Height, Radii.Menu);
             Draw(x, y + Margin, canvas);
         }
     }

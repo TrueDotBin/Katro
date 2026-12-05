@@ -16,33 +16,28 @@ namespace Katro.Interface.Colors
         public abstract string Name { get; }
 
         /// <summary>
-        /// The background color for most controls.
+        /// The color used for highlights and interactive elements.
+        /// </summary>
+        public abstract Color Accent { get; }
+
+        /// <summary>
+        /// The color used for text.
+        /// </summary>
+        public abstract Color Text { get; }
+
+        /// <summary>
+        /// The color used for the background of certain elements.
         /// </summary>
         public abstract Color Background { get; }
 
         /// <summary>
-        /// The foreground color for most controls.
+        /// The color used for main UI elements.
         /// </summary>
-        public abstract Color Foreground { get; }
+        public abstract Color Primary { get; }
 
         /// <summary>
-        /// The background color of a window's titlebar.
+        /// The color used for supporting UI elements.
         /// </summary>
-        public abstract Color WindowTitlebar { get; }
-
-        /// <summary>
-        /// The background color of a window's body.
-        /// </summary>
-        public abstract Color WindowBody { get; }
-
-        /// <summary>
-        /// The background color of a window's border.
-        /// </summary>
-        public abstract Color WindowBorder { get; }
-
-        /// <summary>
-        /// The background color of the taskbar.
-        /// </summary>
-        public abstract Color Taskbar { get; }
+        public abstract Color Secondary { get; }
     }
 }

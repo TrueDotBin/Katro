@@ -13,9 +13,14 @@ namespace Katro.Interface.Management
     public static class WallpaperManager
     {
         /// <summary>
-        /// The default wallpaper for Katro.
+        /// The default gray wallpaper for Katro.
         /// </summary>
-        public static Png Katro { get; private set; }
+        public static Png KatroGray { get; private set; }
+
+        /// <summary>
+        /// The default blue wallpaper for Katro.
+        /// </summary>
+        public static Png KatroBlue { get; private set; }
 
         /// <summary>
         /// The current wallpaper.
@@ -32,12 +37,17 @@ namespace Katro.Interface.Management
             if (_hasLoaded)
                 return;
 
-            if (!EmbeddedResourceLoader.TryLoadResource("Katro.Resources.Images.Wallpapers.Katro.png",
-                typeof(Kernel).Assembly, out var katroBytes))
+            if (!EmbeddedResourceLoader.TryLoadResource("Katro.Resources.Images.Wallpapers.KatroGray.png",
+                typeof(Kernel).Assembly, out var katroGrayBytes))
                 return;
 
-            Katro = new(katroBytes);
-            Current = Katro;
+            if (!EmbeddedResourceLoader.TryLoadResource("Katro.Resources.Images.Wallpapers.KatroBlue.png",
+                typeof(Kernel).Assembly, out var katroBlueBytes))
+                return;
+
+            KatroGray = new(katroGrayBytes);
+            KatroBlue = new(katroBlueBytes);
+            Current = KatroBlue;
 
             _hasLoaded = true;
         }

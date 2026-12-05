@@ -41,10 +41,10 @@ namespace Katro.Interface.Windows
 
         private static void DrawWindowBody(Canvas canvas, WindowData data)
         {
-            canvas.DrawFilledRoundedRectangle(PaletteManager.Current.WindowBody, data.Position.X, data.Position.Y,
+            canvas.DrawFilledRoundedRectangle(PaletteManager.Current.Background, data.Position.X, data.Position.Y,
                 data.Width, data.Height, Radii.Window);
 
-            canvas.DrawRoundedRectangle(PaletteManager.Current.WindowBorder, data.Position.X, data.Position.Y,
+            canvas.DrawRoundedRectangle(PaletteManager.Current.Accent, data.Position.X, data.Position.Y,
                 data.Width, data.Height, Radii.Window);
         }
 
@@ -56,13 +56,13 @@ namespace Katro.Interface.Windows
             var titleBarRect = new Rectangle(data.Position.X + TitlebarMargin, data.Position.Y + TitlebarMargin,
                 data.Width - (TitlebarMargin * 2), TitlebarHeight);
 
-            canvas.DrawFilledRoundedRectangle(PaletteManager.Current.WindowTitlebar, titleBarRect.X,
+            canvas.DrawFilledRoundedRectangle(ColorHelper.Darken(PaletteManager.Current.Background, 10), titleBarRect.X,
                 titleBarRect.Y, titleBarRect.Width, titleBarRect.Height, Radii.Window);
 
             FontManager.DrawString
             (
                 canvas, FontManager.Inter, data.Title, FontWeight.Bold,
-                PaletteManager.Current.Foreground, 16, HorizontalAlignment.Center, VerticalAlignment.Center,
+                PaletteManager.Current.Text, 16, HorizontalAlignment.Center, VerticalAlignment.Center,
                 titleBarRect
             );
         }
