@@ -41,7 +41,7 @@ namespace Katro.Interface.Controls
                 field = value;
                 _states = new(value);
             }
-        } = PaletteManager.Current.GetColor(ColorRoles.Background);
+        } = PaletteManager.Current.Background;
         
         /// <summary>
         /// The horizontal alignment of this button's label.

@@ -65,13 +65,13 @@ namespace Katro.Interface
         {
             var taskbarRect = new Rectangle(Margin, Margin, canvas.Width - (Margin * 2), Height);
 
-            canvas.DrawFilledRoundedRectangle(PaletteManager.Current.GetColor(ColorRoles.Taskbar), taskbarRect.X,
+            canvas.DrawFilledRoundedRectangle(PaletteManager.Current.Taskbar, taskbarRect.X,
                 taskbarRect.Y, taskbarRect.Width, taskbarRect.Height, Radii.Taskbar);
 
             var timeString = DateTime.Now.ToString("HH:mm:ss");
 
             FontManager.DrawString(canvas, FontManager.Inter, timeString, Fonts.FontWeight.Regular,
-                PaletteManager.Current.GetColor(ColorRoles.Foreground), 16, HorizontalAlignment.Right,
+                PaletteManager.Current.Foreground, 16, HorizontalAlignment.Right,
                 VerticalAlignment.Center, taskbarRect, -10);
 
             _startButton.Draw(canvas);

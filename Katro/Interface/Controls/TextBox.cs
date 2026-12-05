@@ -47,7 +47,7 @@ namespace Katro.Interface.Controls
                 field = value;
                 _states = new(value);
             }
-        } = PaletteManager.Current.GetColor(ColorRoles.Background);
+        } = PaletteManager.Current.Background;
 
         private const int Padding = 5;
 

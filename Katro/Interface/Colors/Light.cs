@@ -15,14 +15,21 @@ namespace Katro.Interface.Colors
         public override string Name { get; } = "Katro Light";
 
         /// <inheritdoc/>
-        public override Dictionary<string, Color> Colors { get; } = new()
-        {
-            { ColorRoles.Background, Color.FromArgb(215, 215, 215) },
-            { ColorRoles.Foreground, Color.FromArgb(12, 12, 12) },
-            { ColorRoles.WindowTitlebar, Color.FromArgb(162, 162, 162) },
-            { ColorRoles.WindowBody, Color.FromArgb(250, 250, 250) },
-            { ColorRoles.WindowBorder, Color.FromArgb(193, 193, 193) },
-            { ColorRoles.Taskbar, Color.FromArgb(243, 243, 243) }
-        };
+        public override Color Background { get; } = Color.FromArgb(215, 215, 215);
+
+        /// <inheritdoc/>
+        public override Color Foreground { get; } = Color.FromArgb(12, 12, 12);
+
+        /// <inheritdoc/>
+        public override Color WindowTitlebar { get; } = Color.FromArgb(162, 162, 162);
+
+        /// <inheritdoc/>
+        public override Color WindowBody { get; } = Color.FromArgb(250, 250, 250);
+
+        /// <inheritdoc/>
+        public override Color WindowBorder { get; } = Color.FromArgb(193, 193, 193);
+
+        /// <inheritdoc/>
+        public override Color Taskbar { get; } = Color.FromArgb(243, 243, 243);
     }
 }

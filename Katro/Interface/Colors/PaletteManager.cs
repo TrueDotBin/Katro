@@ -16,19 +16,24 @@ namespace Katro.Interface.Colors
         public static ColorPalette Current { get; set; }
 
         /// <summary>
-        /// The list of registered palettes.
+        /// Katro's own dark palette.
         /// </summary>
-        public static Dictionary<string, ColorPalette> AllPalettes { get; set; } = [];
+        public static ColorPalette KatroDark { get; set; }
+
+        /// <summary>
+        /// Katro's own light palette.
+        /// </summary>
+        public static ColorPalette KatroLight { get; set; }
 
         /// <summary>
         /// Initializes all color palettes.
         /// </summary>
         public static void Initialize()
         {
-            AllPalettes[Palettes.KatroDark] = new Dark();
-            AllPalettes[Palettes.KatroLight] = new Light();
+            KatroDark = new Dark();
+            KatroLight = new Light();
 
-            Current = AllPalettes[Palettes.KatroDark];
+            Current = KatroDark;
         }
     }
 }

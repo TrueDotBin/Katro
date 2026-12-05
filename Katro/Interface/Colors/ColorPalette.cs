@@ -16,19 +16,33 @@ namespace Katro.Interface.Colors
         public abstract string Name { get; }
 
         /// <summary>
-        /// The keys of each color.
+        /// The background color for most controls.
         /// </summary>
-        public abstract Dictionary<string, Color> Colors { get; }
+        public abstract Color Background { get; }
 
         /// <summary>
-        /// Gets the color of a key defined in this palette.
+        /// The foreground color for most controls.
         /// </summary>
-        public Color GetColor(string key)
-        {
-            if (!Colors.TryGetValue(key, out var color))
-                throw new Exception($"Cannot find palette key {key}");
+        public abstract Color Foreground { get; }
 
-            return color;
-        }
+        /// <summary>
+        /// The background color of a window's titlebar.
+        /// </summary>
+        public abstract Color WindowTitlebar { get; }
+
+        /// <summary>
+        /// The background color of a window's body.
+        /// </summary>
+        public abstract Color WindowBody { get; }
+
+        /// <summary>
+        /// The background color of a window's border.
+        /// </summary>
+        public abstract Color WindowBorder { get; }
+
+        /// <summary>
+        /// The background color of the taskbar.
+        /// </summary>
+        public abstract Color Taskbar { get; }
     }
 }
