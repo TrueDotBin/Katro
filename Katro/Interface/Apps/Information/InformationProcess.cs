@@ -1,6 +1,7 @@
 ﻿using Katro.Enums.Interface;
 using Katro.Interface.Colors;
 using Katro.Interface.Controls;
+using Katro.Interface.Dialogs;
 using Katro.Interface.Icons;
 using Katro.Interface.Management;
 using Katro.Interface.Processing;
@@ -20,46 +21,44 @@ namespace Katro.Interface.Apps.Information
         private const int Padding = 30;
         private const int VerticalPadding = 45;
 
-        private StackPanel InfoPanel(string label, object value)
+        private StackPanel InfoPanel(string infoLabel, object? value)
         {
-            var panel = new StackPanel()
+            var infoPanel = new StackPanel()
             {
-                Orientation = Orientation.Horizontal,
                 Spacing = 10
             };
 
-            var mainLabel = new Label(label, FontManager.Inter, weight: Fonts.FontWeight.Bold);
-            var valueLabel = new Label(value.ToString() ?? "None", FontManager.Inter);
+            var label = new Label(infoLabel, FontManager.Inter, weight: Fonts.FontWeight.Bold);
+            var valueLabel = new Label(value?.ToString() ?? "None", FontManager.Inter);
 
-            panel.AddControl(mainLabel);
-            panel.AddControl(valueLabel);
+            infoPanel.AddControl(label);
+            infoPanel.AddControl(valueLabel);
 
-            return panel;
+            return infoPanel;
         }
 
-        private UIControl CreateInfoControl(string text)
+        private StackPanel Section(string section, params UIControl[] controls)
         {
-            if (text.Length == 0)
+            var sectionPanel = new StackPanel()
             {
-                return new Spacer();
-            }
+                Orientation = Orientation.Vertical,
+                Spacing = 10
+            };
 
-            var separator = text.IndexOf(':');
-            if (separator >= 0)
-            {
-                var label = text[..separator].Trim();
-                var value = text[(separator + 1)..].Trim();
-                return InfoPanel(label, value);
-            }
+            var sectionTitleLabel = new Label(section, FontManager.Inter, 24, Fonts.FontWeight.Bold);
+            sectionPanel.AddControl(sectionTitleLabel);
 
-            return new Label(text, FontManager.Inter);
+            foreach (var control in controls)
+                sectionPanel.AddControl(control);
+
+            return sectionPanel;
         }
 
         public InformationProcess()
         {
             Window = new()
             {
-                Data = new("About", 0, 0, new(WindowPositionMode.Cascade, 10, 50))
+                Data = new("System Informatioon", 0, 0, new(WindowPositionMode.Cascade, 10, 50))
             };
 
             var mainPanel = new StackPanel()
@@ -71,38 +70,59 @@ namespace Katro.Interface.Apps.Information
                 Padding = 2
             };
 
-            var desktop = DesktopManager.GetDesktop();
-            var screenWidth = desktop?.Display.Width ?? 0;
-            var screenHeight = desktop?.Display.Height ?? 0;
-            var refreshRate = desktop?.Display.RefreshRate;
-            var displayName = desktop?.Display.Name ?? "Display";
-
-            string[] infos =
-            [
-                $"Version: {Info.Version}",
-                $"Developer: {Info.Developer}",
-                "",
-                $"Username: {UserManager.CurrentUser.Username}",
-                $"Home directory: {UserManager.CurrentUser.HomeDirectory}",
-                $"Users: {UserManager.GetUsers().Count} user(s)",
-                "",
-                $"Screen size: {screenWidth}x{screenHeight}",
-                $"Display name: {displayName}",
-                $"Refresh rate: {refreshRate} Hz",
-                "",
-                $"Current theme: {PaletteManager.Current.Name}",
-                "",
-                $"Built with Cosmos {Kernel.VersionString}" // cosmos property that displays the current cosmos version
-            ];
-
-            var headingLabel = new Label("About", FontManager.Inter, 32, Fonts.FontWeight.Bold);
+            var headingLabel = new Label("About Katro", FontManager.Inter, 32, Fonts.FontWeight.Bold);
             var infoControls = new List<UIControl>();
 
-            foreach (var info in infos)
+            var systemInfoPanel = Section
+            (
+                "System",
+                InfoPanel("Version", Info.Version),
+                InfoPanel("Developer", Info.Developer),
+                InfoPanel("Developed using", $"Cosmos {Kernel.VersionString}")
+            );
+
+            var userInfoPanel = Section
+            (
+                "User",
+                InfoPanel("Username", UserManager.CurrentUser.Username),
+                InfoPanel("Home Directory", UserManager.CurrentUser.HomeDirectory),
+                InfoPanel("Users", UserManager.GetUsers().Count)
+            );
+
+            var desktop = DesktopManager.GetDesktop();
+
+            if (desktop is null)
             {
-                var infoControl = CreateInfoControl(info);
-                infoControls.Add(infoControl);
+                MessageDialog.Show("Error", "Failed to get current desktop", (_) =>
+                {
+                    ProcessManager.Terminate(this);
+                }, ["OK"]);
+
+                return;
             }
+
+            var screenWidth = desktop.Display.Width;
+            var screenHeight = desktop.Display.Height;
+            var refreshRate = desktop.Display.RefreshRate;
+            var displayName = desktop.Display.Name;
+
+            var displayInfoSection = Section
+            (
+                "Display",
+                InfoPanel("Resolution", $"{screenWidth} x {screenHeight}"),
+                InfoPanel("Refresh Rate", $"{refreshRate} Hz")
+            );
+
+            var appearanceInfoSection = Section
+            (
+                "Appearance",
+                InfoPanel("Theme", PaletteManager.Current.Name)
+            );
+
+            infoControls.Add(systemInfoPanel);
+            infoControls.Add(userInfoPanel);
+            infoControls.Add(displayInfoSection);
+            infoControls.Add(appearanceInfoSection);
 
             mainPanel.AddControl(headingLabel);
             mainPanel.AddControl(new Spacer(5));
@@ -110,6 +130,7 @@ namespace Katro.Interface.Apps.Information
             foreach (var infoControl in infoControls)
             {
                 mainPanel.AddControl(infoControl);
+                mainPanel.AddControl(new Spacer(2)); // just so it has a bit of breathing room
             }
 
             Window.AddControl(mainPanel);
