@@ -1,8 +1,4 @@
-﻿using Katro.Constants.Interface;
-using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Text;
+﻿using System.Drawing;
 
 namespace Katro.Interface.Colors
 {

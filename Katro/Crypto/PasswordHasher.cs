@@ -1,5 +1,4 @@
 ﻿using Org.BouncyCastle.Crypto.Digests;
-using Org.BouncyCastle.Crypto.Generators;
 using Org.BouncyCastle.Utilities;
 using System.Text;
 
@@ -42,7 +41,7 @@ namespace Katro.Crypto
             var passwordBytes = Encoding.UTF8.GetBytes(password);
             var data = AddArrays(salt, passwordBytes);
             var hash = Sha256(data);
-            
+
             return hash;
         }
 

@@ -1,9 +1,5 @@
 ﻿using Cosmos.Kernel.System.Graphics;
 using Katro.Interface.Management;
-using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Text;
 using TrueDotBin.CosmosUtils.Graphics;
 
 namespace Katro.Extensions

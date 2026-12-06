@@ -1,10 +1,7 @@
 ﻿using Katro.Constants.Interface;
 using Katro.Interface.Colors;
 using Katro.Interface.Fonts;
-using System;
-using System.Collections.Generic;
 using System.Drawing;
-using System.Text;
 
 namespace Katro.Interface.Text
 {

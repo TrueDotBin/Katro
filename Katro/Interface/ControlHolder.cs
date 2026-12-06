@@ -1,12 +1,6 @@
 ﻿using Cosmos.Kernel.System.Graphics;
-using Cosmos.Kernel.System.Input;
-using Cosmos.Kernel.System.Timers;
 using Katro.Interface.Controls;
 using Katro.Interface.Input;
-using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Text;
 
 namespace Katro.Interface
 {

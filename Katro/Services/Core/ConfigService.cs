@@ -1,7 +1,7 @@
-﻿using TrueDotBin.CosmosUtils.Logging;
-using Katro.Services.Abstractions;
-using Katro.Configuration;
+﻿using Katro.Configuration;
 using Katro.FileSystem;
+using Katro.Services.Abstractions;
+using TrueDotBin.CosmosUtils.Logging;
 
 namespace Katro.Services.Core
 {

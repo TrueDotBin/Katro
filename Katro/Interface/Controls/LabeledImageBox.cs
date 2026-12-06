@@ -1,15 +1,9 @@
 ﻿using Cosmos.Kernel.System.Graphics;
-using Cosmos.Kernel.System.Input;
 using Katro.Constants.Interface;
-using Katro.Interface.Colors;
 using Katro.Interface.Fonts;
-using Katro.Interface.Input;
 using Katro.Interface.Management;
 using Katro.Interface.Text;
-using System;
-using System.Collections.Generic;
 using System.Drawing;
-using System.Text;
 using TrueDotBin.CosmosUtils.Graphics;
 
 namespace Katro.Interface.Controls

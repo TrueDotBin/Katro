@@ -1,4 +1,5 @@
 ﻿using Cosmos.Kernel.System.Graphics;
+using Cosmos.Kernel.System.Input;
 using Katro.Constants.Interface;
 using Katro.Enums.Interface;
 using Katro.Extensions;
@@ -8,13 +9,7 @@ using Katro.Interface.Controls;
 using Katro.Interface.Icons;
 using Katro.Interface.Input;
 using Katro.Interface.Management;
-using Katro.Power;
 using Katro.Users;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using Cosmos.Kernel.System.Input;
-using Katro.Interface.Apps.Information;
 
 namespace Katro.Interface.Menu
 {
@@ -24,7 +19,7 @@ namespace Katro.Interface.Menu
     public class KatroMenu : ControlHolder
     {
         private const int Margin = 10;
-        
+
         /// <summary>
         /// The width of this menu.
         /// </summary>
@@ -73,7 +68,7 @@ namespace Katro.Interface.Menu
 
             var usernameLabel = new Label(UserManager.CurrentUser.Username, FontManager.Inter, FontSizes.Large, Fonts.FontWeight.Bold);
             var userDirectoryLabel = new Label(UserManager.CurrentUser.HomeDirectory, FontManager.Inter, FontSizes.Normal);
-            
+
             userStackPanel.AddControl(usernameLabel);
             userStackPanel.AddControl(userDirectoryLabel);
 
@@ -117,7 +112,7 @@ namespace Katro.Interface.Menu
                     IsOpen = false;
                     app.Launch();
                 };
-                
+
                 centerGrid.AddControl(appIcon);
             }
 

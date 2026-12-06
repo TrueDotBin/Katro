@@ -1,14 +1,10 @@
 ﻿using Cosmos.Kernel.System.Graphics;
 using Katro.Constants.Interface;
 using Katro.Extensions;
-using Katro.Interface.Colors;
 using Katro.Interface.Fonts;
 using Katro.Interface.Management;
 using Katro.Interface.Text;
-using System;
-using System.Collections.Generic;
 using System.Drawing;
-using System.Text;
 using TrueDotBin.CosmosUtils.Graphics;
 
 namespace Katro.Interface.Controls
@@ -39,7 +35,7 @@ namespace Katro.Interface.Controls
         public Action<bool>? CheckedChanged { get; set; }
 
         private const int BoxMargin = 5;
-        private int _boxSize;
+        private readonly int _boxSize;
 
         public CheckBox(string text, FontFamily font, int size = FontSizes.Normal, FontWeight weight = FontWeight.Regular, bool initialState = false)
         {
@@ -48,7 +44,7 @@ namespace Katro.Interface.Controls
             LabelSettings = new(font, weight, size);
 
             var measure = FontManager.Measure(text, LabelSettings.Font, LabelSettings.Weight, LabelSettings.FontSize);
-            
+
             Height = measure.Height;
             Width = measure.Height + BoxMargin + measure.Width;
             _boxSize = measure.Height;

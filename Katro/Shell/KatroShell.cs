@@ -1,19 +1,19 @@
 ﻿using Katro.Configuration;
 using Katro.Constants.FileSystem;
-using Katro.Shell.Commands;
-using Katro.Shell.Commands.Core;
-using Katro.Shell.Commands.System;
-using Katro.Shell.Commands.FileSystem;
-using TrueDotBin.CosmosUtils.Logging;
-using Katro.Shell.Commands.Audio;
+using Katro.Constants.Shell;
+using Katro.Enums.Users;
+using Katro.FileSystem;
 using Katro.Output;
 using Katro.Output.Sinks;
-using Katro.FileSystem;
-using Katro.Constants.Shell;
-using Katro.Users;
-using Katro.Shell.Commands.Network;
+using Katro.Shell.Commands;
+using Katro.Shell.Commands.Audio;
+using Katro.Shell.Commands.Core;
+using Katro.Shell.Commands.FileSystem;
 using Katro.Shell.Commands.Graphics;
-using Katro.Enums.Users;
+using Katro.Shell.Commands.Network;
+using Katro.Shell.Commands.System;
+using Katro.Users;
+using TrueDotBin.CosmosUtils.Logging;
 
 namespace Katro.Shell
 {
@@ -27,13 +27,13 @@ namespace Katro.Shell
         /// </summary>
         public const string DefaultHostname = "katro";
 
-        private static Logger s_logger = new("Katro Shell");
+        private static readonly Logger s_logger = new("Katro Shell");
 
         /// <summary>
         /// The current working directory.
         /// </summary>
         public string CurrentDirectory { get; set; } = MountPoints.RootPartition;
-            
+
         /// <summary>
         /// The list of registered commands.
         /// </summary>

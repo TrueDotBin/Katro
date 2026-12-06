@@ -1,10 +1,7 @@
 ﻿using Cosmos.Kernel.System.Graphics;
 using Cosmos.Kernel.System.Input;
 using Katro.Interface.Input;
-using System;
-using System.Collections.Generic;
 using System.Drawing;
-using System.Text;
 
 namespace Katro.Interface.Controls
 {
@@ -17,7 +14,7 @@ namespace Katro.Interface.Controls
         /// The X position of this control.
         /// </summary>
         public int X { get; set; }
-        
+
         /// <summary>
         /// The Y position of this control.
         /// </summary>

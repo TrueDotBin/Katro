@@ -1,7 +1,4 @@
 ﻿using Cosmos.Kernel.System.Graphics;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Katro.Interface.Controls
 {

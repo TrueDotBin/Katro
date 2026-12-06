@@ -3,14 +3,10 @@ using Katro.Enums.Interface;
 using Katro.Interface.Colors;
 using Katro.Interface.Controls;
 using Katro.Interface.Dialogs;
-using Katro.Interface.Icons;
 using Katro.Interface.Management;
 using Katro.Interface.Processing;
 using Katro.Interface.Windows;
 using Katro.Users;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Katro.Interface.Apps.Information
 {

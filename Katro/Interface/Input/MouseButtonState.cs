@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Katro.Interface.Input
+﻿namespace Katro.Interface.Input
 {
     /// <summary>
     /// The states for a mouse button (currently held down, pressed, and released)

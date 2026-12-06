@@ -1,14 +1,4 @@
-﻿using Katro.Interface.Processing;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using Katro.Interface.Windows;
-using Katro.Interface.Controls;
-using Katro.Enums.Interface;
-using Katro.Interface.Management;
-using Katro.Users;
-using Katro.Interface.Colors;
-using Katro.Interface.Icons;
+﻿using Katro.Interface.Icons;
 
 namespace Katro.Interface.Apps.Information
 {

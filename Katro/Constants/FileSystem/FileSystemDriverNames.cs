@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Katro.Constants.FileSystem
+﻿namespace Katro.Constants.FileSystem
 {
     /// <summary>
     /// The names of the file system drivers.

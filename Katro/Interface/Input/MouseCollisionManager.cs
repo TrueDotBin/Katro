@@ -1,8 +1,5 @@
 ﻿using Cosmos.Kernel.System.Input;
-using System;
-using System.Collections.Generic;
 using System.Drawing;
-using System.Text;
 
 namespace Katro.Interface.Input
 {

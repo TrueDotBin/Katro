@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Katro.Constants.Shell
+﻿namespace Katro.Constants.Shell
 {
     /// <summary>
     /// Return codes for commands, e.g., 0 for success, 1 for general failure, etc.

@@ -1,17 +1,11 @@
-﻿using Cosmos.Kernel.System.Graphics;
-using Katro.Interface.Windows;
-using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Katro.Interface.Processing
+﻿namespace Katro.Interface.Processing
 {
     /// <summary>
     /// Manages all processes.
     /// </summary>
     public static class ProcessManager
     {
-        private static List<Process> _processes = [];
+        private static readonly List<Process> _processes = [];
 
         /// <summary>
         /// The list of all currently running processes.

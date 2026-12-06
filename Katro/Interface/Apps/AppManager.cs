@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Katro.Interface.Apps
+﻿namespace Katro.Interface.Apps
 {
     /// <summary>
     /// Manages all the available apps, as well as any open ones.

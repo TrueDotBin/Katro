@@ -1,12 +1,10 @@
-﻿using Cosmos.Kernel.System.Diagnostics;
-using Katro.Constants.Shell;
+﻿using Katro.Constants.Shell;
+using Katro.Enums.Commands;
+using Katro.Enums.Users;
+using Katro.FileSystem;
 using Katro.Network;
 using Katro.Output;
-using Cosmos.Network.Http;
-using Katro.FileSystem;
 using Katro.Users;
-using Katro.Enums.Users;
-using Katro.Enums.Commands;
 
 namespace Katro.Shell.Commands.Network
 {

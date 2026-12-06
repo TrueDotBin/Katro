@@ -2,9 +2,6 @@
 using Katro.Constants.Shell;
 using Katro.Enums.Commands;
 using Katro.Output;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Katro.Shell.Commands.System
 {
@@ -29,7 +26,7 @@ namespace Katro.Shell.Commands.System
         public override int Execute(CommandContext ctx)
         {
             var value = ctx.GetArgument(0);
-            
+
             if (string.IsNullOrEmpty(value))
             {
                 var hostname = SystemConfig.Get("hostname", KatroShell.DefaultHostname);

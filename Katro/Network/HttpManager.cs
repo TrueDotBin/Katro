@@ -1,5 +1,4 @@
-﻿using Cosmos.Network.Http;
-using HttpClient = Cosmos.Network.Http.HttpClient;
+﻿using HttpClient = Cosmos.Network.Http.HttpClient;
 
 namespace Katro.Network
 {

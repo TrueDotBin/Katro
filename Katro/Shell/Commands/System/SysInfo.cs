@@ -1,8 +1,8 @@
-﻿using Katro.Constants.Shell;
-using Cosmos.Kernel.System.Diagnostics;
+﻿using Cosmos.Kernel.System.Diagnostics;
+using Katro.Constants.Shell;
+using Katro.Enums.Commands;
 using Katro.FileSystem;
 using Katro.Output;
-using Katro.Enums.Commands;
 
 namespace Katro.Shell.Commands.System
 {

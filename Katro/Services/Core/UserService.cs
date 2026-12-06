@@ -1,5 +1,4 @@
-﻿using Katro.Configuration;
-using Katro.Enums.Users;
+﻿using Katro.Enums.Users;
 using Katro.FileSystem;
 using Katro.Services.Abstractions;
 using Katro.Users;

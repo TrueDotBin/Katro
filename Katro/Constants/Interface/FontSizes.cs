@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Katro.Constants.Interface
+﻿namespace Katro.Constants.Interface
 {
     /// <summary>
     /// Font sizes for each role.

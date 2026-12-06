@@ -1,6 +1,4 @@
-﻿using Cosmos.Kernel.System.Diagnostics;
-using Cosmos.Kernel.System.Graphics;
-using Katro.Constants.Shell;
+﻿using Katro.Constants.Shell;
 using Katro.Enums.Commands;
 using Katro.Interface.Management;
 using Katro.Output;

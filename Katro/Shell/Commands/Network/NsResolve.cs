@@ -1,5 +1,4 @@
-﻿using Cosmos.Kernel.System.Diagnostics;
-using Katro.Constants.Shell;
+﻿using Katro.Constants.Shell;
 using Katro.Enums.Commands;
 using Katro.Network;
 using Katro.Output;

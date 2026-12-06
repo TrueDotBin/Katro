@@ -2,9 +2,6 @@
 using Katro.Interface.Controls;
 using Katro.Interface.Management;
 using Katro.Users;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Katro.Interface.Icons
 {

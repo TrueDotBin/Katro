@@ -1,9 +1,6 @@
 ﻿using Katro.Constants.Shell;
 using Katro.Enums.Commands;
 using Katro.Power;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Katro.Shell.Commands.System
 {

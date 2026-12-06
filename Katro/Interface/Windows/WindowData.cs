@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Text;
-
-namespace Katro.Interface.Windows
+﻿namespace Katro.Interface.Windows
 {
     /// <summary>
     /// Information about a window.

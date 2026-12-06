@@ -1,5 +1,4 @@
-﻿using Katro.Constants.FileSystem;
-using Katro.FileSystem;
+﻿using Katro.FileSystem;
 using System.Text;
 
 namespace Katro.Configuration
@@ -9,7 +8,7 @@ namespace Katro.Configuration
     /// </summary>
     public static class SystemConfig
     {
-        private static Dictionary<string, string> _values = [];
+        private static readonly Dictionary<string, string> _values = [];
 
         /// <summary>
         /// Loads the current configuration file.

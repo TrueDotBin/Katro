@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Katro.Network
+﻿namespace Katro.Network
 {
     /// <summary>
     /// The result of a ping.

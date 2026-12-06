@@ -5,9 +5,6 @@ using Katro.Interface.Icons;
 using Katro.Interface.Management;
 using Katro.Interface.Processing;
 using Katro.Interface.Windows;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Katro.Interface.Apps.Information
 {

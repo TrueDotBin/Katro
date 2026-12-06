@@ -1,9 +1,6 @@
 ﻿using Katro.Interface.Controls;
 using Katro.Interface.Management;
 using Katro.Interface.Windows;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Katro.Interface.Dialogs
 {

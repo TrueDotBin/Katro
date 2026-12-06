@@ -1,9 +1,7 @@
 ﻿using Cosmos.Kernel.System.Network;
-using Katro.FileSystem;
 using Katro.Network;
 using Katro.Output;
 using Katro.Services.Abstractions;
-using System.Net.Sockets;
 using TrueDotBin.CosmosUtils.Logging;
 
 namespace Katro.Services.Core
@@ -19,7 +17,7 @@ namespace Katro.Services.Core
         /// <inheritdoc/>
         public override string Id { get; } = "net";
 
-        private static DhcpClient _dchp = new();
+        private static readonly DhcpClient _dchp = new();
 
         /// <inheritdoc/>
         public override bool Start()

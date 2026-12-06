@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Katro.Interface.Fonts
+﻿namespace Katro.Interface.Fonts
 {
     /// <summary>
     /// The weight of a font.

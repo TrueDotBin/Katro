@@ -1,11 +1,7 @@
 ﻿using Cosmos.Kernel.System.Graphics;
 using Katro.Interface.Fonts;
-using System;
-using System.Collections.Generic;
 using System.Drawing;
-using System.Text;
 using TrueDotBin.CosmosUtils.Graphics;
-using TrueDotBin.CosmosUtils.Logging;
 using TrueDotBin.CosmosUtils.Resources;
 
 namespace Katro.Interface.Management

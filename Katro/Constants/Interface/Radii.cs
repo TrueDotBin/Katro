@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Katro.Constants.Interface
+﻿namespace Katro.Constants.Interface
 {
     /// <summary>
     /// The radii of different elements.
@@ -38,7 +34,7 @@ namespace Katro.Constants.Interface
         /// The corner radius of the taskbar.
         /// </summary>
         public const int Taskbar = 16;
-        
+
         /// <summary>
         /// THe corner radius of the application menu.
         /// </summary>

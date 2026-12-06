@@ -2,9 +2,6 @@
 using KTLang.Parsing;
 using KTLang.Runtime;
 using KTLang.Tokenizer;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using TrueDotBin.CosmosUtils.Logging;
 
 namespace Katro.Scripting

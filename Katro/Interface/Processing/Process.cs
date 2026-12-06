@@ -1,8 +1,4 @@
-﻿using Cosmos.Kernel.System.Graphics;
-using Katro.Interface.Windows;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Katro.Interface.Windows;
 
 namespace Katro.Interface.Processing
 {
@@ -35,7 +31,7 @@ namespace Katro.Interface.Processing
             {
                 WindowManager.Open(Window);
                 Window.Process = this;
-            }                
+            }
         }
 
         /// <summary>

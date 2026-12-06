@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using TrueDotBin.CosmosUtils.Logging;
+﻿using TrueDotBin.CosmosUtils.Logging;
 
 namespace Katro.Services.Abstractions
 {

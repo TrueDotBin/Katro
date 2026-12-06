@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Katro.Shell
+﻿namespace Katro.Shell
 {
     /// <summary>
     /// A command's context, containing the user's input, flags, options and arguments.

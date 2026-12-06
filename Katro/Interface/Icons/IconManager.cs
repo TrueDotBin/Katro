@@ -1,10 +1,4 @@
 ﻿using Cosmos.Kernel.System.Graphics;
-using Katro.Interface.Apps;
-using Katro.Interface.Controls;
-using Katro.Interface.Windows;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using TrueDotBin.CosmosUtils.Resources;
 
 namespace Katro.Interface.Icons

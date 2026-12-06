@@ -1,5 +1,4 @@
-﻿using Cosmos.Kernel.System.Diagnostics;
-using Katro.Constants.Shell;
+﻿using Katro.Constants.Shell;
 using Katro.Crypto;
 using Katro.Enums.Commands;
 using Katro.Output;
@@ -23,7 +22,7 @@ namespace Katro.Shell.Commands.System
 
         /// <inheritdoc/>
         public override CommandCategory Category { get; } = CommandCategory.System;
-        
+
         /// <inheritdoc/>
         public override bool RequiresSuperuser { get; } = true;
 

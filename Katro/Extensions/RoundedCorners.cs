@@ -1,8 +1,5 @@
 ﻿using Cosmos.Kernel.System.Graphics;
-using System;
-using System.Collections.Generic;
 using System.Drawing;
-using System.Text;
 
 namespace Katro.Extensions
 {

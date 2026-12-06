@@ -1,19 +1,10 @@
 ﻿using Cosmos.Kernel.System.Graphics;
-using Cosmos.Kernel.System.Graphics.Fonts;
-using Cosmos.Kernel.System.Input;
-using Katro.Constants.Interface;
-using Katro.Interface.Controls;
 using Katro.Interface.Diagnostics;
-using Katro.Interface.Fonts;
 using Katro.Interface.Icons;
 using Katro.Interface.Input;
 using Katro.Interface.Management;
 using Katro.Interface.Processing;
 using Katro.Interface.Windows;
-using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Text;
 
 namespace Katro.Interface
 {
@@ -32,7 +23,7 @@ namespace Katro.Interface
         /// </summary>
         public Taskbar Taskbar { get; }
 
-        private DiagnosticsOverlay _overlay;
+        private readonly DiagnosticsOverlay _overlay;
 
         public KTDesktop(Canvas display)
         {

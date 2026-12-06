@@ -1,10 +1,6 @@
 ﻿using Cosmos.Kernel.System.Graphics;
 using Cosmos.Kernel.System.Input;
 using Katro.Enums.Interface;
-using Katro.Shell.Commands.System;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using TrueDotBin.CosmosUtils.Resources;
 
 namespace Katro.Interface.Management
@@ -38,7 +34,7 @@ namespace Katro.Interface.Management
         /// Whether the cursor should be drawn.
         /// </summary>
         public static bool Visible { get; set; } = true;
-        
+
         private static bool _hasLoaded;
 
         /// <summary>

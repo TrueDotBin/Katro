@@ -1,15 +1,12 @@
 ﻿using Cosmos.Kernel.System.Diagnostics;
 using Cosmos.Kernel.System.Graphics;
+using Cosmos.Kernel.System.Input;
 using Katro.Constants.Interface;
 using Katro.Extensions;
 using Katro.Interface.Input;
-using Cosmos.Kernel.System.Input;
 using Katro.Interface.Management;
-using System;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
-using System.Text;
 
 namespace Katro.Interface.Diagnostics
 {
@@ -47,7 +44,7 @@ namespace Katro.Interface.Diagnostics
 
             FrameTime = _frameTimer.Elapsed.TotalMilliseconds;
             _frameTimer.Restart();
-            
+
             if (FrameTime > 0)
                 FrameRate = 1000.0 / FrameTime;
         }

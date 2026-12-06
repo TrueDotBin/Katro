@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Katro.Interface.Processing
+﻿namespace Katro.Interface.Processing
 {
     /// <summary>
     /// A state of a process (e.g., whether it is running)

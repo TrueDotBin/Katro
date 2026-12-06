@@ -1,7 +1,4 @@
 ﻿using Katro.Users;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Katro.Enums.Users
 {

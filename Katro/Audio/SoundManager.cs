@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using TrueDotBin.CosmosUtils.Resources;
+﻿using TrueDotBin.CosmosUtils.Resources;
 
 namespace Katro.Audio
 {

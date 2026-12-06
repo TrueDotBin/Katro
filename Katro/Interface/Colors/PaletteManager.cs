@@ -1,9 +1,4 @@
-﻿using Katro.Constants.Interface;
-using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Katro.Interface.Colors
+﻿namespace Katro.Interface.Colors
 {
     /// <summary>
     /// Manages the current color palette.

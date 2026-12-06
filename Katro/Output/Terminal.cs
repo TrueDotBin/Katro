@@ -1,8 +1,5 @@
 ﻿using Katro.Output.Sinks;
 using Katro.Users;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Katro.Output
 {
@@ -162,7 +159,7 @@ namespace Katro.Output
         /// </summary>
         public static void Clear()
             => CurrentOutput.Clear();
-        
+
         /// <summary>
         /// Prompts to select a user, then asks for its password.
         /// </summary>

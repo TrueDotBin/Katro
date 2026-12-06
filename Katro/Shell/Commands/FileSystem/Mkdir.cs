@@ -2,10 +2,6 @@
 using Katro.Enums.Commands;
 using Katro.FileSystem;
 using Katro.Security;
-using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Text;
 
 namespace Katro.Shell.Commands.FileSystem
 {
@@ -30,7 +26,7 @@ namespace Katro.Shell.Commands.FileSystem
         public override int Execute(CommandContext ctx)
         {
             var path = ctx.GetArgument(0);
-            
+
             if (string.IsNullOrEmpty(path))
                 return CommandReturnCode.MissingArgument;
 

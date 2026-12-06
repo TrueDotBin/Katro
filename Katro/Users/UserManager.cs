@@ -1,11 +1,7 @@
-﻿using Katro.Constants.FileSystem;
-using Katro.Crypto;
+﻿using Katro.Crypto;
 using Katro.Enums.Users;
 using Katro.FileSystem;
 using Katro.Output;
-using System;
-using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using System.Text;
 
 namespace Katro.Users
@@ -16,7 +12,7 @@ namespace Katro.Users
     public static class UserManager
     {
         private const string InvalidUsernameChars = "/\\:*?\"<>|\0";
-        private static List<User> _users = [];
+        private static readonly List<User> _users = [];
 
         /// <summary>
         /// Whether the current session is elevated.

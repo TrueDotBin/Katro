@@ -1,18 +1,14 @@
 ﻿
 using Cosmos.Kernel.System.Graphics;
 using Cosmos.Kernel.System.Input;
-using Cosmos.Kernel.System.Timers;
 using Katro.Constants.Interface;
 using Katro.Enums.Interface;
 using Katro.Extensions;
 using Katro.Interface.Colors;
 using Katro.Interface.Fonts;
-using Katro.Interface.Input;
 using Katro.Interface.Management;
 using Katro.Interface.Text;
-using System.Collections.Generic;
 using System.Drawing;
-using System.Linq;
 using TrueDotBin.CosmosUtils.Graphics;
 
 namespace Katro.Interface.Controls
@@ -59,7 +55,7 @@ namespace Katro.Interface.Controls
         private Color _currentBg;
         private int _cursor = 0;
         private int _textOffset;
-        private Canvas _textCanvas;
+        private readonly Canvas _textCanvas;
         private ColorStates _states;
 
         public TextBox(FontFamily font, int width, int size = FontSizes.Normal, FontWeight weight = FontWeight.Regular, string? placeholder = null)

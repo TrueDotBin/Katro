@@ -1,12 +1,10 @@
-﻿using Cosmos.Kernel.System.Diagnostics;
-using Katro.Constants.Shell;
+﻿using Katro.Constants.Shell;
+using Katro.Enums.Commands;
 using Katro.Network;
 using Katro.Output;
-using Cosmos.Network.Http;
+using HttpCompletionOption = Cosmos.Network.Http.HttpCompletionOption;
 using HttpMethod = Cosmos.Network.Http.HttpMethod;
 using HttpRequestMessage = Cosmos.Network.Http.HttpRequestMessage;
-using HttpCompletionOption = Cosmos.Network.Http.HttpCompletionOption;
-using Katro.Enums.Commands;
 
 namespace Katro.Shell.Commands.Network
 {

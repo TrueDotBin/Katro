@@ -1,7 +1,4 @@
 ﻿using Cosmos.Kernel.System.Input;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Katro.Interface.Input
 {
@@ -10,9 +7,9 @@ namespace Katro.Interface.Input
     /// </summary>
     public static class KeyboardPressManager
     {
-        private static HashSet<Key> _pressed = [];
-        private static HashSet<Key> _current = [];
-        private static HashSet<Key> _released = [];
+        private static readonly HashSet<Key> _pressed = [];
+        private static readonly HashSet<Key> _current = [];
+        private static readonly HashSet<Key> _released = [];
 
         /// <summary>
         /// Whether the left/right Super keys were just pressed.
@@ -46,7 +43,7 @@ namespace Katro.Interface.Input
         /// </summary>
         public static IReadOnlyList<KeyEvent> Events => _events;
 
-        private static List<KeyEvent> _events = [];
+        private static readonly List<KeyEvent> _events = [];
 
         /// <summary>
         /// Updates the key buffer,

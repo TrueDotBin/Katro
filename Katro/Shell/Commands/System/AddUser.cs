@@ -1,6 +1,4 @@
-﻿using Cosmos.Kernel.System.Diagnostics;
-using Katro.Constants.Shell;
-using Katro.Crypto;
+﻿using Katro.Constants.Shell;
 using Katro.Enums.Commands;
 using Katro.Enums.Users;
 using Katro.Output;
@@ -24,7 +22,7 @@ namespace Katro.Shell.Commands.System
 
         /// <inheritdoc/>
         public override CommandCategory Category { get; } = CommandCategory.System;
-        
+
         /// <inheritdoc/>
         public override bool RequiresSuperuser { get; } = true;
 
@@ -44,7 +42,7 @@ namespace Katro.Shell.Commands.System
                 Terminal.WriteLine("It is suggested that you provide a password for user accounts.");
                 password = string.Empty;
             }
-            
+
             if (string.IsNullOrEmpty(typeStr))
                 typeStr = UserType.Normal.ToString();
 

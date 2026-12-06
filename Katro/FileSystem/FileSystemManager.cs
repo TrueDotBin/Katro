@@ -78,7 +78,7 @@ namespace Katro.FileSystem
             if (!extSuccess)
                 Logger.Log(LogLevel.Error, "Failed to register ext2 driver");
 
-            return fatSuccess || extSuccess; 
+            return fatSuccess || extSuccess;
         }
 
         /// <summary>

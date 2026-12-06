@@ -1,6 +1,5 @@
 ﻿using Katro.Enums.Users;
 using Katro.FileSystem;
-using Katro.Shell.Commands;
 using Katro.Users;
 
 namespace Katro.Security

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Katro
+﻿namespace Katro
 {
     /// <summary>
     /// Information about Katro.
@@ -12,11 +8,11 @@ namespace Katro
         /// <summary>
         /// The version of this kernel.
         /// </summary>
-        public static readonly string Version = "1.0.0-alpha";
+        public const string Version = "1.0.0-alpha";
 
         /// <summary>
         /// The name of the developer.
         /// </summary>
-        public static readonly string Developer = "true.bin";
+        public const string Developer = "true.bin";
     }
 }

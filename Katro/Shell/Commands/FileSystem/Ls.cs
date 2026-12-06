@@ -3,11 +3,6 @@ using Katro.Enums.Commands;
 using Katro.FileSystem;
 using Katro.Output;
 using Katro.Security;
-using Mono.Cecil;
-using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Text;
 
 namespace Katro.Shell.Commands.FileSystem
 {

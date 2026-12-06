@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Katro.FileSystem
+﻿namespace Katro.FileSystem
 {
     /// <summary>
     /// Formats bytes into a readable string.

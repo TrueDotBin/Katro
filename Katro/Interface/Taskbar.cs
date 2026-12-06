@@ -6,10 +6,7 @@ using Katro.Interface.Controls;
 using Katro.Interface.Input;
 using Katro.Interface.Management;
 using Katro.Interface.Menu;
-using System;
-using System.Collections.Generic;
 using System.Drawing;
-using System.Text;
 using TrueDotBin.CosmosUtils.Graphics;
 
 namespace Katro.Interface
@@ -30,9 +27,9 @@ namespace Katro.Interface
         public const int Margin = 5;
 
         private const int Padding = 5;
-        
-        private Button _startButton;
-        private KatroMenu _menu;
+
+        private readonly Button _startButton;
+        private readonly KatroMenu _menu;
 
         public Taskbar()
         {
@@ -76,7 +73,7 @@ namespace Katro.Interface
 
             _startButton.Draw(canvas);
 
-            _menu.DrawMenu(Margin, Margin + Height, canvas); 
+            _menu.DrawMenu(Margin, Margin + Height, canvas);
         }
     }
 }

@@ -1,8 +1,5 @@
 ﻿using Cosmos.Kernel.System.Graphics;
-using System;
-using System.Collections.Generic;
 using System.Drawing;
-using System.Text;
 
 namespace Katro.Interface.Controls
 {
@@ -24,7 +21,7 @@ namespace Katro.Interface.Controls
         /// <inheritdoc/>
         public override bool CanScroll { get; } = true;
 
-        private Canvas _scrollCanvas;
+        private readonly Canvas _scrollCanvas;
 
         public ScrollViewer(int width, int height, UIControl content)
         {

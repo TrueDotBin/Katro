@@ -1,7 +1,4 @@
 ﻿using Cosmos.Kernel.System.Network;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Katro.Network
 {
@@ -54,7 +51,7 @@ namespace Katro.Network
 
             var endpoint = new EndPoint(Address6.Zero, 0);
             var elapsed = Icmp.Receive(ref endpoint, timeout);
-            
+
             var ping = new PingResult(elapsed);
 
             return ping;

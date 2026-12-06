@@ -1,9 +1,6 @@
 ﻿using Cosmos.Kernel.System.Graphics;
-using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Text;
 using Katro.Interface.Colors;
+using System.Drawing;
 
 namespace Katro.Interface.Images
 {

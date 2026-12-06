@@ -1,6 +1,4 @@
-﻿using Cosmos.Kernel.System.Diagnostics;
-using Cosmos.Kernel.System.Graphics;
-using Cosmos.Kernel.System.Graphics.Rendering3D;
+﻿using Cosmos.Kernel.System.Graphics;
 using Cosmos.Kernel.System.Input;
 using Katro.Constants.Interface;
 using Katro.Extensions;
@@ -11,10 +9,7 @@ using Katro.Interface.Icons;
 using Katro.Interface.Input;
 using Katro.Interface.Management;
 using Katro.Interface.Processing;
-using System;
-using System.Collections.Generic;
 using System.Drawing;
-using System.Text;
 using TrueDotBin.CosmosUtils.Graphics;
 
 namespace Katro.Interface.Windows
@@ -24,7 +19,7 @@ namespace Katro.Interface.Windows
     /// </summary>
     public static class WindowManager
     {
-        private static List<UIWindow> _windows = [];
+        private static readonly List<UIWindow> _windows = [];
 
         private static UIWindow? _currentFocus;
         private static int _lastX;

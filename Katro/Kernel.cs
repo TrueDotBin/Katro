@@ -1,4 +1,5 @@
-using Katro.FileSystem;
+using Katro.Audio;
+using Katro.Interface.Management;
 using Katro.Output;
 using Katro.Services;
 using Katro.Services.Core;
@@ -7,10 +8,6 @@ using Katro.Users;
 using TrueDotBin.CosmosUtils;
 using Sys = Cosmos.Kernel.System;
 
-using Org.BouncyCastle.Crypto.Digests;
-using Katro.Interface.Management;
-using Katro.Audio;
-
 namespace Katro
 {
     /// <summary>
@@ -18,7 +15,7 @@ namespace Katro
     /// </summary>
     public class Kernel : Sys.Kernel
     {
-        private KatroShell _shell;
+        private KatroShell? _shell;
 
         protected override void BeforeRun()
         {
@@ -61,7 +58,7 @@ namespace Katro
                 }
                 else
                 {
-                    _shell.Run();
+                    _shell?.Run();
                 }
             }
             catch (Exception ex)

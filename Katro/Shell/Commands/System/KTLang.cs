@@ -1,11 +1,9 @@
-﻿using Cosmos.Kernel.System.Diagnostics;
-using Katro.Constants.Shell;
+﻿using Katro.Constants.Shell;
 using Katro.Enums.Commands;
 using Katro.FileSystem;
 using Katro.Output;
 using Katro.Scripting;
 using Katro.Security;
-using Katro.Users;
 using KTLang;
 
 namespace Katro.Shell.Commands.System

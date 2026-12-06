@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Katro.Output.Sinks
+﻿namespace Katro.Output.Sinks
 {
     /// <summary>
     /// An output sink that writes directly to <see cref="Console"/>

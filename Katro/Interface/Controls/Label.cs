@@ -1,13 +1,8 @@
 ﻿using Cosmos.Kernel.System.Graphics;
 using Katro.Constants.Interface;
-using Katro.Interface.Colors;
 using Katro.Interface.Fonts;
 using Katro.Interface.Management;
 using Katro.Interface.Text;
-using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Text;
 
 namespace Katro.Interface.Controls
 {

@@ -3,13 +3,8 @@ using Cosmos.Kernel.System.Input;
 using Katro.Interface.Apps;
 using Katro.Interface.Apps.Information;
 using Katro.Interface.Colors;
-using Katro.Interface.Controls;
 using Katro.Interface.Icons;
 using Katro.Interface.Processing;
-using Katro.Interface.Windows;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using TrueDotBin.CosmosUtils.Logging;
 
 namespace Katro.Interface.Management
@@ -93,7 +88,7 @@ namespace Katro.Interface.Management
         /// </summary>
         public static void Draw()
             => _desktop?.Draw();
-        
+
         /// <summary>
         /// Stops the desktop.
         /// </summary>

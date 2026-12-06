@@ -1,11 +1,7 @@
-﻿using Katro.Configuration;
-using Katro.Constants.Shell;
+﻿using Katro.Constants.Shell;
 using Katro.Enums.Commands;
 using Katro.Output;
 using Katro.Services;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Katro.Shell.Commands.System
 {

@@ -1,16 +1,11 @@
 ﻿using Cosmos.Kernel.System.Graphics;
-using Cosmos.Kernel.System.Input;
 using Katro.Constants.Interface;
 using Katro.Extensions;
 using Katro.Interface.Colors;
 using Katro.Interface.Fonts;
-using Katro.Interface.Input;
 using Katro.Interface.Management;
 using Katro.Interface.Text;
-using System;
-using System.Collections.Generic;
 using System.Drawing;
-using System.Text;
 using TrueDotBin.CosmosUtils.Graphics;
 
 namespace Katro.Interface.Controls
@@ -42,7 +37,7 @@ namespace Katro.Interface.Controls
                 _states = new(value);
             }
         } = PaletteManager.Current.Background;
-        
+
         /// <summary>
         /// The horizontal alignment of this button's label.
         /// </summary>
@@ -53,7 +48,7 @@ namespace Katro.Interface.Controls
         /// </summary>
         public VerticalAlignment VerticalAlignment { get; set; } = VerticalAlignment.Center;
 
-        private Action _onClick;
+        private readonly Action _onClick;
         private Color _currentBg;
         private ColorStates _states;
 

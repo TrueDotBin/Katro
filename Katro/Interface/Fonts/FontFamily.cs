@@ -1,7 +1,4 @@
 ﻿using Cosmos.Kernel.System.Graphics.Fonts;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Katro.Interface.Fonts
 {

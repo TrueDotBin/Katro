@@ -1,12 +1,8 @@
-﻿using Cosmos.Kernel.System.Audio;
-using Katro.Audio;
+﻿using Katro.Audio;
 using Katro.Constants.Shell;
 using Katro.Enums.Commands;
 using Katro.FileSystem;
 using Katro.Output;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Katro.Shell.Commands.Audio
 {

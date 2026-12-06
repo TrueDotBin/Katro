@@ -1,8 +1,8 @@
-﻿using Katro.Services.Abstractions;
-using TrueDotBin.CosmosUtils.Resources;
-using TrueDotBin.CosmosUtils.Logging;
+﻿using Cosmos.Kernel.System.Graphics;
 using Cosmos.Kernel.System.Graphics.Fonts;
-using Cosmos.Kernel.System.Graphics;
+using Katro.Services.Abstractions;
+using TrueDotBin.CosmosUtils.Logging;
+using TrueDotBin.CosmosUtils.Resources;
 
 namespace Katro.Services.Core
 {

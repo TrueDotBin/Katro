@@ -1,11 +1,6 @@
-﻿using Cosmos.Kernel.System.Audio;
-using Katro.Audio;
-using Katro.Configuration;
+﻿using Katro.Audio;
 using Katro.Output;
 using Katro.Services;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Katro.Power
 {

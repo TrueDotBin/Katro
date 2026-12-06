@@ -1,8 +1,5 @@
 ﻿using Katro.Output;
 using KTLang;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Katro.Scripting
 {

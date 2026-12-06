@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Katro.Enums.Interface
+﻿namespace Katro.Enums.Interface
 {
     /// <summary>
     /// The orientation of a stack panel.

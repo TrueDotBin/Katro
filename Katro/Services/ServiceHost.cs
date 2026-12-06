@@ -1,5 +1,4 @@
 ﻿using Katro.Services.Abstractions;
-using System.Runtime.Intrinsics.Arm;
 using TrueDotBin.CosmosUtils.Logging;
 
 namespace Katro.Services
