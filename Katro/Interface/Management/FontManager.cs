@@ -3,6 +3,7 @@ using Katro.Interface.Fonts;
 using System.Drawing;
 using TrueDotBin.CosmosUtils.Graphics;
 using TrueDotBin.CosmosUtils.Resources;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace Katro.Interface.Management
 {
@@ -51,10 +52,18 @@ namespace Katro.Interface.Management
             FontWeight weight, Color color, int size, HorizontalAlignment horizontal,
             VerticalAlignment vertical, Rectangle rect, int offsetX = 0, int offsetY = 0)
         {
-            var offsetRect = new Rectangle(rect.X + offsetX, rect.Y + offsetY, rect.Width, rect.Height);
-
             var font = family.Fonts[weight];
-            canvas.DrawStringAligned(str, font, size, color, offsetRect, horizontal, vertical);
+            var lineOffset = 0;
+            var lines = str.Split('\n');
+
+            foreach (var line in lines)
+            {
+                var offsetRect = new Rectangle(rect.X + offsetX, rect.Y + offsetY + lineOffset, rect.Width, rect.Height);
+
+                canvas.DrawStringAligned(line, font, size, color, offsetRect, horizontal, vertical);
+
+                lineOffset += Measure(line, family, weight, size).Height;
+            }            
         }
 
         /// <summary>
@@ -64,7 +73,14 @@ namespace Katro.Interface.Management
             FontWeight weight, Color color, int size, int x, int y)
         {
             var font = family.Fonts[weight];
-            canvas.DrawString(str, font, size, color, x, y);
+            var lineOffset = 0;
+            var lines = str.Split('\n');
+
+            foreach (var line in lines)
+            {
+                canvas.DrawString(line, font, size, color, x, y + lineOffset);
+                lineOffset += Measure(line, family, weight, size).Height;
+            }
         }
 
         /// <summary>
@@ -73,7 +89,27 @@ namespace Katro.Interface.Management
         public static (int Width, int Height) Measure(string text, FontFamily family, FontWeight weight, int size = 16)
         {
             var font = family.Fonts[weight];
-            return (font.MeasureString(text, size), font.GetLineHeight(size));
+            var lines = text.Split('\n');
+            var width = lines.Max(line => font.MeasureString(line, size));
+            var height = font.GetLineHeight(size) * lines.Length;
+
+            return (width, height);
+        }
+
+        /// <summary>
+        /// Calculates the position of the caret.
+        /// </summary>
+        public static (int X, int Y) MeasureCaret(
+            string text, FontFamily family, FontWeight weight, int size = 16)
+        {
+            var font = family.Fonts[weight];
+            var lines = text.Split('\n');
+
+            var currentLine = lines[^1];
+            var x = font.MeasureString(currentLine, size);
+            var y = font.GetLineHeight(size) * (lines.Length - 1);
+
+            return (x, y);
         }
     }
 }

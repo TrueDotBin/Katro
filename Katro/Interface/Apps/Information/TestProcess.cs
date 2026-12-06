@@ -73,12 +73,15 @@ namespace Katro.Interface.Apps.Information
 
             var scrollViewer = new ScrollViewer(200, 50, scrollTestPanel);
 
+            var lineBox = new LineBox(FontManager.Inter, 70, 70, placeholder: "Line Box");
+
             stackPanel.AddControl(label);
             stackPanel.AddControl(button);
             stackPanel.AddControl(checkBox);
             stackPanel.AddControl(imageBox);
             stackPanel.AddControl(textBox);
             stackPanel.AddControl(scrollViewer);
+            stackPanel.AddControl(lineBox);
 
             Window.AddControl(stackPanel);
 

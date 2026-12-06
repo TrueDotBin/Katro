@@ -130,6 +130,8 @@ namespace Katro.Interface.Controls
 
             if (cursorX < _textOffset)
                 _textOffset = cursorX;
+
+            _textOffset = Math.Clamp(_textOffset, 0, Math.Max(0, cursorX));
         }
 
         /// <inheritdoc/>
@@ -179,7 +181,7 @@ namespace Katro.Interface.Controls
                 if (IsFocused)
                 {
                     var beforeCursor = Text[.._cursor];
-                    var cursorX = FontManager.Measure(beforeCursor, LabelSettings.Font, LabelSettings.Weight, LabelSettings.FontSize).Width;
+                    var cursorX = FontManager.MeasureCaret(beforeCursor, LabelSettings.Font, LabelSettings.Weight, LabelSettings.FontSize).X;
 
                     canvas.DrawRectangle(
                         LabelSettings.Color, x + Padding + cursorX - _textOffset,
