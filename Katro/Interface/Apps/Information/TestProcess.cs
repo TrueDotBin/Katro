@@ -1,4 +1,5 @@
-﻿using Katro.Interface.Controls;
+﻿using Katro.Constants.Interface;
+using Katro.Interface.Controls;
 using Katro.Interface.Dialogs;
 using Katro.Interface.Icons;
 using Katro.Interface.Management;
@@ -56,13 +57,31 @@ namespace Katro.Interface.Apps.Information
                 label.Text = $"Score: {--_score}";
             };
 
-            var textBox = new TextBox(FontManager.Inter, 200, placeholder: "Text Box");
+            var textBox = new TextBox(FontManager.Inter, 125, placeholder: "Text Box");
+
+            var scrollTestPanel = new StackPanel()
+            {
+                Orientation = Enums.Interface.Orientation.Vertical,
+                Spacing = 5
+            };
+
+            scrollTestPanel.AddControl(new Label("Tip: Start using your scroll wheel!", FontManager.Inter, FontSizes.Heading));
+            scrollTestPanel.AddControl(new Label("Large label", FontManager.Inter, FontSizes.Large));
+            scrollTestPanel.AddControl(new Label("Medium label", FontManager.Inter, FontSizes.Medium));
+            scrollTestPanel.AddControl(new Label("Normal label", FontManager.Inter, FontSizes.Normal));
+            scrollTestPanel.AddControl(new Label("Small label", FontManager.Inter, FontSizes.Small));
+
+            for (int i = 0; i < 20; i++)
+                scrollTestPanel.AddControl(new Label($"Label #{i + 1}", FontManager.Inter, FontSizes.Medium));
+
+            var scrollViewer = new ScrollViewer(200, 50, scrollTestPanel);
 
             stackPanel.AddControl(label);
             stackPanel.AddControl(button);
             stackPanel.AddControl(checkBox);
             stackPanel.AddControl(imageBox);
             stackPanel.AddControl(textBox);
+            stackPanel.AddControl(scrollViewer);
 
             Window.AddControl(stackPanel);
 

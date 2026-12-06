@@ -64,6 +64,11 @@ namespace Katro.Interface.Controls
         public virtual bool CanFocus { get; } = false;
 
         /// <summary>
+        /// Whether this control can be scrolled on.
+        /// </summary>
+        public virtual bool CanScroll { get; } = false;
+
+        /// <summary>
         /// The parent control holder.
         /// </summary>
         public ControlHolder? Parent
@@ -137,11 +142,14 @@ namespace Katro.Interface.Controls
                 if (MouseButtonManager.LeftButton.Released)
                     OnMouseUp();
 
-                var scrollDelta = MouseManager.ScrollDelta;
-                if (scrollDelta != 0)
+                if (CanScroll)
                 {
-                    OnMouseWheel(scrollDelta);
-                    MouseManager.ResetScrollDelta();
+                    var scrollDelta = MouseManager.ScrollDelta;
+                    if (scrollDelta != 0)
+                    {
+                        OnMouseWheel(scrollDelta);
+                        MouseManager.ResetScrollDelta();
+                    }
                 }
             }
 
