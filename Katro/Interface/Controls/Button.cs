@@ -59,7 +59,7 @@ namespace Katro.Interface.Controls
 
         private const int Padding = 5;
 
-        public Button(string text, FontFamily font, Action onClick, int size = 16, FontWeight weight = FontWeight.Regular)
+        public Button(string text, FontFamily font, Action onClick, int size = FontSizes.Normal, FontWeight weight = FontWeight.Regular)
         {
             Text = text;
             _onClick = onClick;

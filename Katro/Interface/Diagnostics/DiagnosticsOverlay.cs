@@ -71,7 +71,7 @@ namespace Katro.Interface.Diagnostics
                 $"  Total Collections: {MemoryDiagnostics.TotalCollections:N0}"
             ];
 
-            const int Size = 16;
+            const int Size = FontSizes.Normal;
             const int Spacing = 5;
 
             var totalHeight = 0;

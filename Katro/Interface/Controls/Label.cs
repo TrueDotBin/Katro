@@ -26,7 +26,7 @@ namespace Katro.Interface.Controls
         /// </summary>
         public string Text { get; set; }
 
-        public Label(string text, FontFamily font, int size = 16, FontWeight weight = FontWeight.Regular)
+        public Label(string text, FontFamily font, int size = FontSizes.Normal, FontWeight weight = FontWeight.Regular)
         {
             Text = text;
             LabelSettings = new(font, weight, size);

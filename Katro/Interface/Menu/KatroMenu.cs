@@ -56,7 +56,7 @@ namespace Katro.Interface.Menu
                 Spacing = 10
             };
 
-            var mainLabel = new Label("Katro", FontManager.Inter, 32, Fonts.FontWeight.Bold);
+            var mainLabel = new Label("Katro", FontManager.Inter, FontSizes.Heading, Fonts.FontWeight.Bold);
             var versionLabel = new Label($"Version {Info.Version}", FontManager.Inter);
 
             topStackPanel.AddControl(mainLabel);
@@ -71,8 +71,8 @@ namespace Katro.Interface.Menu
                 Spacing = 4
             };
 
-            var usernameLabel = new Label(UserManager.CurrentUser.Username, FontManager.Inter, 24, Fonts.FontWeight.Bold);
-            var userDirectoryLabel = new Label(UserManager.CurrentUser.HomeDirectory, FontManager.Inter, 16);
+            var usernameLabel = new Label(UserManager.CurrentUser.Username, FontManager.Inter, FontSizes.Large, Fonts.FontWeight.Bold);
+            var userDirectoryLabel = new Label(UserManager.CurrentUser.HomeDirectory, FontManager.Inter, FontSizes.Normal);
             
             userStackPanel.AddControl(usernameLabel);
             userStackPanel.AddControl(userDirectoryLabel);

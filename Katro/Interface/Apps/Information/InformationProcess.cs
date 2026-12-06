@@ -1,4 +1,5 @@
-﻿using Katro.Enums.Interface;
+﻿using Katro.Constants.Interface;
+using Katro.Enums.Interface;
 using Katro.Interface.Colors;
 using Katro.Interface.Controls;
 using Katro.Interface.Dialogs;
@@ -45,7 +46,7 @@ namespace Katro.Interface.Apps.Information
                 Spacing = 10
             };
 
-            var sectionTitleLabel = new Label(section, FontManager.Inter, 24, Fonts.FontWeight.Bold);
+            var sectionTitleLabel = new Label(section, FontManager.Inter, FontSizes.Large, Fonts.FontWeight.Bold);
             sectionPanel.AddControl(sectionTitleLabel);
 
             foreach (var control in controls)
@@ -70,7 +71,7 @@ namespace Katro.Interface.Apps.Information
                 Padding = 2
             };
 
-            var headingLabel = new Label("About Katro", FontManager.Inter, 32, Fonts.FontWeight.Bold);
+            var headingLabel = new Label("About Katro", FontManager.Inter, FontSizes.Heading, Fonts.FontWeight.Bold);
             var infoControls = new List<UIControl>();
 
             var systemInfoPanel = Section

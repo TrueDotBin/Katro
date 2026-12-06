@@ -41,7 +41,7 @@ namespace Katro.Interface.Controls
         private const int BoxMargin = 5;
         private int _boxSize;
 
-        public CheckBox(string text, FontFamily font, int size = 16, FontWeight weight = FontWeight.Regular, bool initialState = false)
+        public CheckBox(string text, FontFamily font, int size = FontSizes.Normal, FontWeight weight = FontWeight.Regular, bool initialState = false)
         {
             Text = text;
             Checked = initialState;

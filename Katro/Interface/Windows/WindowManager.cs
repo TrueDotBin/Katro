@@ -62,7 +62,7 @@ namespace Katro.Interface.Windows
             FontManager.DrawString
             (
                 canvas, FontManager.Inter, data.Title, FontWeight.Bold,
-                PaletteManager.Current.Text, 16, HorizontalAlignment.Center, VerticalAlignment.Center,
+                PaletteManager.Current.Text, FontSizes.Normal, HorizontalAlignment.Center, VerticalAlignment.Center,
                 titleBarRect
             );
         }

@@ -11,7 +11,7 @@ namespace Katro.Interface.Text
     /// <summary>
     /// Settings for a control's label.
     /// </summary>
-    public sealed class LabelSettings(FontFamily font, FontWeight weight, int size = 16)
+    public sealed class LabelSettings(FontFamily font, FontWeight weight, int size = FontSizes.Normal)
     {
         /// <summary>
         /// The font to use for this label.

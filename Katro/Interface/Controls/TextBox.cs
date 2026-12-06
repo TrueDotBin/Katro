@@ -59,7 +59,7 @@ namespace Katro.Interface.Controls
         private Canvas _textCanvas;
         private ColorStates _states;
 
-        public TextBox(FontFamily font, int width, int size = 16, FontWeight weight = FontWeight.Regular, string? placeholder = null)
+        public TextBox(FontFamily font, int width, int size = FontSizes.Normal, FontWeight weight = FontWeight.Regular, string? placeholder = null)
         {
             LabelSettings = new(font, weight, size);
             Placeholder = placeholder;

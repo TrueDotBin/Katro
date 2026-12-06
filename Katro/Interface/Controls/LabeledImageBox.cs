@@ -32,7 +32,7 @@ namespace Katro.Interface.Controls
         private const int LabelMargin = 5;
 
         public LabeledImageBox(Image image, int width, int height, int offsetX = 0, int offsetY = 0, byte opacity = 255,
-            string text = "", FontFamily? font = null, int size = 16, FontWeight weight = FontWeight.Regular)
+            string text = "", FontFamily? font = null, int size = FontSizes.Normal, FontWeight weight = FontWeight.Regular)
             : base(image, width, height, offsetX, offsetY, opacity)
         {
             if (font is null)
