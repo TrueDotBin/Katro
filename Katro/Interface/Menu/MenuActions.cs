@@ -1,4 +1,6 @@
-﻿using Katro.Interface.Dialogs;
+﻿using Katro.Constants.Interface;
+using Katro.Interface.Dialogs;
+using Katro.Interface.Localization;
 using Katro.Interface.Management;
 using Katro.Interface.Processing;
 using Katro.Interface.Windows;
@@ -20,11 +22,11 @@ namespace Katro.Interface.Menu
         {
             menu.IsOpen = false;
 
-            MessageDialog.Show("Reboot", "Are you sure you want to reboot?", (index) =>
+            MessageDialog.Show(Translator.T(TranslationKeys.Dialogs.QuestionTitle), Translator.T(TranslationKeys.Dialogs.Reboot), (index) =>
             {
                 if (index == 0)
                     PowerManager.Reboot();
-            }, "Yes", "No");
+            }, Translator.T(TranslationKeys.Dialogs.YesButton), Translator.T(TranslationKeys.Dialogs.NoButton));
         }
 
         /// <summary>
@@ -34,7 +36,7 @@ namespace Katro.Interface.Menu
         {
             menu.IsOpen = false;
 
-            MessageDialog.Show("Shutdown", "Are you sure you want to shutdown?", (index) =>
+            MessageDialog.Show(Translator.T(TranslationKeys.Dialogs.QuestionTitle), Translator.T(TranslationKeys.Dialogs.Shutdown), (index) =>
             {
                 if (index == 0)
                     PowerManager.Shutdown();
@@ -59,7 +61,8 @@ namespace Katro.Interface.Menu
                     DesktopManager.Logger.Log(LogLevel.Info, "Stopping the desktop");
                     DesktopManager.Stop();
                 }
-            }, "Yes", "No", "Back to command-line mode");
+            }, Translator.T(TranslationKeys.Dialogs.YesButton), Translator.T(TranslationKeys.Dialogs.NoButton),
+            Translator.T(TranslationKeys.Dialogs.BackToCliModeButton));
         }
     }
 }

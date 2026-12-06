@@ -1,4 +1,6 @@
-﻿using Katro.Interface.Icons;
+﻿using Katro.Constants.Interface;
+using Katro.Interface.Icons;
+using Katro.Interface.Localization;
 
 namespace Katro.Interface.Apps.Information
 {
@@ -7,6 +9,7 @@ namespace Katro.Interface.Apps.Information
     /// </summary>
     public sealed class InformationApp : App
     {
-        public InformationApp() : base("About...", IconManager.InfoApp, () => new InformationProcess()) { }
+        public InformationApp() : base(Translator.T(TranslationKeys.Info.AppName), IconManager.InfoApp,
+            () => new InformationProcess()) { }
     }
 }

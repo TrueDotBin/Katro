@@ -52,7 +52,7 @@ namespace Katro.Interface.Menu
             };
 
             var mainLabel = new Label("Katro", FontManager.Inter, FontSizes.Heading, Fonts.FontWeight.Bold);
-            var versionLabel = new Label($"Version {Info.Version}", FontManager.Inter);
+            var versionLabel = new Label($"v{Info.Version}", FontManager.Inter);
 
             topStackPanel.AddControl(mainLabel);
             topStackPanel.AddControl(versionLabel);

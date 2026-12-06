@@ -4,6 +4,7 @@ using Cosmos.Kernel.System.Input;
 using Katro.Constants.Interface;
 using Katro.Extensions;
 using Katro.Interface.Input;
+using Katro.Interface.Localization;
 using Katro.Interface.Management;
 using System.Diagnostics;
 using System.Drawing;
@@ -59,13 +60,13 @@ namespace Katro.Interface.Diagnostics
 
             string[] infos =
             [
-                "Rendering:",
-                $"  {FrameRate:F1} FPS",
-                $"  Frame Time: {FrameTime:F2} ms",
+                $"{Translator.T(TranslationKeys.DiagnosticsOverlay.RenderingSection)}:",
+                $"  {Translator.T(TranslationKeys.DiagnosticsOverlay.FrameRateLabel, FrameRate)}",
+                $"  {Translator.T(TranslationKeys.DiagnosticsOverlay.FrameTimeLabel, FrameTime)}",
                 "",
-                "Memory:",
-                $"  Total Objects Freed: {MemoryDiagnostics.TotalObjectsFreed:N0}",
-                $"  Total Collections: {MemoryDiagnostics.TotalCollections:N0}"
+                $"{Translator.T(TranslationKeys.DiagnosticsOverlay.MemorySection)}:",
+                $"  {Translator.T(TranslationKeys.DiagnosticsOverlay.TotalFreedLabel, MemoryDiagnostics.TotalObjectsFreed)}",
+                $"  {Translator.T(TranslationKeys.DiagnosticsOverlay.TotalCollectionsLabel, MemoryDiagnostics.TotalCollections)}"
             ];
 
             const int Size = FontSizes.Normal;

@@ -3,6 +3,7 @@ using Katro.Enums.Interface;
 using Katro.Interface.Colors;
 using Katro.Interface.Controls;
 using Katro.Interface.Dialogs;
+using Katro.Interface.Localization;
 using Katro.Interface.Management;
 using Katro.Interface.Processing;
 using Katro.Interface.Windows;
@@ -55,7 +56,7 @@ namespace Katro.Interface.Apps.Information
         {
             Window = new()
             {
-                Data = new("System Informatioon", 0, 0, new(WindowPositionMode.Cascade, 10, 50))
+                Data = new(Translator.T(TranslationKeys.Info.AppTitle), 0, 0, new(WindowPositionMode.Cascade, 10, 50))
             };
 
             var mainPanel = new StackPanel()
@@ -67,30 +68,33 @@ namespace Katro.Interface.Apps.Information
                 Padding = 2
             };
 
-            var headingLabel = new Label("About Katro", FontManager.Inter, FontSizes.Heading, Fonts.FontWeight.Bold);
+            var headingLabel = new Label(Translator.T(TranslationKeys.Info.Heading), FontManager.Inter,
+                FontSizes.Heading, Fonts.FontWeight.Bold);
+
             var infoControls = new List<UIControl>();
 
             var systemInfoPanel = Section
             (
-                "System",
-                InfoPanel("Version", Info.Version),
-                InfoPanel("Developer", Info.Developer),
-                InfoPanel("Developed using", $"Cosmos {Kernel.VersionString}")
+                Translator.T(TranslationKeys.Info.SystemSection),
+                InfoPanel(Translator.T(TranslationKeys.Info.VersionField), Info.Version),
+                InfoPanel(Translator.T(TranslationKeys.Info.DeveloperField), Info.Developer),
+                InfoPanel(Translator.T(TranslationKeys.Info.DevelopedWithField), $"Cosmos {Kernel.VersionString}")
             );
 
             var userInfoPanel = Section
             (
-                "User",
-                InfoPanel("Username", UserManager.CurrentUser.Username),
-                InfoPanel("Home Directory", UserManager.CurrentUser.HomeDirectory),
-                InfoPanel("Users", UserManager.GetUsers().Count)
+                Translator.T(TranslationKeys.Info.UserSection),
+                InfoPanel(Translator.T(TranslationKeys.Info.UsernameField), UserManager.CurrentUser.Username),
+                InfoPanel(Translator.T(TranslationKeys.Info.HomeDirField), UserManager.CurrentUser.HomeDirectory),
+                InfoPanel(Translator.T(TranslationKeys.Info.UserCountField), UserManager.GetUsers().Count)
             );
 
             var desktop = DesktopManager.GetDesktop();
 
             if (desktop is null)
             {
-                MessageDialog.Show("Error", "Failed to get current desktop", (_) =>
+                MessageDialog.Show(Translator.T(TranslationKeys.Dialogs.ErrorTitle),
+                    Translator.T(TranslationKeys.Dialogs.FailedToGetDesktop), (_) =>
                 {
                     ProcessManager.Terminate(this);
                 }, "OK");
@@ -105,15 +109,15 @@ namespace Katro.Interface.Apps.Information
 
             var displayInfoSection = Section
             (
-                "Display",
-                InfoPanel("Resolution", $"{screenWidth} x {screenHeight}"),
-                InfoPanel("Refresh Rate", $"{refreshRate} Hz")
+                Translator.T(TranslationKeys.Info.DisplaySection),
+                InfoPanel(Translator.T(TranslationKeys.Info.ResolutionField), $"{screenWidth} x {screenHeight}"),
+                InfoPanel(Translator.T(TranslationKeys.Info.RefreshRateField), $"{refreshRate} Hz")
             );
 
             var appearanceInfoSection = Section
             (
-                "Appearance",
-                InfoPanel("Theme", PaletteManager.Current.Name)
+                Translator.T(TranslationKeys.Info.AppearanceSection),
+                InfoPanel(Translator.T(TranslationKeys.Info.ThemeField), PaletteManager.Current.Name)
             );
 
             infoControls.Add(systemInfoPanel);
