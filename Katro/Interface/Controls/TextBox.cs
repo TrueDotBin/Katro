@@ -1,6 +1,7 @@
 ﻿
 using Cosmos.Kernel.System.Graphics;
 using Cosmos.Kernel.System.Input;
+using Cosmos.Kernel.System.Timers;
 using Katro.Constants.Interface;
 using Katro.Enums.Interface;
 using Katro.Extensions;
@@ -49,11 +50,13 @@ namespace Katro.Interface.Controls
             }
         } = PaletteManager.Current.Background;
 
+
+        /// <inheritdoc/>
+        public override bool CanFocus { get; } = true;
+
         private const int Padding = 5;
 
-        private bool _isFocused;
         private Color _currentBg;
-        private Rectangle _bnds;
         private int _cursor = 0;
         private int _textOffset;
         private Canvas _textCanvas;
@@ -99,10 +102,6 @@ namespace Katro.Interface.Controls
 
                     break;
 
-                case Key.Enter:
-                    _isFocused = false;
-                    break;
-
                 case Key.Home:
                     _cursor = 0;
                     break;
@@ -145,11 +144,8 @@ namespace Katro.Interface.Controls
             CursorManager.State = MouseCursorState.Arrow;
             _currentBg = Background;
 
-            if (!_isFocused)
+            if (!IsFocused)
                 _currentBg = _states.Press;
-
-            if (_isFocused && KeyboardManager.TryReadKey(out var info))
-                HandleKey(info);
 
             UpdateTextOffset();
         }
@@ -157,7 +153,7 @@ namespace Katro.Interface.Controls
         /// <inheritdoc/>
         public override void Draw(Canvas canvas, int x, int y)
         {
-            var shouldShowPlaceholder = string.IsNullOrEmpty(Text) && !_isFocused;
+            var shouldShowPlaceholder = string.IsNullOrEmpty(Text) && !IsFocused;
 
             canvas.DrawFilledRoundedRectangle(_currentBg, x, y, Width, Height, Radii.TextBox);
 
@@ -166,7 +162,7 @@ namespace Katro.Interface.Controls
                 var placeholderColor = ColorHelper.Darken(LabelSettings.Color, 20);
 
                 FontManager.DrawString(canvas, LabelSettings.Font, Placeholder ?? "", LabelSettings.Weight, placeholderColor,
-                    LabelSettings.FontSize, HorizontalAlignment.Left, VerticalAlignment.Center, _bnds);
+                    LabelSettings.FontSize, HorizontalAlignment.Left, VerticalAlignment.Center, Bounds);
             }
             else
             {
@@ -184,7 +180,7 @@ namespace Katro.Interface.Controls
 
                 canvas.DrawCanvas(_textCanvas, x + Padding, y);
 
-                if (_isFocused)
+                if (IsFocused)
                 {
                     var beforeCursor = Text[.._cursor];
                     var cursorX = FontManager.Measure(beforeCursor, LabelSettings.Font, LabelSettings.Weight, LabelSettings.FontSize).Width;
@@ -199,18 +195,14 @@ namespace Katro.Interface.Controls
         }
 
         /// <inheritdoc/>
-        public override void OnClick()
-            => _isFocused = true;
-
-        /// <inheritdoc/>
-        public override void OnClickOutside()
-            => _isFocused = false;
-
-        /// <inheritdoc/>
         public override void OnMouseEnter()
         {
             _currentBg = _states.Hover;
             CursorManager.State = MouseCursorState.Arrow;
         }
+
+        /// <inheritdoc/>
+        public override void OnKey(KeyEvent info)
+            => HandleKey(info);
     }
 }

@@ -1,4 +1,5 @@
 ﻿using Cosmos.Kernel.System.Graphics;
+using Cosmos.Kernel.System.Input;
 using Katro.Interface.Input;
 using System;
 using System.Collections.Generic;
@@ -47,7 +48,55 @@ namespace Katro.Interface.Controls
         /// </summary>
         public Rectangle Bounds { get; private set; } = new();
 
+        /// <summary>
+        /// Whether this control is focused.
+        /// </summary>
+        public bool IsFocused { get; internal set; }
+
+        /// <summary>
+        /// The event that gets fired when this control requests focus.
+        /// </summary>
+        public event Action<UIControl>? OnFocusRequested;
+
+        /// <summary>
+        /// Whether this control can "steal" focus from another control.
+        /// </summary>
+        public virtual bool CanFocus { get; } = false;
+
+        /// <summary>
+        /// The parent control holder.
+        /// </summary>
+        public ControlHolder? Parent
+        {
+            get => field;
+            set
+            {
+                if (field == value)
+                    return;
+
+                var oldParent = field;
+                field = value;
+
+                OnParentChanged(oldParent, value);
+            }
+        }
+
         private bool _wasMouseOver;
+
+        /// <summary>
+        /// Tells the UI control to focus on this control.
+        /// </summary>
+        public void RequestFocus()
+            => OnFocusRequested?.Invoke(this);
+
+        /// <summary>
+        /// Stops focusing on this control.
+        /// </summary>
+        public void RemoveFocus()
+        {
+            IsFocused = false;
+            Parent = null;
+        }
 
         /// <summary>
         /// Draws the control.
@@ -69,23 +118,46 @@ namespace Katro.Interface.Controls
 
             var isMouseOver = MouseCollisionManager.IsColliding(Bounds);
 
-            if (isMouseOver && !_wasMouseOver)
-                OnMouseEnter();
+            if (isMouseOver)
+            {
+                if (!_wasMouseOver)
+                    OnMouseEnter();
 
-            if (!isMouseOver && _wasMouseOver)
-                OnMouseLeave();
+                if (MouseButtonManager.LeftButton.Held)
+                    OnMouseDown();
 
-            if (isMouseOver && MouseButtonManager.LeftButton.Held)
-                OnMouseDown();
+                if (MouseButtonManager.LeftButton.Pressed)
+                {
+                    OnClick();
 
-            if (MouseButtonManager.LeftButton.Released)
-                OnMouseUp();
+                    if (CanFocus)
+                        RequestFocus();
+                }
 
-            if (isMouseOver && MouseButtonManager.LeftButton.Pressed)
-                OnClick();
+                if (MouseButtonManager.LeftButton.Released)
+                    OnMouseUp();
 
-            if (!isMouseOver && MouseButtonManager.LeftButton.Pressed)
-                OnClickOutside();
+                var scrollDelta = MouseManager.ScrollDelta;
+                if (scrollDelta != 0)
+                {
+                    OnMouseWheel(scrollDelta);
+                    MouseManager.ResetScrollDelta();
+                }
+            }
+
+            if (!isMouseOver)
+            {
+                if (_wasMouseOver)
+                    OnMouseLeave();
+
+                if (MouseButtonManager.LeftButton.Pressed)
+                {
+                    OnClickOutside();
+
+                    if (CanFocus)
+                        RemoveFocus();
+                }
+            }
 
             _wasMouseOver = isMouseOver;
         }
@@ -125,5 +197,20 @@ namespace Katro.Interface.Controls
         /// Called when the user has stopped holding the mouse button.
         /// </summary>
         public virtual void OnMouseUp() { }
+
+        /// <summary>
+        /// Called when the user has started using the mouse wheel.
+        /// </summary>
+        public virtual void OnMouseWheel(int delta) { }
+
+        /// <summary>
+        /// Called when the user presses a key.
+        /// </summary>
+        public virtual void OnKey(KeyEvent info) { }
+
+        /// <summary>
+        /// Called when this control's parent changes.
+        /// </summary>
+        protected virtual void OnParentChanged(ControlHolder? oldParent, ControlHolder? newParent) { }
     }
 }

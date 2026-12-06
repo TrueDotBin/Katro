@@ -97,7 +97,7 @@ namespace Katro.Interface.Apps.Information
                 MessageDialog.Show("Error", "Failed to get current desktop", (_) =>
                 {
                     ProcessManager.Terminate(this);
-                }, ["OK"]);
+                }, "OK");
 
                 return;
             }

@@ -75,6 +75,8 @@ namespace Katro.Interface.Management
             Logger.Log(LogLevel.Info, "Registering built-in apps");
             AppManager.Register("info", new InformationApp());
 
+            ProcessManager.Start(new TestProcess());
+
             _desktop = new(canvas);
 
             IsRunning = true;

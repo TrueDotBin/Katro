@@ -11,15 +11,8 @@ namespace Katro.Interface.Controls
     /// <summary>
     /// A control that places controls in a grid.
     /// </summary>
-    public sealed class GridPanel : UIControl
+    public sealed class GridPanel : LayoutControl
     {
-        private List<UIControl> _controls = [];
-
-        /// <summary>
-        /// The controls that should be stacked.
-        /// </summary>
-        public IReadOnlyList<UIControl> Controls => _controls.AsReadOnly();
-
         /// <summary>
         /// The distance between every control.
         /// </summary>
@@ -29,7 +22,7 @@ namespace Katro.Interface.Controls
             set
             {
                 field = value;
-                CalculateLayout(_controls);
+                CalculateLayout(Controls);
             }
         }
 
@@ -42,7 +35,7 @@ namespace Katro.Interface.Controls
             set
             {
                 field = value;
-                CalculateLayout(_controls);
+                CalculateLayout(Controls);
             }
         }
 
@@ -55,7 +48,7 @@ namespace Katro.Interface.Controls
             set
             {
                 field = value;
-                CalculateLayout(_controls);
+                CalculateLayout(Controls);
             }
         }
 
@@ -68,7 +61,7 @@ namespace Katro.Interface.Controls
             set
             {
                 field = value;
-                CalculateLayout(_controls);
+                CalculateLayout(Controls);
             }
         }
 
@@ -81,29 +74,12 @@ namespace Katro.Interface.Controls
             set
             {
                 field = value;
-                CalculateLayout(_controls);
+                CalculateLayout(Controls);
             }
         }
 
-        /// <summary>
-        /// Adds a control.
-        /// </summary>
-        public void AddControl(UIControl control)
-        {
-            _controls.Add(control);
-            CalculateLayout(_controls);
-        }
-
-        /// <summary>
-        /// Removes a control.
-        /// </summary>
-        public void RemoveControl(UIControl control)
-        {
-            _controls.Remove(control);
-            CalculateLayout(_controls);
-        }
-
-        private void CalculateLayout(List<UIControl> controls)
+        /// <inheritdoc/>
+        protected override void CalculateLayout(List<UIControl> controls)
         {
             if (controls.Count == 0 || Columns <= 0)
             {
@@ -118,15 +94,13 @@ namespace Katro.Interface.Controls
             Height = (rows * CellHeight) + ((rows - 1) * Spacing) + (Padding * 2);
         }
 
-        private List<UIControl> GetLayoutControls()
-            => _controls.Where(c => c.Visible).ToList();
-
-        private void LayoutControls(int x, int y, List<UIControl> controls, Canvas? canvas = null)
+        /// <inheritdoc/>
+        protected override void LayoutControls(int x, int y, List<UIControl> controls, Canvas? canvas = null)
         {
             if (Columns <= 0)
                 return;
 
-            CalculateLayout(_controls);
+            CalculateLayout(Controls);
 
             for (int i = 0; i < controls.Count; i++)
             {

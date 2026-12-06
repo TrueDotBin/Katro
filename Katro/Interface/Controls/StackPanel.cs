@@ -10,15 +10,8 @@ namespace Katro.Interface.Controls
     /// <summary>
     /// A control that stacks other controls.
     /// </summary>
-    public sealed class StackPanel : UIControl
+    public sealed class StackPanel : LayoutControl
     {
-        private List<UIControl> _controls = [];
-
-        /// <summary>
-        /// The controls that should be stacked.
-        /// </summary>
-        public IReadOnlyList<UIControl> Controls => _controls.AsReadOnly();
-
         /// <summary>
         /// The distance between every control.
         /// </summary>
@@ -28,7 +21,7 @@ namespace Katro.Interface.Controls
             set
             {
                 field = value;
-                CalculateLayout(_controls);
+                CalculateLayout(Controls);
             }
         }
 
@@ -41,7 +34,7 @@ namespace Katro.Interface.Controls
             set
             {
                 field = value;
-                CalculateLayout(_controls);
+                CalculateLayout(Controls);
             }
         }
 
@@ -50,28 +43,8 @@ namespace Katro.Interface.Controls
         /// </summary>
         public Orientation Orientation { get; set; } = Orientation.Horizontal;
 
-        /// <summary>
-        /// Adds a control.
-        /// </summary>
-        public void AddControl(UIControl control)
-        {
-            _controls.Add(control);
-            CalculateLayout(_controls);
-        }
-
-        /// <summary>
-        /// Removes a control.
-        /// </summary>
-        public void RemoveControl(UIControl control)
-        {
-            _controls.Remove(control);
-            CalculateLayout(_controls);
-        }
-
-        private List<UIControl> GetLayoutControls()
-            => _controls.Where(c => c.Visible).ToList();
-
-        private void CalculateLayout(List<UIControl> controls)
+        /// <inheritdoc/>
+        protected override void CalculateLayout(List<UIControl> controls)
         {
             if (controls.Count == 0)
             {
@@ -98,7 +71,8 @@ namespace Katro.Interface.Controls
             }
         }
 
-        private void LayoutControls(List<UIControl> controls, int x, int y, Canvas? canvas = null)
+        /// <inheritdoc/>
+        protected override void LayoutControls(int x, int y, List<UIControl> controls, Canvas? canvas = null)
         {
             CalculateLayout(controls);
 
@@ -124,14 +98,14 @@ namespace Katro.Interface.Controls
             base.Update(x, y);
 
             var controls = GetLayoutControls();
-            LayoutControls(controls.Where(c => c.Enabled).ToList(), x, y);
+            LayoutControls(x, y, controls);
         }
 
         /// <inheritdoc/>
         public override void Draw(Canvas canvas, int x, int y)
         {
             var controls = GetLayoutControls();
-            LayoutControls(controls, x, y, canvas);
+            LayoutControls(x, y, controls, canvas);
         }
     }
 }

@@ -42,16 +42,26 @@ namespace Katro.Interface.Input
             => Held(Key.LAlt) || Held(Key.RAlt);
 
         /// <summary>
+        /// The list of key events.
+        /// </summary>
+        public static IReadOnlyList<KeyEvent> Events => _events;
+
+        private static List<KeyEvent> _events = [];
+
+        /// <summary>
         /// Updates the key buffer,
         /// </summary>
         public static void Update()
         {
+            _events.Clear();
             _released.Clear();
             _current.Clear();
             _pressed.Clear();
 
             while (KeyboardManager.TryReadKey(out var key))
             {
+                _events.Add(key);
+
                 if (key.Type == KeyEvent.KeyEventType.Make)
                 {
                     if (_current.Add(key.Key))

@@ -1,5 +1,8 @@
 ﻿using Cosmos.Kernel.System.Graphics;
+using Cosmos.Kernel.System.Input;
+using Cosmos.Kernel.System.Timers;
 using Katro.Interface.Controls;
+using Katro.Interface.Input;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -17,11 +20,49 @@ namespace Katro.Interface
         /// </summary>
         public List<UIControl> Controls { get; set; } = [];
 
+        private UIControl? _focus;
+
         /// <summary>
         /// Adds a control to this holder.
         /// </summary>
         public void AddControl(UIControl ctrl)
-            => Controls.Add(ctrl);
+        {
+            Controls.Add(ctrl);
+            ctrl.Parent = this;
+            ctrl.OnFocusRequested += SetFocus;
+        }
+
+        private bool ContainsControl(UIControl control)
+        {
+            foreach (var child in Controls)
+            {
+                if (child == control)
+                    return true;
+
+                if (child is LayoutControl layout &&
+                    layout.HasControl(control))
+                    return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Sets the provided control as the current focus.
+        /// </summary>
+        public void SetFocus(UIControl? control)
+        {
+            if (control is not null && (!ContainsControl(control) ||
+                !control.CanFocus || !control.Enabled || !control.Visible))
+                return;
+
+            if (_focus == control)
+                return;
+
+            _focus?.IsFocused = false;
+            _focus = control;
+            _focus?.IsFocused = true;
+        }
 
         /// <summary>
         /// Draws every single control.
@@ -52,6 +93,12 @@ namespace Katro.Interface
 
                 if (control.Enabled)
                     control.Update(absoluteX, absoluteY);
+            }
+
+            if (_focus is not null && _focus.Enabled && _focus.Visible)
+            {
+                foreach (var info in KeyboardPressManager.Events)
+                    _focus.OnKey(info);
             }
         }
     }
