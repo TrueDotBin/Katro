@@ -52,11 +52,15 @@
         {
             public const string RenderingSection = "diagnostics.section.rendering";
             public const string MemorySection = "diagnostics.section.memory";
+            public const string WindowManagerSection = "diagnostics.section.wm";
+            public const string ProcessingSection = "diagnostics.section.processing";
 
             public const string FrameRateLabel = "diagnostics.label.framerate";
             public const string FrameTimeLabel = "diagnostics.label.frametime";
             public const string TotalFreedLabel = "diagnostics.label.total_freed";
             public const string TotalCollectionsLabel = "diagnostics.label.total_collections";
+            public const string WindowsOpenLabel = "diagnostics.label.windows_open";
+            public const string TotalProcessesLabel = "diagnostics.label.total_processes";
         }
 
         public static class LanguageNames

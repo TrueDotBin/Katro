@@ -6,6 +6,8 @@ using Katro.Extensions;
 using Katro.Interface.Input;
 using Katro.Interface.Localization;
 using Katro.Interface.Management;
+using Katro.Interface.Processing;
+using Katro.Interface.Windows;
 using System.Diagnostics;
 using System.Drawing;
 
@@ -66,7 +68,13 @@ namespace Katro.Interface.Diagnostics
                 "",
                 $"{Translator.T(TranslationKeys.DiagnosticsOverlay.MemorySection)}:",
                 $"  {Translator.T(TranslationKeys.DiagnosticsOverlay.TotalFreedLabel, MemoryDiagnostics.TotalObjectsFreed)}",
-                $"  {Translator.T(TranslationKeys.DiagnosticsOverlay.TotalCollectionsLabel, MemoryDiagnostics.TotalCollections)}"
+                $"  {Translator.T(TranslationKeys.DiagnosticsOverlay.TotalCollectionsLabel, MemoryDiagnostics.TotalCollections)}",
+                "",
+                $"{Translator.T(TranslationKeys.DiagnosticsOverlay.WindowManagerSection)}:",
+                $"  {Translator.T(TranslationKeys.DiagnosticsOverlay.WindowsOpenLabel, WindowManager.GetWindows().Count)}",
+                "",
+                $"{Translator.T(TranslationKeys.DiagnosticsOverlay.ProcessingSection)}:",
+                $"  {Translator.T(TranslationKeys.DiagnosticsOverlay.TotalProcessesLabel, ProcessManager.Processes.Count)}"
             ];
 
             const int Size = FontSizes.Normal;

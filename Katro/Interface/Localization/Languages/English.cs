@@ -55,11 +55,18 @@ namespace Katro.Interface.Localization.Languages
 
             { TranslationKeys.DiagnosticsOverlay.RenderingSection, "Rendering" },
             { TranslationKeys.DiagnosticsOverlay.MemorySection, "Memory" },
+            { TranslationKeys.DiagnosticsOverlay.WindowManagerSection, "Window Manager" },
+            { TranslationKeys.DiagnosticsOverlay.ProcessingSection, "Processing" },
 
             { TranslationKeys.DiagnosticsOverlay.FrameRateLabel, "{0:F1} FPS" },
             { TranslationKeys.DiagnosticsOverlay.FrameTimeLabel, "Frame Time: {0:F2} ms" },
+
             { TranslationKeys.DiagnosticsOverlay.TotalFreedLabel, "Total Objects Freed: {0:N0}" },
-            { TranslationKeys.DiagnosticsOverlay.TotalCollectionsLabel, "Total Garbage Collections: {0:N0}" }
+            { TranslationKeys.DiagnosticsOverlay.TotalCollectionsLabel, "Total Garbage Collections: {0:N0}" },
+
+            { TranslationKeys.DiagnosticsOverlay.WindowsOpenLabel, "Windows Open: {0:N0}" },
+
+            { TranslationKeys.DiagnosticsOverlay.TotalProcessesLabel, "Total Processes: {0:N0}" }
         };
     }
 }
