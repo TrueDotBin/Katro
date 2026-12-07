@@ -54,6 +54,10 @@
                 return;
 
             proc.State = ProcessState.Exited;
+            proc.OnExiting();
+
+            // once this process has done its "OnExiting" stuff, we can remove it
+            Terminate(proc);
         }
 
         /// <summary>
