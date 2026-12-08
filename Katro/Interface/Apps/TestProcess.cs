@@ -6,7 +6,7 @@ using Katro.Interface.Management;
 using Katro.Interface.Processing;
 using Katro.Interface.Windows;
 
-namespace Katro.Interface.Apps.Information
+namespace Katro.Interface.Apps
 {
     /// <summary>
     /// A process that tests controls.
